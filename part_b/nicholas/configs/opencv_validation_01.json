@@ -1,0 +1,7 @@
+{
+  "profile": {
+    "threshold": "adaptive",
+    "close": 3,
+    "min_area": 0.0015
+  }
+}
