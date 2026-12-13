@@ -1,0 +1,296 @@
+{
+  "dataset_archive": "Circuit_Development_Dataset.zip",
+  "dataset_root": "Circuit_Development_Dataset",
+  "path_base": "Paths are relative to dataset_root.",
+  "seed": 42,
+  "method": "Python random.Random(seed).shuffle applied to sorted paper titles normalized with NFKC, casefolded and tokenized with Unicode word characters.",
+  "test_set": "Held-out published diagrams from this dataset.",
+  "splits": {
+    "train": [
+      {
+        "image": "digital_ldo_fig02a.png",
+        "annotation": "digital_ldo_fig02a.json",
+        "paper_title": "A Fast-Transient All-Digital LDO with Adaptive Clock Technique",
+        "source_url": "https://www.mdpi.com/2079-9292/8/12/1422",
+        "blocks": 7,
+        "ports": 22
+      },
+      {
+        "image": "passive_soc_iot_fig01.png",
+        "annotation": "passive_soc_iot_fig01.json",
+        "paper_title": "A Nano-Power 0.5 V Event-Driven Digital-LDO with Fast Start-Up Burst Oscillator for SoC-IoT",
+        "source_url": "https://www.mdpi.com/2079-9268/10/4/41",
+        "blocks": 7,
+        "ports": 16
+      },
+      {
+        "image": "lidar_agc_fig01a.png",
+        "annotation": "lidar_agc_fig01a.json",
+        "paper_title": "A CMOS Optoelectronic Transimpedance Amplifier Using Concurrent Automatic Gain Control for LiDAR Sensors",
+        "source_url": "https://www.mdpi.com/2304-6732/11/10/974",
+        "blocks": 6,
+        "ports": 25
+      },
+      {
+        "image": "incremental_delta_sigma_fig03.png",
+        "annotation": "incremental_delta_sigma_fig03.json",
+        "paper_title": "An Optimal Digital Filtering Technique for Incremental Delta-Sigma ADCs Using Passive Integrators",
+        "source_url": "https://www.mdpi.com/2079-9292/10/2/213",
+        "blocks": 14,
+        "ports": 35
+      },
+      {
+        "image": "ultrasound_prematching_fig01.png",
+        "annotation": "ultrasound_prematching_fig01.json",
+        "paper_title": "Pre-Matching Circuit for High-Frequency Ultrasound Transducers",
+        "source_url": "https://doi.org/10.3390/s22228861",
+        "blocks": 5,
+        "ports": 10
+      },
+      {
+        "image": "cubesat_receiver_fig01.png",
+        "annotation": "cubesat_receiver_fig01.json",
+        "paper_title": "Characterization of a COTS-Based RF Receiver for CubeSat Applications",
+        "source_url": "https://www.mdpi.com/1424-8220/20/3/776",
+        "blocks": 12,
+        "ports": 25
+      },
+      {
+        "image": "rfid_sensor_interface_fig01.png",
+        "annotation": "rfid_sensor_interface_fig01.json",
+        "paper_title": "Low-Frequency RFID Signal and Power Transfer Circuitry for Capacitive and Resistive Mixed Sensor Array",
+        "source_url": "https://www.mdpi.com/2079-9292/8/6/675",
+        "blocks": 5,
+        "ports": 17
+      },
+      {
+        "image": "pll_voltage_regulator_fig02.png",
+        "annotation": "pll_voltage_regulator_fig02.json",
+        "paper_title": "An 8-Gbps, Low-Jitter, Four-Channel Transmitter with a Fractional-Spaced Feed-Forward Equalizer",
+        "source_url": "https://www.mdpi.com/2079-9292/11/11/1768",
+        "blocks": 9,
+        "ports": 23
+      },
+      {
+        "image": "radar_frontend_fig01a.png",
+        "annotation": "radar_frontend_fig01a.json",
+        "paper_title": "Front-End Development for Radar Applications: A Focus on 24 GHz Transmitter Design",
+        "source_url": "https://www.mdpi.com/1424-8220/23/24/9704",
+        "blocks": 6,
+        "ports": 14
+      },
+      {
+        "image": "rf_receiver_fig01.png",
+        "annotation": "rf_receiver_fig01.json",
+        "paper_title": "Circuit-Centric Genetic Algorithm for the Optimization of a Radio-Frequency Receiver",
+        "source_url": "https://www.mdpi.com/2079-9292/14/4/770",
+        "blocks": 4,
+        "ports": 8
+      },
+      {
+        "image": "wakeup_receiver_fig01.png",
+        "annotation": "wakeup_receiver_fig01.json",
+        "paper_title": "A Tuned-RF Duty-Cycled Wake-Up Receiver with -90 dBm Sensitivity",
+        "source_url": "https://www.mdpi.com/1424-8220/18/1/86",
+        "blocks": 8,
+        "ports": 19
+      },
+      {
+        "image": "complex_bandpass_dsm_fig04.png",
+        "annotation": "complex_bandpass_dsm_fig04.json",
+        "paper_title": "A Low-Power Complementary Metal-Oxide-Semiconductor Receiver with Quadrature Bandpass Continuous-Time Delta-Sigma Analog-to-Digital Converter for IoT Applications",
+        "source_url": "https://www.mdpi.com/1424-8220/25/6/1748",
+        "blocks": 14,
+        "ports": 38
+      },
+      {
+        "image": "double_sampling_sd_modulator_fig05.png",
+        "annotation": "double_sampling_sd_modulator_fig05.json",
+        "paper_title": "A Modular 512-Channel Neural Signal Acquisition ASIC for High-Density 4096 Channel Electrophysiology",
+        "source_url": "https://doi.org/10.3390/s24123986",
+        "blocks": 5,
+        "ports": 17
+      },
+      {
+        "image": "tof_coarse_feedback_fig02.png",
+        "annotation": "tof_coarse_feedback_fig02.json",
+        "paper_title": "High-Linearity High-Resolution Time-of-Flight Linear-Array Digital Image Sensor Using Time-Domain Feedback",
+        "source_url": "https://doi.org/10.3390/s21020454",
+        "blocks": 5,
+        "ports": 14
+      },
+      {
+        "image": "adc_wireline_receiver_fig06.png",
+        "annotation": "adc_wireline_receiver_fig06.json",
+        "paper_title": "A Digital Bang-Bang Clock and Data Recovery Circuit Combined with ADC-Based Wireline Receiver",
+        "source_url": "https://www.mdpi.com/2079-9292/11/21/3489",
+        "blocks": 16,
+        "ports": 66
+      },
+      {
+        "image": "ldo_multiloop_fig01.png",
+        "annotation": "ldo_multiloop_fig01.json",
+        "paper_title": "An Analog Integrated Multiloop LDO: From Analysis to Design",
+        "source_url": "https://www.mdpi.com/2079-9292/13/18/3602",
+        "blocks": 1,
+        "ports": 3
+      },
+      {
+        "image": "sar_adc_fig01.png",
+        "annotation": "sar_adc_fig01.json",
+        "paper_title": "Low-Noise Sample-and-Hold Circuit with Charge-Sharing and Capacitance Multiplication Technology",
+        "source_url": "https://www.mdpi.com/2079-9292/15/17/3903",
+        "blocks": 5,
+        "ports": 14
+      },
+      {
+        "image": "medradio_receiver_fig03.png",
+        "annotation": "medradio_receiver_fig03.json",
+        "paper_title": "A CMOS RF Receiver with Improved Resilience to OFDM-Induced Second-Order Intermodulation Distortion for MedRadio Biomedical Devices and Sensors",
+        "source_url": "https://www.mdpi.com/1424-8220/21/16/5303",
+        "blocks": 27,
+        "ports": 103
+      },
+      {
+        "image": "flash_adc_fig01.png",
+        "annotation": "flash_adc_fig01.json",
+        "paper_title": "Design of a Low-Power and Low-Area 8-Bit Flash ADC Using a Double-Tail Comparator on 180 nm CMOS Process",
+        "source_url": "https://www.mdpi.com/1424-8220/23/1/76",
+        "blocks": 5,
+        "ports": 41
+      },
+      {
+        "image": "pipelined_sar_gain_cal_fig01a.png",
+        "annotation": "pipelined_sar_gain_cal_fig01a.json",
+        "paper_title": "A 12-Bit 200 MS/s Pipelined-SAR ADC Using Back-Ground Calibration for Inter-Stage Gain",
+        "source_url": "https://www.mdpi.com/2079-9292/9/3/507",
+        "blocks": 8,
+        "ports": 25
+      },
+      {
+        "image": "pipeline_sar_adc_fig01a.png",
+        "annotation": "pipeline_sar_adc_fig01a.json",
+        "paper_title": "Signal-Independent Background Calibration with Fast Convergence Speed in Pipeline-SAR ADC",
+        "source_url": "https://www.mdpi.com/2072-666X/14/2/300",
+        "blocks": 9,
+        "ports": 56
+      },
+      {
+        "image": "wlan_pll_fig01.png",
+        "annotation": "wlan_pll_fig01.json",
+        "paper_title": "A Novel Self-Biased Phase-Locked Loop Scheme for WLAN Applications",
+        "source_url": "https://www.mdpi.com/2079-9292/10/17/2077",
+        "blocks": 5,
+        "ports": 13
+      },
+      {
+        "image": "fsk_transmitter_fig03.png",
+        "annotation": "fsk_transmitter_fig03.json",
+        "paper_title": "An Analog-Inspired Secure 2.4 GHz FSK Transmitter Front-End with Embedded Calibration in 22 nm FDSOI CMOS",
+        "source_url": "https://www.mdpi.com/2079-9268/16/1/10",
+        "blocks": 10,
+        "ports": 31
+      },
+      {
+        "image": "rf_transmitter_fig01.png",
+        "annotation": "rf_transmitter_fig01.json",
+        "paper_title": "A 24-GHz RF Transmitter in 65-nm CMOS for In-Cabin Radar Applications",
+        "source_url": "https://www.mdpi.com/2079-9292/9/12/2005",
+        "blocks": 7,
+        "ports": 32
+      },
+      {
+        "image": "dc_dc_lqr_control_fig01.png",
+        "annotation": "dc_dc_lqr_control_fig01.json",
+        "paper_title": "Robust LQR Control for PWM Converters with Parameter-Dependent Lyapunov Functions",
+        "source_url": "https://www.mdpi.com/2076-3417/10/21/7534",
+        "blocks": 6,
+        "ports": 18
+      }
+    ],
+    "validation": [
+      {
+        "image": "ecg_scg_acquisition_fig01.png",
+        "annotation": "ecg_scg_acquisition_fig01.json",
+        "paper_title": "High-Resolution Seismocardiogram Acquisition and Analysis System",
+        "source_url": "https://doi.org/10.3390/s18103441",
+        "blocks": 10,
+        "ports": 16
+      },
+      {
+        "image": "capacitive_readout_fig02.png",
+        "annotation": "capacitive_readout_fig02.json",
+        "paper_title": "Attofarad-Class Ultra-High-Capacitance Resolution Capacitive Readout Circuits",
+        "source_url": "https://doi.org/10.3390/s25082461",
+        "blocks": 5,
+        "ports": 19
+      },
+      {
+        "image": "wireless_power_receiver_fig01.png",
+        "annotation": "wireless_power_receiver_fig01.json",
+        "paper_title": "A 900 MHz, Wide-Input Range, High-Efficiency, Differential CMOS Rectifier for Ambient Wireless Powering",
+        "source_url": "https://www.mdpi.com/1424-8220/22/3/974",
+        "blocks": 3,
+        "ports": 5
+      },
+      {
+        "image": "frequency_synthesizer_fig01b.png",
+        "annotation": "frequency_synthesizer_fig01b.json",
+        "paper_title": "Chip Design of an All-Digital Frequency Synthesizer with Reference Spur Reduction Technique for Radar Sensing",
+        "source_url": "https://www.mdpi.com/1424-8220/22/7/2570",
+        "blocks": 11,
+        "ports": 33
+      },
+      {
+        "image": "pipelined_sar_stage_fig02.png",
+        "annotation": "pipelined_sar_stage_fig02.json",
+        "paper_title": "A Calibration-Free, 16-Channel, 50-MS/s, 14-Bit, Pipelined-SAR ADC with Reference/Op-Amp Sharing and Optimized Stage Resolution Distribution",
+        "source_url": "https://www.mdpi.com/2079-9292/11/5/749",
+        "blocks": 4,
+        "ports": 10
+      }
+    ],
+    "test": [
+      {
+        "image": "powerline_energy_harvester_fig04.png",
+        "annotation": "powerline_energy_harvester_fig04.json",
+        "paper_title": "Three-Phase Powerline Energy Harvesting Circuit with Maximum Power Point Tracking and Cold Start-Up",
+        "source_url": "https://doi.org/10.3390/app152211954",
+        "blocks": 3,
+        "ports": 9
+      },
+      {
+        "image": "cmos_image_sensor_fig05.png",
+        "annotation": "cmos_image_sensor_fig05.json",
+        "paper_title": "A Two-Step A/D Conversion and Column Self-Calibration Technique for Low Noise CMOS Image Sensors",
+        "source_url": "https://doi.org/10.3390/s140711825",
+        "blocks": 12,
+        "ports": 52
+      },
+      {
+        "image": "adaptive_iwpt_fig08.png",
+        "annotation": "adaptive_iwpt_fig08.json",
+        "paper_title": "An Adaptive Impedance Matching Network with Closed Loop Control Algorithm for Inductive Wireless Power Transfer",
+        "source_url": "https://doi.org/10.3390/s17081759",
+        "blocks": 10,
+        "ports": 25
+      },
+      {
+        "image": "split_cap_sar_adc_fig01.png",
+        "annotation": "split_cap_sar_adc_fig01.json",
+        "paper_title": "A 12-Bit SAR ADC with Binary Search Calibration Algorithm for a Split Capacitor",
+        "source_url": "https://www.mdpi.com/2079-9292/13/2/414",
+        "blocks": 6,
+        "ports": 22
+      },
+      {
+        "image": "async_sar_adc_fig02.png",
+        "annotation": "async_sar_adc_fig02.json",
+        "paper_title": "A Design of Low-Power 10-bit 1-MS/s Asynchronous SAR ADC for DSRC Application",
+        "source_url": "https://www.mdpi.com/2079-9292/9/7/1100",
+        "blocks": 6,
+        "ports": 27
+      }
+    ]
+  }
+}
