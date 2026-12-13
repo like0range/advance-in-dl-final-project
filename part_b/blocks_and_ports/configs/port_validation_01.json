@@ -1,0 +1,11 @@
+{
+  "profile": {
+    "reach": 10,
+    "support": 0.8,
+    "markers": false
+  },
+  "tolerance": 8.0,
+  "long_side": 1024,
+  "box_iou": 0.5,
+  "max_boxes_per_image": 100
+}
