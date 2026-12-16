@@ -1,0 +1,63 @@
+% Fig. 4 (pipeline): the six stages grouped by what they do. Full text width (7.16in).
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=3.6pt]},
+    st/.style={rounded corners=1.5pt, align=center, inner sep=2.5pt, minimum height=0.52in},
+    model/.style={st, fill=ournavy, draw=ournavy, text=white, text width=1.16in},
+    code/.style={st, draw=ourblue, line width=0.8pt, fill=white, text width=0.98in},
+    data/.style={st, fill=black!6, draw=black!35},
+    outbox/.style={st, draw=black!50, dashed, fill=white, text width=0.82in, minimum height=0.34in},
+    hdr/.style={font=\scriptsize\bfseries, text=black!70, anchor=south, inner sep=1pt},
+    art/.style={font=\tiny\itshape, text=black!55},
+    arr/.style={->, line width=0.7pt, black!70},
+    ln/.style={line width=0.7pt, black!70}]
+  \def\xA{0in}\def\xB{0.96in}\def\xC{2.36in}\def\xD{3.86in}\def\xE{5.0in}\def\xF{6.1in}\def\dy{0.66in}
+  \node[data, text width=0.56in] (pdf) at (\xA,0) {\textbf{Paper}\\\textbf{PDF}\\[1pt]JSSC, TCAS-I, arXiv};
+  \node[data, text width=0.84in] (s1)  at (\xB,0) {\textbf{1\;Parse}\\[1pt]Docling: reading order, sections, captions, crops};
+  \node[model] (s2) at (\xC, \dy) {\textbf{2\;Numeric claims}\\[1pt]per page: text + 2 images\\$\to$ value, unit, role,\\conditions, quote};
+  \node[model] (s3) at (\xC, 0)   {\textbf{3\;Descriptive fields}\\[1pt]once per paper: type,\\topology, objectives, tests};
+  \node[model, draw=ourorange, line width=1.3pt] (s4) at (\xC,-\dy) {\textbf{4\;Table OCR (new)}\\[1pt]crop table, EasyOCR,\\``This work'' column $\to$ VLM};
+  \node[code] (s5) at (\xD,0) {\textbf{5\;Grounding checks}\\[1pt]quote on page, value in\\quote, unit valid, not a\\citation number};
+  \node[code, text width=0.88in] (s6) at (\xE,0) {\textbf{6\;Assemble}\\[1pt]SI units, names, roles, merge, checklist gaps};
+  \node[outbox] (o1) at (\xF, 0.27in) {\ttfamily design\_task.json};
+  \node[outbox] (o2) at (\xF,-0.27in) {\ttfamily design\_brief.md};
+  \node[outbox, text width=0.98in] (aud) at (\xD,-\dy) {\ttfamily audit.json\\\rmfamily rejected claims + reason};
+  % stage headers
+  \foreach \x/\w/\t in {{($(pdf.west)!0.5!(s1.east)$)}/1.86in/Prepare, {(\xC,0)}/1.30in/Propose (Qwen2.5-VL),
+                        {(\xD,0)}/1.10in/Verify (code), {(\xE,0)}/1.02in/Assemble (code), {(\xF,0)}/0.96in/Output} {
+    \path \x coordinate (hc);
+    \node[hdr] (h) at (hc |- 0,1.06in) {\t};
+    \draw[black!40, line width=0.5pt] ($(h.south)+(-0.5*\w,0)$) -- ($(h.south)+(0.5*\w,0)$);
+  }
+  % arrows: parse -> three probes (left bus), probes -> checks (right bus)
+  \draw[arr] (pdf) -- (s1);
+  \coordinate (bl) at ($(s1.east)+(0.15in,0)$);
+  \coordinate (br) at ($(s5.west)+(-0.15in,0)$);
+  \draw[ln] (s1.east) -- (bl);
+  \draw[ln] (bl |- s2.west) -- (bl |- s4.west);
+  \foreach \s in {s2,s3,s4} {\draw[arr] (bl |- \s.west) -- (\s.west); \draw[ln] (\s.east) -- (br |- \s.east);}
+  \draw[ln] (br |- s2.east) -- (br |- s4.east);
+  \draw[arr] (br) -- (s5.west);
+  \fill[black!70] (bl) circle (1.1pt) (br) circle (1.1pt);
+  \draw[arr] (s5) -- (s6);
+  \draw[arr] (s5.south) -- (aud.north);
+  \coordinate (bo) at ($(s6.east)+(0.12in,0)$);
+  \draw[ln] (s6.east) -- (bo);
+  \draw[arr] (bo) |- (o1.west);
+  \draw[arr] (bo) |- (o2.west);
+  \fill[black!70] (bo) circle (1.1pt);
+  % artefacts under the boxes
+  \node[art, below=1pt of s1] {evidence pack};
+  \node[art, anchor=north] at ($(s5.south)+(0.42in,-0.02in)$) {rejected};
+  \node[art, below=1pt of s6] {verified, SI units};
+  % legend
+  \begin{scope}[shift={(0.55in,-1.22in)}]
+    \tikzset{key/.style={minimum width=10pt, minimum height=7pt, inner sep=0pt, rounded corners=1pt}}
+    \node[key, fill=black!6, draw=black!35] (k1) at (0in,0) {};
+    \node[right=3pt of k1, inner sep=0pt] {data preparation};
+    \node[key, fill=ournavy, draw=ournavy] (k2) at (1.35in,0) {};
+    \node[right=3pt of k2, inner sep=0pt] {model proposes claims};
+    \node[key, draw=ourblue, line width=0.8pt, fill=white] (k3) at (2.95in,0) {};
+    \node[right=3pt of k3, inner sep=0pt] {code verifies and assembles};
+    \node[key, fill=ournavy, draw=ourorange, line width=1.3pt] (k4) at (4.75in,0) {};
+    \node[right=3pt of k4, inner sep=0pt] {new in this work};
+  \end{scope}
+\end{tikzpicture}

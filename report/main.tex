@@ -1,12 +1,25 @@
 \documentclass[conference]{IEEEtran}
 % Template: IEEE conference template (version 6/27/2024), IEEEtran.cls.
 \usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{url}
+\usepackage{array}
+\usepackage{pifont}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\definecolor{ourblue}{HTML}{1F5FA8}
+\definecolor{ournavy}{HTML}{1B2A4A}
+\definecolor{ourorange}{HTML}{E8710A}
+\definecolor{ourteal}{HTML}{12806F}
+\definecolor{ourred}{HTML}{C0392B}
+\definecolor{ourgreen}{HTML}{2E8B57}
 \usepackage[hidelinks]{hyperref}
 
 \begin{document}
@@ -56,10 +69,20 @@ as PDF text, figures and image tables. RoCktNet~\cite{rocktnet} showed that sche
 netlists at scale; the specification and the system-level structure of each design are still missing.
 
 \emph{What.} We extend RoCktNet with two components that share one interface. Part A (Sec.~\ref{sec:parta}) extracts
-an evidence-grounded design task from each paper. Part B (Sec.~\ref{sec:partb}) % TODO(Part B): one-sentence strategy.
+an evidence-grounded design task from each paper (Fig.~\ref{fig:teaser}). Part B (Sec.~\ref{sec:partb}) % TODO(Part B): one-sentence strategy.
 The design task refers to the paper's topology figure, which Part B parses into a block graph; together with
 RoCktNet's netlists this yields an extended Circuit Information Sheet whose objectives can be checked in simulation
 (Sec.~\ref{sec:integration}).
+
+\begin{figure}[t]
+\centering
+\input{figures/tikz_teaser.tex}
+\caption{What Part A does: an analog-circuit paper goes in; a design task comes out, with objectives, constraints,
+test conditions and results separated, each item linked to its page and quote, and missing information listed
+explicitly instead of guessed. (Excerpt of the output for the worked example of Sec.~\ref{sec:a-zhang}.)}
+\label{fig:teaser}
+\end{figure}
+
 
 \input{partA}
 

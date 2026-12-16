@@ -4,6 +4,14 @@
 \section{Part A: From Analog-Circuit Papers to Evidence-Grounded Design Tasks}
 \label{sec:parta}
 
+\begin{figure*}[t]
+\centering
+\input{figures/tikz_compare.tex}
+\caption{How specifications are usually pulled from papers (top) and how Part A does it (bottom). Percentages are
+value recall on the 27 held-out papers: RoCktNet's regular-expression extraction against our final system.}
+\label{fig:a-compare}
+\end{figure*}
+
 \subsection{Motivation and strategy}
 The specification behind an analog circuit lives in its paper, not in machine-readable form. RoCktNet~\cite{rocktnet}
 turns schematic images into simulation-verified netlists and a Circuit Information Sheet (CIS), but its specification
@@ -16,7 +24,7 @@ are spread over about four pages of text, captions, plots and tables; and (iii) 
 without a text layer. In addition, a language model asked for ``the specs'' produces fluent numbers that are not in the
 paper~\cite{factscore}.
 
-Part A therefore follows one design rule: \emph{the model proposes, code verifies and assembles}. A vision-language
+Part A therefore follows one design rule (Fig.~\ref{fig:a-compare}): \emph{the model proposes, code verifies and assembles}. A vision-language
 model (Qwen2.5-VL~\cite{qwen25vl}) proposes claims, each with a verbatim quote; deterministic code accepts only claims
 it can locate in the paper, converts units, assigns each item to objectives, constraints, test conditions, design
 variables or reported results, and lists every checklist item it did not find as ``not stated in source''. No model is
@@ -38,19 +46,22 @@ extends RoCktNet's CIS and can be checked against Part B's block graphs and an n
 No public dataset pairs analog-circuit papers with design-task annotations, so we built one
 (Table~\ref{tab:a-data}, Fig.~\ref{fig:a-data}).
 
-\emph{Corpus construction.} We selected papers that state targets, operating conditions and measured results
-explicitly, as the course brief asks. The corpus was built in three rounds, and each paper's split was fixed when it
-was added, before any pipeline output on it existed. (1)~\emph{Pilot}: open-access arXiv papers, including the OTA
-paper from our proposal. (2)~\emph{arXiv expansion}: candidates for each circuit family were downloaded by a script
-that pins the arXiv version and SHA-256 of every PDF. Of 24 arXiv candidates we kept 15 and dropped 9, with the reason
-recorded (self-contradictory or inconsistent values, design-space studies without a single circuit, too few stated
-specifications, incomplete PDF text). (3)~\emph{IEEE papers}: Vikram Verma selected 23 JSSC, TCAS-I and TVLSI papers,
-including the three examples named in the brief, so that the corpus covers 10 circuit families (LDO, LNA, power
-amplifier, bandgap reference, OTA, op-amp, DC-DC converter, oscillator, circulator, general amplifier). A manifest
-records the URL or DOI, version and SHA-256 of every PDF; IEEE PDFs are kept locally and not redistributed. The final
-split is 11 \emph{dev} papers (4 arXiv + 7 IEEE), used for every prompt, code and threshold decision, and 27
-\emph{held-out} papers (11 + 16), run once after the protocol was frozen. Three held-out papers had been opened during
-the pilot; we report results with and without them.
+\emph{How the dataset was created.} The dataset was built in two steps: AI drafting, then manual curation. First, an
+AI assistant drafted an initial set: candidate papers for each circuit family (open-access arXiv papers fetched by a
+script that pins the arXiv version and SHA-256 of every PDF) and, for every paper, candidate reference items read from
+the PDF pages only. Second, Vikram Verma manually filtered and curated this draft into an analog-circuit-focused
+dataset. Of 24 arXiv candidates he kept 15 and dropped 9, with the reason recorded (self-contradictory values,
+design-space studies without a single circuit, too few stated specifications, incomplete PDF text); he added 23 JSSC,
+TCAS-I and TVLSI papers, including the three examples named in the course brief, so that the corpus covers 10 analog
+families (LDO, LNA, power amplifier, bandgap reference, OTA, op-amp, DC-DC converter, oscillator, circulator, general
+amplifier); and he checked every reference item of every paper against the source PDF, including values printed only
+in image tables and figures, correcting wrong items, removing unsupported ones and adding missed ones. Papers were kept
+only if they state targets, operating conditions and measured results explicitly, as the brief asks. This curated
+dataset is used throughout Part A, for every tuning decision and every reported number. Each paper's split was fixed
+when it was added, before any pipeline output on it existed: 11 \emph{dev} papers (4 arXiv + 7 IEEE), used for every
+prompt, code and threshold decision, and 27 \emph{held-out} papers (11 + 16), run once after the protocol was frozen.
+Three held-out papers had been opened during an earlier pilot; we report results with and without them. A manifest
+records the URL or DOI, version and SHA-256 of every PDF; IEEE PDFs are not redistributed.
 
 \begin{table}[t]
 \caption{Corpus and human-verified reference set.}
@@ -73,8 +84,9 @@ All reference items$^{\dagger}$ & 483 & 1{,}174 & 1{,}657\\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig2_dataset.pdf}
-\caption{Dataset. (a) Papers per circuit family and split (grey: dev, blue: held-out). (b) Reference items per type.}
+\includegraphics[width=\textwidth]{figures/figd_dataset.pdf}
+\caption{The curated dataset. (a) Papers per circuit family and split (grey: dev, blue: held-out). (b) Verified
+reference items per type. (c) Role of each numeric value: papers report far more results than requirements.}
 \label{fig:a-data}
 \end{figure*}
 
@@ -87,18 +99,13 @@ condition patterns (e.g., ``at 20\,mA load''), acceptable pages, a 1\% relative 
 \emph{family checklist} of what a designer needs for that circuit family (for an LDO: input range, output voltage,
 dropout, load range, quiescent current, PSRR, transient response, \dots), each marked stated or not stated. The
 checklist is how ``missing information'' is scored. Roles matter because the same voltage can be a requirement, a
-fixed condition or a measured result. Of the 701 values, 372 are measured results, 172 implementation constraints, 91
-simulated results, 36 test definitions, 15 unspecified results and only 15 explicit design requirements. Papers
-report far more results than requirements, which is why the pipeline never promotes a measured result to an
-objective.
+fixed condition or a measured result. Only 15 of the 701 values are explicit design requirements
+(Fig.~\ref{fig:a-data}c), which is why the pipeline never promotes a measured result to an objective.
 
-\emph{Annotation process.} (1) \emph{Drafting:} for each paper an AI assistant drafted candidate reference items
-from the PDF pages only; it never saw pipeline output, so the reference cannot inherit pipeline errors.
-(2) \emph{Manual verification:} Vikram Verma checked every item of every paper against the source PDF, including
-values that appear only in image tables and figures, corrected wrong items, removed unsupported ones and added missed
-ones; each file records reviewer, method and date, and is marked \texttt{human\_verified}. (3) \emph{Freeze:} the
-SHA-256 of every reference file is part of the frozen protocol; scoring refuses to run if any file changes. All results
-in this report are scored against this human-verified reference set.
+\emph{Safeguards.} The drafts never saw pipeline output, so the reference cannot inherit pipeline errors; each
+verified file records reviewer, method and date and is marked \texttt{human\_verified}; and the SHA-256 of every
+reference file is part of the frozen protocol, so scoring refuses to run if any file changes. All results in this
+report are scored against this human-verified reference set.
 
 % ----------------------------------------------------------------------
 \subsection{Methodology: the extraction pipeline}
@@ -108,9 +115,10 @@ verifies and assembles them. Decoding is greedy, so every run is repeatable.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig1_pipeline.pdf}
-\caption{Part A pipeline. Blue boxes call Qwen2.5-VL; black boxes are deterministic code; the orange box is the
-table-OCR stage (Stage T) added in this work.}
+\input{figures/tikz_pipeline.tex}
+\caption{Part A pipeline. Dark boxes call Qwen2.5-VL, which only proposes claims; outlined boxes are deterministic
+code, which verifies and assembles them. Stage 4 (orange outline) is the table-OCR stage added in this work.
+Rejected claims never reach the task; they are kept with the reason in an audit file.}
 \label{fig:a-pipe}
 \end{figure*}
 
@@ -190,18 +198,18 @@ with the bf16 weights on the identical frozen inputs (Sec.~\ref{sec:a-bf16}).
 \label{tab:a-compute}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}p{0.43\columnwidth}p{0.27\columnwidth}p{0.24\columnwidth}@{}}
+\begin{tabular}{@{}p{0.55\columnwidth}ll@{}}
 \toprule
 Step & Machine & Weights\\
 \midrule
-1 Parse (Docling) & cluster, A100 & --\\
-2--3 Numeric and descriptive claims, plain and structured, 7B and 32B & cluster, A100 & bf16\\
-Table crops and EasyOCR & laptop CPU & --\\
-4 Stage T: dev tuning and frozen held-out run & laptop GPU, llama.cpp & 8-bit (7B), 3-bit (32B)\\
-Scoring and statistics & laptop CPU$^{\ast}$ & --\\
-4 Stage T: replication and post-hoc fixes & cluster, A100 & bf16\\
+1 Parse (Docling) & cluster A100 & --\\
+2--3 Claims: plain/structured, 7B/32B & cluster A100 & bf16\\
+4 Table crops and EasyOCR & laptop CPU & --\\
+4 Stage T: dev tuning, frozen held-out run & laptop GPU$^{\ast}$ & 8 / 3-bit\\
+Scoring and statistics & laptop CPU$^{\ddagger}$ & --\\
+4 Stage T: replication, post-hoc fixes & cluster A100 & bf16\\
 \bottomrule
-\multicolumn{3}{@{}l}{\scriptsize $^{\ast}$Verified to reproduce the cluster scores exactly.}
+\multicolumn{3}{@{}p{\columnwidth}@{}}{\scriptsize $^{\ast}$llama.cpp; 7B at 8 bits, 32B at 3 bits. $^{\ddagger}$Verified to reproduce the cluster scores exactly.}
 \end{tabular}
 \end{table}
 
@@ -213,10 +221,11 @@ All numbers come from the frozen run on the 27 held-out papers, scored against t
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig3_main_results.pdf}
+\includegraphics[width=\textwidth]{figures/figm_main_results.pdf}
 \caption{Held-out results for all seven systems (27 papers, 499 reference values). (a) Value recall; the dashed line
 marks RoCktNet. (b) Strict numeric F1 (RoCktNet's unlabelled strings cannot be scored strictly). (c) Share of model
-claims rejected by the grounding checks. Whiskers: 95\% paper-level bootstrap intervals.}
+claims rejected by the grounding checks. Shades: plain text, structured evidence, structured + table OCR.
+Whiskers: 95\% paper-level bootstrap intervals.}
 \label{fig:a-main}
 \end{figure*}
 
@@ -257,7 +266,7 @@ papers, worse on 3, $p=1.6\times10^{-4}$) and by $+0.196$ for 7B (0.146$\to$0.34
 with a lower unsupported rate. 7B + OCR still beats RoCktNet on pooled recall ($+0.128$ [0.057, 0.200]), but only on
 16 of 27 papers (8 worse, sign test $p=0.15$), so the 7B advantage is not uniform.
 
-\emph{Table OCR adds values without adding unsupported claims} (Fig.~\ref{fig:a-ocr}). For 32B, Stage T made 189
+\emph{Table OCR adds values without adding unsupported claims} (Fig.~\ref{fig:a-main}, darkest bars). For 32B, Stage T made 189
 claims from 16 accepted held-out tables; 64 new facts were kept (13 papers), 49 duplicates were dropped and 76 claims
 were rejected. Value recall rose by $+0.064$ [0.033, 0.098] (12 papers up, none down, $p=4.9\times10^{-4}$) while the
 unsupported rate barely moved (0.351$\to$0.355). The strict-F1 gain ($+0.021$ [$-$0.001, 0.048]) is \emph{not}
@@ -268,19 +277,11 @@ decision made before the freeze.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig4_ocr_effect.pdf}
-\caption{Effect of table OCR on dev (where it was adopted) and held-out (frozen, run once), for value recall (a, b)
-and strict F1 (c, d).}
-\label{fig:a-ocr}
-\end{figure}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.86\textwidth]{figures/fig5_per_paper.pdf}
-\caption{Value recall per held-out paper, sorted by the final system; $n$ = reference values in the paper. The
-highlighted row is the worked example (Sec.~\ref{sec:a-zhang}).}
+\includegraphics[width=\columnwidth]{figures/figp_per_paper.pdf}
+\caption{Value recall per held-out paper, sorted by the final system; the number in parentheses is the paper's
+reference values. The highlighted row is the worked example (Sec.~\ref{sec:a-zhang}).}
 \label{fig:a-perpaper}
-\end{figure*}
+\end{figure}
 
 \emph{Breakdowns.} The gain holds across families: 32B + OCR reaches 0.88 on LNAs, 0.80 on LDOs, 0.75 on op-amps and
 0.73 on power amplifiers, against 0.24--0.29 for RoCktNet; the weakest families are bandgap references (0.51) and
@@ -293,13 +294,13 @@ hardest (0.44 vs.\ 0.11 for RoCktNet); they are often stated only in figure capt
 Final F1: circuit type 1.00, missing information 0.89, topology 0.80 (0.30 on plain text, because Docling attaches
 captions to the schematic), function 0.67, design variables 0.52, stated objectives 0.42 and test conditions 0.31.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{figures/fig6_fields_and_errors.pdf}
+\includegraphics[width=\columnwidth]{figures/figf_fields.pdf}
 \caption{(a) F1 per descriptive field for the same 32B model on three inputs. (b) What happened to each of the 499
 held-out reference values in the final system.}
 \label{fig:a-fields}
-\end{figure*}
+\end{figure}
 
 % ----------------------------------------------------------------------
 \subsection{Full-precision replication of the table stage}
@@ -341,25 +342,17 @@ bf16 + table fixes (post-hoc) & .701 [.64,.76] & .294 & .353 & 75\\
 Our worked example is the held-out JSSC 2016 paper by Tong, Lee, Zhang, Brooks and Wei~\cite{zhang16}: a fully
 integrated 4:1 symmetric-ladder switched-capacitor converter in 40\,nm CMOS that divides a 3.6\,V input into four
 stacked $\approx$0.9\,V layers, with hybrid feedback to lower ripple and reconfigurable flying capacitors that follow the
-load mismatch. Table~\ref{tab:a-zhang} shows an excerpt of the extracted task; every line carries its page, section,
-figure and quote in the JSON.
+load mismatch. Fig.~\ref{fig:a-zhang} follows it from the page to the task; every line of the task carries its
+page, section, figure and quote in the JSON.
 
-\begin{table}[t]
-\caption{Excerpt of the extracted design task for the worked example (32B, final system).}
-\label{tab:a-zhang}
-\centering\footnotesize
-\begin{tabular}{@{}p{0.2\columnwidth}p{0.74\columnwidth}@{}}
-\toprule
-Part & Extracted items (page)\\
-\midrule
-Circuit & 4-to-1 symmetric-ladder SC DC-DC converter; reconfigurable flying capacitance, hybrid feedback (p.\,1)\\
-Objectives & every layer $\geq$800\,mV (p.\,7); reduce ripple under mismatched loads; efficiency over a wide load range (p.\,2)\\
-Constraints & 3.6\,V input; 40\,nm process; 16 cores (p.\,2); 37.5\,pF unit / 4.5\,nF total flying capacitance (p.\,4); 250\,MHz interleaved switching (p.\,5)\\
-Test cond. & dynamic loads in several layers (Fig.~13); unbalanced load, higher current in Layer 1 (Fig.~14)\\
-Results & ripple 25\,mV (hybrid control off) / 18\,mV (on); efficiency 87\% (p.\,2, 7)\\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{figure*}[t]
+\centering
+\input{figures/tikz_zhang.tex}
+\caption{Worked example: the held-out JSSC 2016 converter paper~\cite{zhang16}. (a) Values in the text that the
+pipeline extracted (highlighted). (b) Part of the extracted design task. (c) Reference values found. (d) The
+image-only comparison table on p.\,9 and why the frozen run missed it. Paper excerpts reproduced for illustration.}
+\label{fig:a-zhang}
+\end{figure*}
 
 \emph{Accuracy.} The final system finds 12 of the 18 reference values (RoCktNet 6, 7B pipeline 9). Circuit type,
 function and topology match, and all three stated objectives are found. Only 2 of 18 values match \emph{strictly},

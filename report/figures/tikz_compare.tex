@@ -1,0 +1,38 @@
+% Fig. 2 (comparison): typical spec extraction vs. ours. Full text width (7.16in).
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=3.6pt]},
+    box/.style={draw=black!55, rounded corners=1.5pt, align=center, minimum height=0.44in,
+                text width=0.98in, inner sep=2pt, fill=white},
+    model/.style={box, fill=ournavy, draw=ournavy, text=white},
+    code/.style={box, draw=ourblue, line width=0.8pt},
+    data/.style={box, fill=black!6, draw=black!35},
+    bad/.style={box, fill=ourred!7, draw=ourred, line width=0.8pt},
+    good/.style={box, fill=ourgreen!9, draw=ourgreen, line width=0.8pt},
+    tag/.style={font=\scriptsize\bfseries, align=center, text width=0.58in, inner sep=2pt},
+    arr/.style={->, line width=0.7pt, black!70}]
+  \def\dx{1.17in}\def\xo{0.98in}\def\yb{-0.66in}
+  % typical lane
+  \node[tag, text=black!70] (l1) at (0,0) {Typical\\spec extraction};
+  \node[data] (a1) at (\xo,0) {Paper PDF};
+  \node[data] (a2) at ($(a1)+(\dx,0)$) {Raw text layer\\\textit{columns interleaved}};
+  \node[box]  (a3) at ($(a2)+(\dx,0)$) {Regex or one-shot\\LLM prompt};
+  \node[box]  (a4) at ($(a3)+(\dx,0)$) {Flat list of strings\\\texttt{"3.6 V", "87\%"}, \dots};
+  \node[bad]  (a5) at ($(a4)+(\dx,0)$) {No source, no roles;\\gaps look like zeros};
+  % our lane
+  \node[tag, text=ourblue] (l2) at (0,\yb) {Ours\\(Part A)};
+  \node[data]  (b1) at (\xo,\yb) {Paper PDF};
+  \node[data]  (b2) at ($(b1)+(\dx,0)$) {Layout parse\\\textit{sections, tables, figures}};
+  \node[model] (b3) at ($(b2)+(\dx,0)$) {VLM reads each page\\and image tables (OCR)};
+  \node[code]  (b4) at ($(b3)+(\dx,0)$) {Code verifies each\\claim: quote, value, unit};
+  \node[good]  (b5) at ($(b4)+(\dx,0)$) {Design task: roles, units,\\quote per item,\\missing info listed};
+  \foreach \i/\j in {1/2,2/3,3/4,4/5} {\draw[arr] (a\i) -- (a\j); \draw[arr] (b\i) -- (b\j);}
+  % outcomes
+  \node[anchor=west, text=ourred, align=center, inner sep=1pt] (r1) at ($(a5.east)+(3pt,0)$)
+       {{\small\bfseries 24.8\%}\\of values};
+  \node[anchor=west, text=ourgreen!75!black, align=center, inner sep=1pt] (r2) at ($(b5.east)+(3pt,0)$)
+       {{\small\bfseries 70.1\%}\\of values};
+  % lane backgrounds
+  \begin{scope}[on background layer]
+    \node[fit=(l1)(a1)(a5)(r1), fill=black!3, rounded corners=3pt, inner sep=3pt] {};
+    \node[fit=(l2)(b1)(b5)(r2), fill=ourblue!5, rounded corners=3pt, inner sep=3pt] {};
+  \end{scope}
+\end{tikzpicture}
