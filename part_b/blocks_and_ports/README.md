@@ -2,6 +2,10 @@
 
 This component contains Nicholas Ofoe's block detection, OCR, port evaluation, and graph handoff code. It covers YOLOv6-N, YOLO11-S, Faster R-CNN, and OpenCV. The fixed split contains 25 training, 5 validation, and 5 held-out images. Directed-edge tracing and scoring are separate team components.
 
+## Final evaluation
+
+See the [fixed-split report](evaluation/docs/report.md) and [replay instructions](evaluation/README.md) for detector fusion, OCR and the directed-wire audit. The replay uses saved predictions and the team connectivity component.
+
 ## Component layout
 
 - The Python scripts in this directory export data, train and evaluate detectors, score ports and OCR, and build graph archives.

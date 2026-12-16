@@ -1,0 +1,14 @@
+/data/
+/runs/
+/models/
+/.venv/
+/EXP09/
+__pycache__/
+*.py[cod]
+*.zip
+*.pt
+*.pth
+*.whl
+*.onnx
+*.log
+.DS_Store
