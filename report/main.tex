@@ -56,7 +56,8 @@ extraction (paired difference $+0.45$, 95\% CI [0.38, 0.52]), and is ahead on al
 annotated diagrams (276 blocks, 903 ports), more than 90\% of false ports came from boxes that matched no real block.
 Choosing box cutoffs by downstream port F1 and keeping only boxes that two detectors agree on (Vote4) raises pooled port
 F1 over YOLO11-S, the best single detector on development, from 54.3\% to 65.0\% on five paper-level folds and from 34.5\% to 44.1\% on a fixed
-test split, closing 40--44\% of the gap to manual boxes.
+test split, closing 40--44\% of the gap to manual boxes. Tracing wires from these ports reaches 73.3\% wire F1 on four
+test diagrams but recovers only 4 of 32 reference directed edges.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -96,29 +97,31 @@ explicitly instead of guessed. (Excerpt of the output for the worked example of 
 % ======================================================================
 \section{Integration of Parts A and B}
 \label{sec:integration}
-Both parts write JSON validated against shared schemas: \texttt{design\_task.v2} (Part A), \texttt{block\_graph}
-(Part B) and \texttt{cis\_extended}, which combines RoCktNet's CIS metadata, the design task and the block graphs. Part A
-records the paper, page and figure id of the topology figure; Part B returns a block graph keyed by the same figure id,
-and a linker attaches it to the task. A spec-check module takes the task's objectives (with their operators) and test
+The parts share JSON schemas: \texttt{design\_task.v2} (Part A), \texttt{block\_graph} (Part B) and
+\texttt{cis\_extended}, which combines RoCktNet's CIS metadata, the design task and the block graphs. Part A records the
+paper, page and figure id of the topology figure, and a linker attaches any block graph keyed by the same figure id to
+the task. Part B's current exports use its own handoff format (stable image, block and port IDs, boxes, scores, OCR
+labels and ports, plus Wu's nets and directed module edges), whose fields map onto the \texttt{blocks}, \texttt{ports}
+and \texttt{signal\_edges} of \texttt{block\_graph}; the conversion and a run of Part B on Part A's topology figures
+are future work. A spec-check module takes the task's objectives (with their operators) and test
 conditions, compares them with simulated metrics, and distinguishes ``spec not stated'' from ``metric not simulated''.
 The linker and spec check are unit-tested on fixtures; running the loop on all papers is future work.
-% TODO(team): update if Part B outputs were linked on real papers.
 
 % ======================================================================
 \section{Team members and division of work}
 \label{sec:team}
 \begin{itemize}
-\item \textbf{Vikram Verma}: all of Part A (sole contributor): corpus selection and manifest, the reference
+\item \textbf{Vikram Verma} (all of Part A, sole contributor): corpus selection and manifest, the reference
 set (drafting workflow and manual verification of every item), the extraction pipeline (parsing, numeric and
 descriptive probes, table OCR, grounding checks, assembly), the evaluation and frozen protocol, all Part A experiments
 on the cluster and the laptop, the Part A code in the repository, and Section~\ref{sec:parta} of this report.
-\item \textbf{Nicholas Tetteh Ofoe}: Part B blocks, labels and ports: the block-diagram corpus (collection,
+\item \textbf{Nicholas Tetteh Ofoe} (Part B blocks, labels and ports): the block-diagram corpus (collection,
 annotation of blocks, ports, labels, terminals and groups, and the fixed split); fine-tuning and evaluation of
 YOLOv6-N, YOLO11-S and Faster R-CNN and the OpenCV baseline; the geometric port search, OCR and hybrid OCR; the
 false-port audit and score filtering; the learned and DINOv2 port heads; Vote4 and Combined consensus; the five-fold
 and historical-split evaluations; the direction-recovery rules (G2, H, I) and the edge audit; the graph handoff; the
 Part B code in \texttt{part\_b/blocks\_and\_ports}; and Section~\ref{sec:partb} of this report.
-\item \textbf{Yichang Wu}: Part B connectivity and signal direction: wire extraction with HAWPv3 and residual
+\item \textbf{Yichang Wu} (Part B connectivity and signal direction): wire extraction with HAWPv3 and residual
 recovery, text masking, crossing classification, net construction, port attachment and baseline direction inference;
 the wire, net, port and directed-edge evaluation; the code in \texttt{part\_b/wyc-circuit-connectivity}; and
 Section~\ref{sec:b-wu} of this report.
@@ -131,8 +134,8 @@ has a role, a unit, a page and a quote, and missing information is stated explic
 reading image tables made the difference; the next gains are canonical names and roles.
 Part B shows that, for block diagrams, the quality of block proposals decides the quality of ports: extra boxes caused
 more than 90\% of false ports, and choosing boxes by detector agreement recovers about 40\% of the gap to manual boxes
-on both development and test data. Learned port heads did not beat a geometric rule, and directed edges remain the
-weakest link; complete port-to-port reference graphs on new diagrams are the next step.
+on both development and test data. Learned port heads did not beat a geometric rule. Wu's tracer recovers most wires
+(73.3\% wire F1) but few directed edges (4 of 32), so directed edges remain the weakest link; complete port-to-port reference graphs on new diagrams are the next step.
 
 % ======================================================================
 \begin{thebibliography}{00}
