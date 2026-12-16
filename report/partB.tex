@@ -639,9 +639,9 @@ precision is 100\%, but recall is only 12.5\% (4 TP, 0 FP, 28 FN): the few predi
 reference edges are missed. The 69/110 linked ports measure attachment coverage, not whether every assigned net is
 correct.
 
-\emph{Limitations and recommended next steps.} The high wire recall and low net precision show that many points from
+\emph{Negative results and recommended next steps.} The high wire recall and low net precision show that many points from
 separate reference nets were grouped together; detecting a stroke does not by itself establish electrical
-connectivity. Improving junction and crossover handling is a possible way to reduce such merges. The upstream
+connectivity. A possible cause is that ambiguous crossovers are treated as junctions, merging distinct nets. Future work could use local visual context and port constraints to distinguish crossovers from true junctions and test whether this reduces false merges. The upstream
 predictions lack external terminals, and direction inference covers a limited set of symbols.
 
 \emph{Conclusion.} The pipeline recovers wires, nets, ports, and directed edges from upstream detections. The
@@ -653,7 +653,7 @@ validate direction rules on independent data.
 \subsection{Direction recovery on the consensus pipeline}
 \label{sec:b-dir}
 \emph{Relation to Sec.~\ref{sec:b-wu}.} Wu's evaluation uses the filtered YOLOv6 export on the four diagrams in his
-test scope; the CMOS diagram is outside that scope. This subsection runs his tracer on the Combined and YOLO11-S
+test scope; the CMOS diagram was excluded after the instructor confirmed that it did not meet the test criteria. This subsection runs his tracer on the Combined and YOLO11-S
 exports of Sec.~\ref{sec:b-results} for all five test diagrams. His references are directed \emph{module} pairs;
 no reference exists at the level of individual ports and wires, which is the level of the audit below.
 
