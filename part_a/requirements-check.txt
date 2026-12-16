@@ -1,0 +1,9 @@
+# Lightweight dependencies for the quick check (tests, statistics, figures, schema validation).
+# No GPU, model weights or PDFs needed. The full pipeline uses requirements.txt instead.
+pytest
+numpy==1.26.4
+pandas==2.2.3
+jsonschema==4.23.0
+pint==0.24.4
+matplotlib==3.9.4
+PyMuPDF==1.25.5

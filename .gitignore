@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Part A: downloaded papers, model caches, regenerated figures
+part_a/data/papers/
+part_a/data/papers_v2/
+part_a/data/papers_v3/
+part_a/data/papers_ieee/
+part_a/.cache/
+part_a/results/report/figures_v2/
+*.part
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
