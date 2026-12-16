@@ -1,0 +1,384 @@
+{
+  "schema_version": "2.0",
+  "task_id": "lna_2512_00443",
+  "source": {
+    "paper_id": "lna_2512_00443",
+    "title": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+    "pdf_sha256": "7682de3ba7daf29ae8265442dc53a4c87eaf951bc8673103bedce01b5d69f04b",
+    "pages_processed": 6
+  },
+  "circuit_type": {
+    "family": "other",
+    "value": "two-stage cascode common source topology",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_49",
+        "page": 1,
+        "section": "II. PROPOSED DESIGN",
+        "ref_label": null,
+        "quote": "The proposed LNA design is a two-stage cascode common source topology, where the first stage is modified to provide SNIM (simultaneous Noise and Input Matching) using magnetically coupled feedback proposed by Enis Kobal et al. [1], and variable gain using an auxiliary transistor, as shown in Fig. 2."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-power variable-gain low noise amplifier",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_4",
+        "page": 1,
+        "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+        "ref_label": null,
+        "quote": "A Low-Power Variable Gain (VG) mm-Wave Low Noise Amplifier (LNA) is designed and simulated in a 28-nm CMOS process."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "two-stage cascode common source topology with SNIM and variable gain using an auxiliary transistor",
+    "figure": "Fig. 2",
+    "figure_source_id": "d_pictures_1",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_49",
+        "page": 1,
+        "section": "II. PROPOSED DESIGN",
+        "ref_label": null,
+        "quote": "The proposed LNA design is a two-stage cascode common source topology, where the first stage is modified to provide SNIM (simultaneous Noise and Input Matching) using magnetically coupled feedback proposed by Enis Kobal et al. [1], and variable gain using an auxiliary transistor, as shown in Fig. 2."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 0.7,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+          "ref_label": null,
+          "quote": "The amplifier also utilizes forward body biasing to reduce the supply voltage to 0.7 V and enhance power efficiency."
+        },
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "D. Forward Body Biasing",
+          "ref_label": null,
+          "quote": "The bias voltage was kept below 0.7 V to avoid forward biasing the substrate p-n junction, restricting body leakage current to 1.2 µ A, and ensuring safe operation."
+        },
+        {
+          "source_id": "d_texts_324",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "It operates using a 0.7 V supply and consumes very little power of, only 4.5 mW, with forward biasing of 0.55 V."
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "name": "process_node",
+      "operator": "=",
+      "value": 28,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_189",
+          "page": 3,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "The proposed variable-gain LNA was designed in UMC 28nm CMOS technology"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "control bias voltage Vctrl",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_325",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "Fig. 6 shows the gain (S21) variation with the control bias voltage Vctrl. The LNA achieves a maximum gain of 21 dB at 40.5 GHz with zero Vctrl and a minimum gain of 15 dB at 39.75 GHz with 0.7 V Vctrl, presenting only a maximum difference of 0.75 GHz in the maximum gain frequency."
+        }
+      ]
+    }
+  ],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q2",
+        "name": "peak_dc_gain",
+        "operator": "=",
+        "value": 21,
+        "unit": "dB",
+        "conditions": "40.5 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "The proposed VG-LNA achieves a peak gain of 21 dB at 40.5 GHz with a noise figure of 2.8 dB and consumes only 4.5 mW."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "name": "noise_figure",
+        "operator": "=",
+        "value": 2.8,
+        "unit": "dB",
+        "conditions": "40.5 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "The proposed VG-LNA achieves a peak gain of 21 dB at 40.5 GHz with a noise figure of 2.8 dB and consumes only 4.5 mW."
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 4.5,
+        "unit": "mW",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "The proposed VG-LNA achieves a peak gain of 21 dB at 40.5 GHz with a noise figure of 2.8 dB and consumes only 4.5 mW."
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "name": "noise_figure",
+        "operator": "=",
+        "value": 2.3,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_156",
+            "page": 2,
+            "section": "B. Noise Analysis",
+            "ref_label": null,
+            "quote": "During design, a noise figure as low as 2.3 dB was achieved with a trade-off of reduced linearity and increased power consumption."
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "name": "dc_gain",
+        "operator": "=",
+        "value": 21,
+        "unit": "dB",
+        "conditions": "highest gain, V ctrl = 0",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_456",
+            "page": 6,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "The LNA achieves a high frequency of operation, with a 3dB bandwidth of 3743.8 GHz, and a peak gain of 21 dB with a noise figure of 2.8 dB at the highest gain."
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "name": "unity_gain_bandwidth",
+        "operator": "=",
+        "value": 3743.8,
+        "unit": "GHz",
+        "conditions": "highest gain, V ctrl = 0",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_456",
+            "page": 6,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "The LNA achieves a high frequency of operation, with a 3dB bandwidth of 3743.8 GHz, and a peak gain of 21 dB with a noise figure of 2.8 dB at the highest gain."
+          }
+        ]
+      }
+    ],
+    "simulated": [
+      {
+        "id": "q7",
+        "name": "small_signal_resistance",
+        "operator": "<=",
+        "value": 45,
+        "unit": "Ω",
+        "conditions": "operating frequency of 40 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_160",
+            "page": 3,
+            "section": "C. Variable Gain",
+            "ref_label": null,
+            "quote": "With r o,V G going as low as 45 Ω from Fig. 3, a C 0 of 0.75pF is sufficiently big enough for an operating frequency of 40 GHz."
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "name": "dc_gain",
+        "operator": "=",
+        "value": 21,
+        "unit": "dB",
+        "conditions": "40.5 GHz, zero V ctrl",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_325",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "The LNA achieves a maximum gain of 21 dB at 40.5 GHz with zero V ctrl"
+          }
+        ],
+        "source_name": "dc_gain_maximum",
+        "normalization": [
+          "name dc_gain_maximum normalised to dc_gain"
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "dc_gain",
+        "operator": "=",
+        "value": 15,
+        "unit": "dB",
+        "conditions": "39.75 GHz, 0.7 V V ctrl",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_325",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "The LNA achieves a maximum gain of 21 dB at 40.5 GHz with zero V ctrl and a minimum gain of 15 dB at 39.75 GHz with 0.7 V V ctrl"
+          }
+        ],
+        "source_name": "dc_gain_minimum",
+        "normalization": [
+          "name dc_gain_minimum normalised to dc_gain"
+        ]
+      },
+      {
+        "id": "q10",
+        "name": "dc_gain_bandwidth_maximum",
+        "operator": "=",
+        "value": 6.8,
+        "unit": "GHz",
+        "conditions": "37 GHz to 43.8 GHz, highest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_325",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "At the highest gain, the LNA has a 3-dB bandwidth between 37 GHz to 43.8 GHz, which is a span of 6.8 GHz"
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "name": "noise_figure",
+        "operator": "=",
+        "value": 2.8,
+        "unit": "dB",
+        "conditions": "42 GHz, highest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_392",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "At the highest gain, the LNA presents a very good noise figure of 2.8 dB"
+          }
+        ],
+        "source_name": "noise_figure_maximum",
+        "normalization": [
+          "name noise_figure_maximum normalised to noise_figure"
+        ]
+      }
+    ],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "test_conditions",
+      "status": "not_stated",
+      "note": "No test conditions stated in the processed pages."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "a71bd1f687f37641c2478182a34dd17f77315df88f76478c0e589884b52749e2",
+    "generated_at": "2026-12-16T02:56:00+00:00",
+    "stage_c": "v2"
+  }
+}

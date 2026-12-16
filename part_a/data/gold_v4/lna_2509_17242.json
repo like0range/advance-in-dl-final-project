@@ -1,0 +1,592 @@
+{
+ "paper_id": "lna_2509_17242",
+ "family": "lna",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 4,
+ "circuit_type": {
+  "family": "lna",
+  "value": "two-stage wideband pHEMT LNA (discrete, PCB-assembled)",
+  "acceptable_pages": [
+   1,
+   2,
+   3
+  ]
+ },
+ "function": {
+  "value": "0.3-1.5 GHz low-noise amplifier with wideband noise and power matching for a radio telescope",
+  "keywords": [
+   "low-noise",
+   "wideband",
+   "radio astronomy"
+  ]
+ },
+ "topology": {
+  "value": "two-stage inductively degenerated pHEMT LNA with series feedback, 1st-stage load manipulation via Miller effect (Cgd) for simultaneous noise and power matching, series-C shunt-L input matching network",
+  "keywords": [
+   "two-stage",
+   "miller",
+   "noise matching"
+  ],
+  "figure": "Fig. 1",
+  "acceptable_pages": [
+   1,
+   2
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "operating_frequency",
+  "supply_voltage",
+  "supply_current",
+  "power_consumption",
+  "gain",
+  "s11",
+  "s22",
+  "p1db",
+  "iip3",
+  "minimum_noise_temperature",
+  "noise_temperature_50ohm",
+  "group_delay",
+  "system_noise_temperature"
+ ],
+ "quantities": [
+  {
+   "gold_id": "lna_2509_17242_q01",
+   "name": "process_node",
+   "value": 0.1,
+   "unit": "um",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "inp"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Tech. 0.1µm InP",
+   "note": "Table I, This work; off-the-shelf InP pHEMT (M1, Diramic) and MiniCircuits SAV-541+ pHEMT (M2) on Rogers 4003C PCB."
+  },
+  {
+   "gold_id": "lna_2509_17242_q02",
+   "name": "operating_frequency",
+   "value": [
+    0.3,
+    1.5
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "This LNA is designed to operate between 0.3 to 1.5 GHz",
+   "note": "5:1 bandwidth. Also Table I 'Freq. (GHz) 0.3-1.5'."
+  },
+  {
+   "gold_id": "lna_2509_17242_q03",
+   "name": "supply_voltage",
+   "value": 4,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "core"
+   ],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The LNA core consumes 255 mW from a 4-V supply",
+   "note": "LNA core supply."
+  },
+  {
+   "gold_id": "lna_2509_17242_q04",
+   "name": "supply_voltage",
+   "value": 5,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "regulator|assembly|whole"
+   ],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "draws 90 mA from a 5-V supply",
+   "note": "Whole assembly including regulators and bias."
+  },
+  {
+   "gold_id": "lna_2509_17242_q05",
+   "name": "supply_current",
+   "value": 90,
+   "unit": "mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "5\\s*-?\\s*v|assembly|regulator"
+   ],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the whole assembly (with the regulators and biasing circuitry) draws 90 mA from a 5-V supply",
+   "note": "Measured vs nominal not explicit."
+  },
+  {
+   "gold_id": "lna_2509_17242_q06",
+   "name": "power_consumption",
+   "value": 255,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [
+    "core|4\\s*-?\\s*v"
+   ],
+   "acceptable_pages": [
+    2,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The LNA core consumes 255 mW from a 4-V supply",
+   "note": ""
+  },
+  {
+   "gold_id": "lna_2509_17242_q07",
+   "name": "gain",
+   "value": 32,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\.2\\s*db|s21"
+   ],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "S21 of 32 dB ± 1.2 dB",
+   "note": "Abstract; main text (p.3) says S21 = 33 ± 1.2 dB. Inconsistent within paper."
+  },
+  {
+   "gold_id": "lna_2509_17242_q08",
+   "name": "gain",
+   "value": 33,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\.2\\s*db|s21"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The LNA shows S21 = 33 ± 1.2 dB within the band",
+   "note": "Main text value."
+  },
+  {
+   "gold_id": "lna_2509_17242_q09",
+   "name": "gain",
+   "value": 34,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "max"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Max. Gain 34 dB",
+   "note": "Table I maximum gain."
+  },
+  {
+   "gold_id": "lna_2509_17242_q10",
+   "name": "s11",
+   "value": -8,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\.32",
+    "50\\s*-?\\s*(ω|ohm|Ω)|return loss"
+   ],
+   "acceptable_pages": [
+    1,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "exhibits a return loss (RL) of > 8 dB between 0.32 to 1.5 GHz",
+   "note": "Stated as input return loss > 8 dB in a 50-ohm system over 0.32-1.5 GHz (equivalently S11 < -8 dB); >10 dB in most of the band."
+  },
+  {
+   "gold_id": "lna_2509_17242_q11",
+   "name": "s22",
+   "value": -12,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "An output RL > 12 dB was also obtained across the whole band",
+   "note": "Output return loss > 12 dB."
+  },
+  {
+   "gold_id": "lna_2509_17242_q12",
+   "name": "p1db",
+   "value": -37,
+   "unit": "dBm",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "IP1dB > −37 dBm",
+   "note": "Input-referred P1dB; text: 'at least -37 dBm'."
+  },
+  {
+   "gold_id": "lna_2509_17242_q13",
+   "name": "iip3",
+   "value": -20,
+   "unit": "dBm",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\.1\\s*mhz"
+   ],
+   "acceptable_pages": [
+    1,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "IIP3 > −20 dBm",
+   "note": "Two-tone spacing 0.1 MHz (Fig. 4 caption)."
+  },
+  {
+   "gold_id": "lna_2509_17242_q14",
+   "name": "minimum_noise_temperature",
+   "value": 13,
+   "unit": "K",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\.5\\s*(to|-)\\s*1\\.4\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Noise parameter measurements show Tmin ≈13±4 K",
+   "note": "Abstract, 0.5-1.4 GHz. Text (p.3): Tmin within (11 to 23)±6 K between 0.5 and 1.5 GHz."
+  },
+  {
+   "gold_id": "lna_2509_17242_q15",
+   "name": "minimum_noise_temperature",
+   "value": [
+    11,
+    23
+   ],
+   "unit": "K",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\.5\\s*and\\s*1\\.5\\s*ghz|0\\.5\\s*(to|-)\\s*1\\.5"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "exhibits T min within (11 to 23)±6 K between 0.5 and 1.5 GHz",
+   "note": ""
+  },
+  {
+   "gold_id": "lna_2509_17242_q16",
+   "name": "noise_temperature_50ohm",
+   "value": 18,
+   "unit": "K",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\.5\\s*(to|-)\\s*1\\.4\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "noise temperatures T50Ω≈18±6 K between 0.5 to 1.4 GHz",
+   "note": "Table I gives T50 (15 to 40)±6 K in 50-ohm environment; conclusion: sub-20 K between 0.5 and 1.4 GHz."
+  },
+  {
+   "gold_id": "lna_2509_17242_q17",
+   "name": "noise_temperature_50ohm",
+   "value": [
+    15,
+    40
+   ],
+   "unit": "K",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "T50Ω(K) (15 to 40)±6+",
+   "note": "Table I, over full band presumably."
+  },
+  {
+   "gold_id": "lna_2509_17242_q18",
+   "name": "group_delay",
+   "value": 2,
+   "unit": "ns",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\.4\\s*to\\s*1\\.5"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The group delay was <2 ns from 0.4 to 1.5 GHz",
+   "note": "Peaks at 6.5 ns below 0.4 GHz."
+  },
+  {
+   "gold_id": "lna_2509_17242_q19",
+   "name": "system_noise_temperature",
+   "value": 30,
+   "unit": "K",
+   "operator": "<=",
+   "accepted_operators": [
+    "<=",
+    "<",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "tsys|system"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the proposed design is capable of achieving Tsys ≲30 K",
+   "note": "Preliminary telescope system measurement, not LNA-only."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "lna_2509_17242_t01",
+   "value": "S-parameter measurement in a 50-ohm system over 0.3-1.5 GHz",
+   "keywords": [
+    "s-parameter",
+    "50"
+   ],
+   "acceptable_pages": [
+    1,
+    3
+   ]
+  },
+  {
+   "gold_id": "lna_2509_17242_t02",
+   "value": "two-tone IIP3 measurement with 0.1 MHz tone spacing and IP1dB measurement",
+   "keywords": [
+    "two-tone",
+    "0.1 mhz"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "lna_2509_17242_t03",
+   "value": "noise-parameter measurement with source-pull Y-factor method, input connector de-embedded with TRL kit, three noise sources",
+   "keywords": [
+    "noise parameter",
+    "source-pull",
+    "y-factor"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "lna_2509_17242_t04",
+   "value": "on-telescope system noise temperature measurement with CHORD demonstrator dishes",
+   "keywords": [
+    "tsys",
+    "telescope"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "lna_2509_17242_v01",
+   "value": "first-stage load capacitance CL",
+   "keywords": [
+    "cl"
+   ]
+  },
+  {
+   "gold_id": "lna_2509_17242_v02",
+   "value": "second-stage C3 and L5 (gain flattening / Miller input impedance)",
+   "keywords": [
+    "c3",
+    "l5"
+   ]
+  },
+  {
+   "gold_id": "lna_2509_17242_v03",
+   "value": "gate and source inductors Lg, Ls and extra gate-source capacitor Cext",
+   "keywords": [
+    "lg",
+    "ls",
+    "cext"
+   ]
+  },
+  {
+   "gold_id": "lna_2509_17242_v04",
+   "value": "input matching network series-C shunt-L (C1, C2, L1, L2)",
+   "keywords": [
+    "matching network"
+   ]
+  },
+  {
+   "gold_id": "lna_2509_17242_v05",
+   "value": "choice of off-the-shelf transistors M1, M2",
+   "keywords": [
+    "transistor"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "lna_2509_17242_o01",
+   "value": "operate between 0.3 and 1.5 GHz (5:1 bandwidth) with wideband noise and power matching to the co-designed antenna feed",
+   "keywords": [
+    "0.3",
+    "1.5 ghz",
+    "noise matching"
+   ]
+  },
+  {
+   "gold_id": "lna_2509_17242_o02",
+   "value": "satisfy CHORD bandwidth and sensitivity requirements; operate outdoors in a radome; low part cost (1500 LNAs)",
+   "keywords": [
+    "chord",
+    "sensitivity"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "gain": "stated",
+  "noise_figure": "stated",
+  "s11": "stated",
+  "iip3": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "Discrete PCB LNA, not an IC; 'process_node' is the InP pHEMT technology listed in Table I (0.1 um InP). Noise temperatures Tmin/T50 are stated numerically, and measured NF curves are explicitly presented in Fig.4(b). Therefore noise_figure availability is stated; no precise numeric NF is read from the plot. S21 is 32 +/- 1.2 dB in the abstract but 33 +/- 1.2 dB in the text; both kept. S11 encoded as < -8 dB from 'return loss > 8 dB'. design_assets: named commercial transistors (Diramic InP pHEMT, MiniCircuits SAV-541+) and Rogers 4003C PCB; no models/netlists provided - reviewer may change to not_stated. Objectives are CHORD bandwidth/sensitivity requirements, not numerically specified beyond 0.3-1.5 GHz.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 45
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

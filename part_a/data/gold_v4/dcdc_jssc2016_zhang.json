@@ -1,0 +1,564 @@
+{
+ "paper_id": "dcdc_jssc2016_zhang",
+ "family": "dc_dc",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-10; no pipeline output seen",
+ "pages_considered": 10,
+ "circuit_type": {
+  "family": "dc_dc",
+  "value": "fully integrated 4-to-1 symmetric ladder switched-capacitor DC-DC converter",
+  "acceptable_pages": [
+   1,
+   2
+  ]
+ },
+ "function": {
+  "value": "Converts a 3.6 V input into four stacked ~900 mV output layers and absorbs inter-layer load power mismatch to guarantee minimum layer voltages for a four-way voltage-stacked 16-core multicore system.",
+  "keywords": [
+   "voltage stacking",
+   "switched-capacitor",
+   "mismatch"
+  ]
+ },
+ "topology": {
+  "value": "Symmetric ladder switched-capacitor converter (SLSCC) with ten interleaved SC ladder units built from thin-oxide switches and PMOS flying capacitors, reconfigurable cap-bank units that reallocate flying capacitance by load condition, capacitor-coupled level shifters, and a hybrid feedback control: a primary single-bound loop with four 2.5 GHz clocked comparators plus a secondary proactive ripple-reduction loop.",
+  "keywords": [
+   "ladder",
+   "interleav",
+   "hybrid feedback"
+  ],
+  "figure": "Fig. 7",
+  "acceptable_pages": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "output_voltage",
+  "efficiency",
+  "switching_frequency",
+  "output_power",
+  "power_density",
+  "flying_capacitance",
+  "unit_capacitance",
+  "ripple",
+  "feedback_delay",
+  "area",
+  "conversion_ratio",
+  "reference_voltage",
+  "load_current"
+ ],
+ "quantities": [
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q01",
+   "name": "process_node",
+   "value": 40,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    6,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q02",
+   "name": "supply_voltage",
+   "value": 3.6,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q03",
+   "name": "output_voltage",
+   "value": 900,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    4,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q04",
+   "name": "output_voltage",
+   "value": [
+    0.8,
+    1
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q05",
+   "name": "efficiency",
+   "value": 87,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "average|avg|stack|system"
+   ],
+   "acceptable_pages": [
+    2,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q06",
+   "name": "efficiency",
+   "value": 65,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "layer\\s*1|bottom|single|one layer|quoted"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q07",
+   "name": "output_power",
+   "value": 17.5,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q08",
+   "name": "power_density",
+   "value": 21.1,
+   "unit": "mW/mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q09",
+   "name": "conversion_ratio",
+   "value": 4,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q10",
+   "name": "flying_capacitance",
+   "value": 4.5,
+   "unit": "nF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "total"
+   ],
+   "acceptable_pages": [
+    4,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q11",
+   "name": "unit_capacitance",
+   "value": 37.5,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q12",
+   "name": "switching_frequency",
+   "value": 250,
+   "unit": "MHz",
+   "operator": "<=",
+   "accepted_operators": [
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q13",
+   "name": "ripple",
+   "value": 18,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "\\bon\\b|with|enabl"
+   ],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q14",
+   "name": "ripple",
+   "value": 25,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "off|without|disabl"
+   ],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q15",
+   "name": "reference_voltage",
+   "value": 800,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q16",
+   "name": "load_current",
+   "value": 20,
+   "unit": "mA",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q17",
+   "name": "area",
+   "value": 0.829,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_q18",
+   "name": "feedback_delay",
+   "value": 1.5,
+   "unit": "ns",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "dcdc_jssc2016_zhang_t01",
+   "value": "VIN = 3.6 V with off-chip bypass capacitors on VIN only; all per-layer reference voltages set to 800 mV; on-chip binary-weighted NMOS load generators (LFSR-controlled) in each layer.",
+   "keywords": [
+    "3.6 v",
+    "800 mv",
+    "load generator"
+   ],
+   "acceptable_pages": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_t02",
+   "value": "Ripple measured with about 20 mA static load in Layer 1 (POUT ~ 16 mW), hybrid control on and off; transient response with dynamic per-layer load steps (e.g. 25 mA in Layer 1).",
+   "keywords": [
+    "20 ma",
+    "ripple",
+    "transient"
+   ],
+   "acceptable_pages": [
+    6,
+    7
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_t03",
+   "value": "Efficiency measured with load in one, two or three layers and random per-layer loads; core workload test with 16 Siskiyou Peak cores and 850 mV reference.",
+   "keywords": [
+    "efficiency",
+    "layer",
+    "cores"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "dcdc_jssc2016_zhang_v01",
+   "value": "Flying capacitor sizing and dynamic allocation via reconfigurable cap-bank units (12C per unit, C = 37.5 pF)",
+   "keywords": [
+    "flying capacitor",
+    "reconfigur"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_v02",
+   "value": "Power switch widths (W, 3W) of the thin-oxide switches",
+   "keywords": [
+    "switch",
+    "width"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_v03",
+   "value": "Number of interleaved SC ladder units (10)",
+   "keywords": [
+    "interleav",
+    "10"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_v04",
+   "value": "Per-layer reference voltage of the single-bound control",
+   "keywords": [
+    "reference voltage"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_v05",
+   "value": "Allocation of ladder units between single-bound and proactive control",
+   "keywords": [
+    "proactive"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "dcdc_jssc2016_zhang_o01",
+   "value": "Guarantee minimum voltage levels for each stacked layer under inter-layer load mismatch",
+   "keywords": [
+    "minimum voltage",
+    "mismatch"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_o02",
+   "value": "Reduce voltage ripple under heavily mismatched loads",
+   "keywords": [
+    "ripple",
+    "reduc"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2016_zhang_o03",
+   "value": "Improve conversion efficiency and supported power mismatch range via flying capacitor reallocation",
+   "keywords": [
+    "efficiency",
+    "power"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "output_voltage": "stated",
+  "efficiency": "stated",
+  "load_current": "stated",
+  "switching_frequency": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 42
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

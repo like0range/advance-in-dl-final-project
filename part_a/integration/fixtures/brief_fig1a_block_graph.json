@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "_note": "Course brief Figure 1(a) ground-truth example (three-stage op-amp), wrapped in the proposed interface. Test fixture only.",
+  "source_figure": {"paper_id": "demo", "figure_id": "s3", "ref_label": "Fig. 2", "page": 2, "image_path": null},
+  "blocks": [
+    {"id": "B1", "label": "Differential amplifier"},
+    {"id": "B2", "label": "Voltage amplifier"},
+    {"id": "B3", "label": "Output amplifier"}
+  ],
+  "ports": [{"id": "IN_MINUS", "external": true}, {"id": "IN_PLUS", "external": true}, {"id": "OUT", "external": true}],
+  "signal_edges": [
+    {"from": "IN_MINUS", "to": "B1"}, {"from": "IN_PLUS", "to": "B1"},
+    {"from": "B1", "to": "B2"}, {"from": "B2", "to": "B3"}, {"from": "B3", "to": "OUT"}
+  ],
+  "power_rails": ["VCC", "VEE"]
+}

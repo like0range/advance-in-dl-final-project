@@ -1,0 +1,527 @@
+{
+ "paper_id": "bgr_2611_38878",
+ "family": "bandgap",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 8,
+ "circuit_type": {
+  "family": "bandgap",
+  "value": "sub-1 V (0.9 V) opamp-based beta-multiplier bandgap reference",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   8
+  ]
+ },
+ "function": {
+  "value": "temperature-stable 0.9 V reference voltage over a wide (-200 to +200 C) range",
+  "keywords": [
+   "bandgap",
+   "reference",
+   "temperature"
+  ]
+ },
+ "topology": {
+  "value": "opamp-based beta-multiplier (current-sum, Banba/Brokaw-derived) BGR: two substrate PNP BJTs (area ratio N = 8) PTAT generator, VBE CTAT stage, PMOS current mirror, two-stage Miller opamp forcing VA = VB, resistor network R1-R4, and RC-delay start-up circuit",
+  "keywords": [
+   "multiplier",
+   "opamp",
+   "bjt",
+   "resistor"
+  ],
+  "figure": "Fig. 1",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "output_voltage",
+  "temperature_coefficient",
+  "temperature_range",
+  "output_voltage_variation",
+  "temperature_derivative",
+  "dc_gain",
+  "power_consumption",
+  "quiescent_current",
+  "bias_current",
+  "emitter_area_ratio",
+  "resistance_r1",
+  "resistance_r2_r3",
+  "resistance_r4"
+ ],
+ "quantities": [
+  {
+   "gold_id": "bgr_2611_38878_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    6,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "an opamp-based beta-multiplier BGR in GPDK 180 nm CMOS",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2611_38878_q02",
+   "name": "supply_voltage",
+   "value": 1.8,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The proposed BGR operates from a 1.8 V supply and produces VREF ≈0.9 V",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2611_38878_q03",
+   "name": "output_voltage",
+   "value": 0.9,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    3,
+    4,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Simulation results confirm VREF = 0.9 V from a 1.8 V supply",
+   "note": "Target 0.9 V; simulated nominal 899.9 mV at room temperature."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q04",
+   "name": "temperature_coefficient",
+   "value": 7.09,
+   "unit": "ppm/C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "-?200\\s*(°|deg)?\\s*c?\\s*(to|-|–)\\s*\\+?200|400\\s*(°|deg)?\\s*c"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    6,
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "achieves a temperature coefficient of 7.09 ppm/°C over a 400 °C span (-200 °C to +200 °C)",
+   "note": "Typical corner simulation."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q05",
+   "name": "temperature_range",
+   "value": [
+    -200,
+    200
+   ],
+   "unit": "C",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    6,
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "over a 400 °C range (-200 °C to +200 °C)",
+   "note": "400 C span."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q06",
+   "name": "output_voltage_variation",
+   "value": 2.55,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a peak-to-peak variation of only 2.55 mV",
+   "note": "897.8-900.4 mV across -200 to +200 C."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q07",
+   "name": "temperature_derivative",
+   "value": -67.16,
+   "unit": "uV/C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "0\\s*(°|deg)\\s*c"
+   ],
+   "acceptable_pages": [
+    1,
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a temperature derivative of -67.16 uV/°C at 0 °C",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2611_38878_q08",
+   "name": "dc_gain",
+   "value": 65,
+   "unit": "dB",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "op-?amp|open-loop"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    5,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a two-stage operational amplifier (65 dB open-loop gain)",
+   "note": "Gain of the internal opamp sub-block, not of the BGR."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q09",
+   "name": "power_consumption",
+   "value": 162,
+   "unit": "uW",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Pq = VDD x IDD,q ≈1.8 V x 90 uA ≈162 uW",
+   "note": "Hand estimate from DC operating point currents ('estimated'), not a direct simulation readout."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q10",
+   "name": "quiescent_current",
+   "value": 90,
+   "unit": "uA",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The total quiescent current is therefore approximately IDD,q ≈90 uA",
+   "note": "Estimated at 27 C."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q11",
+   "name": "bias_current",
+   "value": 6.20196,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "27\\s*(°|deg)?\\s*c|collector"
+   ],
+   "acceptable_pages": [
+    4,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "IC1 = IC2 = 6.20196 uA",
+   "note": "BJT collector bias current at Tnom = 27 C."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q12",
+   "name": "emitter_area_ratio",
+   "value": 8,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "dual PNP BJTs, emitter-area ratio N = 8",
+   "note": "Dimensionless."
+  },
+  {
+   "gold_id": "bgr_2611_38878_q13",
+   "name": "resistance_r1",
+   "value": 8.671,
+   "unit": "kohm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "R1 = 8.671 kΩ",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2611_38878_q14",
+   "name": "resistance_r2_r3",
+   "value": 85,
+   "unit": "kohm",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    5,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "R2 = R3 ≈85 kΩ",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2611_38878_q15",
+   "name": "resistance_r4",
+   "value": 69.1,
+   "unit": "kohm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    5,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The output resistor is R4 = 69.1 kΩ, so that R4/R3 = 0.813 scales the output to 0.9 V",
+   "note": ""
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "bgr_2611_38878_t01",
+   "value": "DC temperature sweep of VREF from -200 C to +200 C at typical corner",
+   "keywords": [
+    "temperature sweep",
+    "-200",
+    "200"
+   ],
+   "acceptable_pages": [
+    6,
+    7
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_t02",
+   "value": "AC open-loop gain/phase simulation of the two-stage opamp",
+   "keywords": [
+    "open-loop",
+    "ac",
+    "opamp"
+   ],
+   "acceptable_pages": [
+    5
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_t03",
+   "value": "transient simulation of the start-up circuit (VAMP node)",
+   "keywords": [
+    "transient",
+    "start-up"
+   ],
+   "acceptable_pages": [
+    6
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_t04",
+   "value": "DC operating point at 27 C for quiescent current/power estimation",
+   "keywords": [
+    "operating point",
+    "27"
+   ],
+   "acceptable_pages": [
+    4,
+    5
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "bgr_2611_38878_v01",
+   "value": "resistors R1, R2 = R3 and output resistor R4 (ratio R4/R3)",
+   "keywords": [
+    "r1",
+    "r4",
+    "resistor"
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_v02",
+   "value": "BJT emitter-area ratio N",
+   "keywords": [
+    "emitter-area",
+    "ratio"
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_v03",
+   "value": "BJT collector bias current IC",
+   "keywords": [
+    "bias current"
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_v04",
+   "value": "PMOS current-mirror and opamp transistor widths (L = 500 nm, overdrive 5% of VDD)",
+   "keywords": [
+    "transistor",
+    "width"
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_v05",
+   "value": "opamp Miller compensation capacitor C2 (200 fF)",
+   "keywords": [
+    "miller",
+    "capacitor"
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_v06",
+   "value": "start-up circuit R0, R1, C0 (RC delay)",
+   "keywords": [
+    "start-up",
+    "c0"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "bgr_2611_38878_o01",
+   "value": "scale VREF to the target 0.9 V (sub-1 V) from a 1.8 V supply",
+   "keywords": [
+    "0.9 v",
+    "target"
+   ]
+  },
+  {
+   "gold_id": "bgr_2611_38878_o02",
+   "value": "low (sub-10 ppm/C) TC over a temperature range of 300 C or more for extreme-environment applications",
+   "keywords": [
+    "temperature range",
+    "tc"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "output_voltage": "stated",
+  "temperature_coefficient": "stated",
+  "psrr": "not_stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "All results are typical-corner simulations in Cadence Virtuoso with GPDK 180 nm (a generic PDK explicitly named, hence design_assets stated); no measurements, no corners/Monte Carlo. Power (162 uW) and quiescent current (90 uA) are hand estimates from DC operating-point branch currents, so role set to reported_result_unspecified. Opamp 65 dB gain is a sub-block figure. PSRR is explicitly deferred to future work. Objective o02 is motivational (research gap) rather than a numeric spec; reviewer may drop it.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 40
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

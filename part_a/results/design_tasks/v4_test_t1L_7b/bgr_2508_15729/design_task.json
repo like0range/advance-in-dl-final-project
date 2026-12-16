@@ -1,0 +1,432 @@
+{
+  "schema_version": "2.0",
+  "task_id": "bgr_2508_15729",
+  "source": {
+    "paper_id": "bgr_2508_15729",
+    "title": "A 16.28 ppm/°C Temperature Coefficient, 0.5V Low-Voltage CMOS Voltage Reference with Curvature Compensation",
+    "pdf_sha256": "61a7c36c3d03643bb1f03d487021e40323ef9bce34433d5c7785aaab8f2422df",
+    "pages_processed": 6
+  },
+  "circuit_type": {
+    "family": "bandgap",
+    "value": "Voltage reference",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_1",
+        "page": 1,
+        "section": "A 16.28 ppm/°C Temperature Coefficient, 0.5V Low-Voltage CMOS Voltage Reference with Curvature Compensation",
+        "ref_label": null,
+        "quote": "A 16.28 ppm/°C Temperature Coefficient, 0.5V Low-Voltage CMOS Voltage Reference with Curvature Compensation"
+      }
+    ]
+  },
+  "function": null,
+  "topology_ref": null,
+  "objectives": [],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "temperature_coefficient",
+      "operator": "=",
+      "value": 16.28,
+      "unit": "ppm/°C",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_5",
+          "page": 1,
+          "section": "Harshith Reddy",
+          "ref_label": null,
+          "quote": "The proposed design achieves a very low operating supply voltage of 0.5 V and a remarkably low temperature coefficient of 16.28 ppm/°C through the mutual compensation of CTAT, PTAT, and curvature-correction currents, over a wide range from -40 °C to 130 °C."
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q10",
+      "name": "min_supply_voltage",
+      "operator": "=",
+      "value": 0.5,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_354",
+          "page": 5,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "The voltage reference nominal supply voltage is 1V and has a wide range of operational voltage starting from 0.5 V to over 3.3 V."
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q11",
+      "name": "supply_range",
+      "operator": "range",
+      "value": [
+        0.5,
+        3.3
+      ],
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_354",
+          "page": 5,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "The voltage reference nominal supply voltage is 1V and has a wide range of operational voltage starting from 0.5 V to over 3.3 V."
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q12",
+      "name": "process_node",
+      "operator": "=",
+      "value": 90,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_376",
+          "page": 6,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "This paper presents a fully-integrated CMOS voltage reference using low voltage threshold transistors in a 90 nm process node."
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "name": "power_consumption",
+      "operator": "=",
+      "value": 670,
+      "unit": "nW",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "pdf_p5_t0_ocr4",
+          "page": 5,
+          "section": null,
+          "ref_label": "TABLE I:",
+          "quote": "Power Consumption (nW) | 670"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "name": "temp_range",
+      "operator": "range",
+      "value": [
+        -40,
+        130
+      ],
+      "unit": "°C",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "pdf_p5_t0_ocr4",
+          "page": 5,
+          "section": null,
+          "ref_label": "TABLE I:",
+          "quote": "Temp. Range (PC) | -40-130"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [],
+  "design_variables": [],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q2",
+        "name": "ctat_slope",
+        "operator": "=",
+        "value": -0.549,
+        "unit": "nA/°C",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_252",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "CTAT current has a slope of -0.549 nA/°C"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "name": "ptat_slope",
+        "operator": "=",
+        "value": 0.731,
+        "unit": "nA/°C",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_252",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "PTAT has a slope of 0.731 nA/°C"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "curvature_compensation_slope",
+        "operator": "=",
+        "value": 0.194,
+        "unit": "nA/°C",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_252",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "the curvature compensation current has a best fit slope of 0.194 nA/°C"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "name": "temperature_coefficient",
+        "operator": "=",
+        "value": 137,
+        "unit": "ppm/°C",
+        "conditions": "-40°C to 130°C",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_277",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "Without compensation, the circuit has a temperature coefficient of 137 ppm/°C with a maximum deviation of 4.69 mV."
+          }
+        ],
+        "source_name": "temperature_coefficient_without_compensation",
+        "normalization": [
+          "name temperature_coefficient_without_compensation normalised to temperature_coefficient"
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "temperature_coefficient",
+        "operator": "=",
+        "value": 16.28,
+        "unit": "ppm/°C",
+        "conditions": "-40°C to 130°C",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_277",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "However, with compensation, the proposed circuit achieves a brilliant temperature coefficient of 16.28 ppm/°C with a maximum deviation of just 0.57 mV or 570 µ V."
+          }
+        ],
+        "source_name": "temperature_coefficient_with_compensation",
+        "normalization": [
+          "name temperature_coefficient_with_compensation normalised to temperature_coefficient"
+        ]
+      },
+      {
+        "id": "q7",
+        "name": "reference_voltage_room_temperature",
+        "operator": "=",
+        "value": 205.5,
+        "unit": "mV",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_277",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "The reference voltage produced at room temperature (27°C) is 205.5 mV"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "name": "reference_voltage_min",
+        "operator": "=",
+        "value": 205.44,
+        "unit": "mV",
+        "conditions": "8°C",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_277",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "with a minimum V REF of 205.44 mV at 8°C"
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "reference_voltage_max",
+        "operator": "=",
+        "value": 206.01,
+        "unit": "mV",
+        "conditions": "92°C",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_277",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "and a maximum V REF of 206.01 mV at 92°C"
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "name": "psrr",
+        "operator": "@10 kHz",
+        "value": 350,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "pdf_p5_t0_ocr4",
+            "page": 5,
+            "section": null,
+            "ref_label": "TABLE I:",
+            "quote": "PSRR (dB) | 350 dB @10 kHz"
+          }
+        ]
+      }
+    ],
+    "simulated": [
+      {
+        "id": "q13",
+        "name": "reference_voltage",
+        "operator": "=",
+        "value": 204.85,
+        "unit": "mV",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_376",
+            "page": 6,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "Monte-carlo simulations show a reference voltage of 204.85 mV with a temperature coefficient of 16.28 ppm/°C in wide range of -40 °C to 130 °C"
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "name": "temperature_coefficient",
+        "operator": "=",
+        "value": 16.28,
+        "unit": "ppm/°C",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_376",
+            "page": 6,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "Monte-carlo simulations show a reference voltage of 204.85 mV with a temperature coefficient of 16.28 ppm/°C in wide range of -40 °C to 130 °C"
+          }
+        ]
+      }
+    ],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "supply_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of supply_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "output_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of output_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "topology_ref",
+      "status": "not_stated",
+      "note": "No topology statement with evidence."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "test_conditions",
+      "status": "not_stated",
+      "note": "No test conditions stated in the processed pages."
+    },
+    {
+      "item": "design_variables",
+      "status": "not_stated",
+      "note": "No design variables stated in the processed pages."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "f36fc772fb958e453c875a10de9eeebe9a6c2e062e52dcf11bb9d587e40eefb9",
+    "generated_at": "2026-12-13T20:29:57+00:00",
+    "stage_c": "v2"
+  }
+}

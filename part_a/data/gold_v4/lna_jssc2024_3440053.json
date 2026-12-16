@@ -1,0 +1,591 @@
+{
+ "paper_id": "lna_jssc2024_3440053",
+ "family": "lna",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-13; no pipeline output seen",
+ "pages_considered": 12,
+ "circuit_type": {
+  "family": "lna",
+  "value": "E-band deep-noise-canceling low noise amplifier (LNA)",
+  "acceptable_pages": [
+   1,
+   2,
+   6,
+   9,
+   11,
+   12
+  ]
+ },
+ "function": {
+  "value": "Wideband 70-86 GHz mm-wave low noise amplifier with low noise figure for E-band wireless receivers (backhaul, phased arrays, radar).",
+  "keywords": [
+   "low noise",
+   "e-band",
+   "receiver"
+  ]
+ },
+ "topology": {
+  "value": "Three-stage LNA: a common-gate-based noise-canceling first stage (CG main path plus CS auxiliary path) combined by an asymmetric compensation transformer (ACT), a differential resistive-feedback noise-canceling second stage with four sub-amplifiers combined by a 4-to-1 hybrid-phase combiner (HPC), and a neutralized common-source output buffer.",
+  "keywords": [
+   "noise-cancel",
+   "transformer",
+   "common-gate"
+  ],
+  "figure": "Fig. 10",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   5,
+   6
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "power_consumption",
+  "area",
+  "operating_frequency",
+  "bandwidth",
+  "gain",
+  "noise_figure",
+  "input_p1db",
+  "iip3",
+  "s11",
+  "isolation",
+  "fom1",
+  "fom2"
+ ],
+ "quantities": [
+  {
+   "gold_id": "lna_jssc2024_3440053_q01",
+   "name": "process_node",
+   "value": 40,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "cmos"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    6,
+    9,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q02",
+   "name": "supply_voltage",
+   "value": 1.1,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q03",
+   "name": "power_consumption",
+   "value": 25,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q04",
+   "name": "area",
+   "value": 0.085,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "core"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q05",
+   "name": "operating_frequency",
+   "value": [
+    70,
+    86
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    9,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q06",
+   "name": "bandwidth",
+   "value": [
+    70,
+    86
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "3.?db"
+   ],
+   "acceptable_pages": [
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q07",
+   "name": "gain",
+   "value": 16.5,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "peak|77\\.4"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q08",
+   "name": "noise_figure",
+   "value": [
+    4.8,
+    6.5
+   ],
+   "unit": "dB",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q09",
+   "name": "noise_figure",
+   "value": 4.8,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "min|73\\s*ghz"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q10",
+   "name": "input_p1db",
+   "value": -8.5,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "peak|73\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    10,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q11",
+   "name": "input_p1db",
+   "value": [
+    -10.9,
+    -8.5
+   ],
+   "unit": "dBm",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "70.{0,10}86"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q12",
+   "name": "input_p1db",
+   "value": -10.5,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "83\\s*ghz"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q13",
+   "name": "iip3",
+   "value": -0.7,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q14",
+   "name": "s11",
+   "value": -10,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "65.{0,10}90"
+   ],
+   "acceptable_pages": [
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q15",
+   "name": "isolation",
+   "value": -43.9,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "s12"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q16",
+   "name": "fom1",
+   "value": 6.0,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_q17",
+   "name": "fom2",
+   "value": 28.0,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "lna_jssc2024_3440053_t01",
+   "value": "On-wafer probe measurement; NF measured by the Y-factor method with a noise source, pre-amplifier, downconversion mixer and spectrum analyzer.",
+   "keywords": [
+    "y-factor",
+    "noise source",
+    "probe"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_t02",
+   "value": "S-parameters measured with a vector network analyzer with frequency extenders.",
+   "keywords": [
+    "vector network analyzer",
+    "extender"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_t03",
+   "value": "IP1dB measured with a signal generator plus multiplier and attenuator, downconversion mixer and spectrum analyzer, input power calibrated by thermal power sensor; input power swept at 73 and 83 GHz.",
+   "keywords": [
+    "signal generator",
+    "power sensor",
+    "73"
+   ],
+   "acceptable_pages": [
+    9,
+    10
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_t04",
+   "value": "Simulated NF across passive corners (RCtype, RCmin, RCmax) at -40, 25 and 125 C.",
+   "keywords": [
+    "corner",
+    "-40",
+    "125"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "lna_jssc2024_3440053_v01",
+   "value": "ACT asymmetric primary inductances Lp1 = 308 pH and Lp2 = 125 pH, secondary Ls1 = Ls2 = 135 pH",
+   "keywords": [
+    "lp1",
+    "lp2"
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_v02",
+   "value": "ACT coupling factors k1 = 0.54 and k2 = 0.5",
+   "keywords": [
+    "coupling",
+    "k1"
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_v03",
+   "value": "Second-stage feedback resistor RF = 2 kohm and dc-block capacitor CF = 100 fF",
+   "keywords": [
+    "feedback resistor",
+    "rf"
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_v04",
+   "value": "CS-path gate inductor LCS = 80 pH and input shunt inductor L0 = 180 pH",
+   "keywords": [
+    "lcs",
+    "l0"
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_v05",
+   "value": "MCG and MCS transistor size 24 um / 40 nm",
+   "keywords": [
+    "24",
+    "mcg"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "lna_jssc2024_3440053_o01",
+   "value": "Reduce the noise contribution of the multi-stage amplifier (especially the second stage) at mm-wave where transistor gm is low.",
+   "keywords": [
+    "noise",
+    "second stage",
+    "multi-stage"
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_o02",
+   "value": "Achieve broadband input matching, low NF and high linearity simultaneously.",
+   "keywords": [
+    "input matching",
+    "low nf",
+    "linearity"
+   ]
+  },
+  {
+   "gold_id": "lna_jssc2024_3440053_o03",
+   "value": "Compensate amplitude and phase imbalance between CG and CS paths to enhance the noise-canceling ratio.",
+   "keywords": [
+    "amplitude",
+    "phase",
+    "imbalance"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "gain": "stated",
+  "noise_figure": "stated",
+  "s11": "stated",
+  "iip3": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 44
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

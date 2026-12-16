@@ -1,0 +1,545 @@
+{
+  "schema_version": "2.0",
+  "task_id": "ldo_1405_0806",
+  "source": {
+    "paper_id": "ldo_1405_0806",
+    "title": "Design of a capacitor-less low-dropout voltage regulator",
+    "pdf_sha256": "af05cee3a90359274e2122d5baf78f957c2127434a62cf195e851e99fe3570cb",
+    "pages_processed": 6
+  },
+  "circuit_type": {
+    "family": "ldo",
+    "value": "capacitor-less LDO",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_52",
+        "page": 6,
+        "section": "6 ． Conclusion",
+        "ref_label": null,
+        "quote": "This paper proposes a capacitor-less LDO which can apply to in SOC or multi-core design."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "capacitor-less low-dropout voltage regulator for SoC applications",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_10",
+        "page": 1,
+        "section": "1 ． Instruction",
+        "ref_label": null,
+        "quote": "this paper proposes a new capacitor-less LDO structure that favors SoC designs"
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "multi-level current amplifier with transient enhancement network and 4pF Miller capacitor",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_11",
+        "page": 1,
+        "section": "1 ． Instruction",
+        "ref_label": null,
+        "quote": "a new topology which is based on Multi-level current amplifier combined with a transient response enhancement network is proposed"
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q1",
+      "name": "required_on_chip_capacitor_value",
+      "operator": "=",
+      "value": 4,
+      "unit": "pF",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_11",
+          "page": 1,
+          "section": "1 ． Instruction",
+          "ref_label": null,
+          "quote": "the total value of required on-chip capacitors is only 4pF"
+        }
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "high stability over full load range",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_11",
+          "page": 1,
+          "section": "1 ． Instruction",
+          "ref_label": null,
+          "quote": "For a full load range from 1mA to 200mA, it can achieve not only high stability but also fast transient response."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "fast transient response",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_7",
+          "page": 1,
+          "section": "DESIGN OF A CAPACITOR-LESS LOW-DROPOUT VOLTAGE REGULATOR",
+          "ref_label": null,
+          "quote": "An extra fast transient circuit is adopted to reduce stable time and peak voltage."
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "field": "design_objective",
+      "value": "low quiescent current",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_7",
+          "page": 1,
+          "section": "DESIGN OF A CAPACITOR-LESS LOW-DROPOUT VOLTAGE REGULATOR",
+          "ref_label": null,
+          "quote": "chip quiescent current is only 45uA."
+        }
+      ]
+    },
+    {
+      "id": "ob4",
+      "field": "design_objective",
+      "value": "reduced silicon area due to minimal on-chip capacitance",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_11",
+          "page": 1,
+          "section": "1 ． Instruction",
+          "ref_label": null,
+          "quote": "the total value of required on-chip capacitors is only 4pF, which occupies less silicon area and makes it attractive for full on chip power management."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q2",
+      "name": "load_range_min",
+      "operator": "=",
+      "value": 1,
+      "unit": "mA",
+      "conditions": "full load range",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_11",
+          "page": 1,
+          "section": "1 ． Instruction",
+          "ref_label": null,
+          "quote": "For a full load range from 1mA to 200mA"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q3",
+      "name": "load_range_max",
+      "operator": "=",
+      "value": 200,
+      "unit": "mA",
+      "conditions": "full load range",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_11",
+          "page": 1,
+          "section": "1 ． Instruction",
+          "ref_label": null,
+          "quote": "For a full load range from 1mA to 200mA"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q5",
+      "name": "output_parasitic_capacitance",
+      "operator": "range",
+      "value": [
+        10,
+        100
+      ],
+      "unit": "pF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_22",
+          "page": 2,
+          "section": "３． The LDO structure for SoC",
+          "ref_label": null,
+          "quote": "C F is the output parasitic capacitance, generally is 10 pF to 100 pF"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q11",
+      "name": "miller_capacitance",
+      "operator": "=",
+      "value": 4,
+      "unit": "pF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_52",
+          "page": 6,
+          "section": "6 ． Conclusion",
+          "ref_label": null,
+          "quote": "The proposed capacitor-free LDO makes the system stable in full load with 4pF Miller capacitor."
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "AC open-loop response with 100mA load",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_44",
+          "page": 5,
+          "section": "５． The simulation results",
+          "ref_label": null,
+          "quote": "The Fig. 5(a) is the gain and phase curve in 100mA load current."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "static current measurement at different input voltages with 100mA load",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_44",
+          "page": 5,
+          "section": "５． The simulation results",
+          "ref_label": null,
+          "quote": "The Fig. 5(b) is the static current curve in 100mA load current at different input voltages."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "Miller capacitor Cm",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_7",
+          "page": 1,
+          "section": "DESIGN OF A CAPACITOR-LESS LOW-DROPOUT VOLTAGE REGULATOR",
+          "ref_label": null,
+          "quote": "A 4pF Miller capacitor in Multi-level current amplifier is proposed."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "transient enhancement circuit parameters (e.g., C1, R22-R24, R28)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_40",
+          "page": 4,
+          "section": "４． The transient enhancement circuit",
+          "ref_label": null,
+          "quote": "Transistors Q23-Q25 and R22-R24, R28 compose current mirror."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "20V Bipolar process",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_44",
+          "page": 5,
+          "section": "５． The simulation results",
+          "ref_label": null,
+          "quote": "The structure of proposed LDO is simulated based on 20V Bipolar process using Cadence software."
+        }
+      ]
+    },
+    {
+      "id": "da2",
+      "field": "design_asset",
+      "value": "Cadence software",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_44",
+          "page": 5,
+          "section": "５． The simulation results",
+          "ref_label": null,
+          "quote": "The structure of proposed LDO is simulated based on 20V Bipolar process using Cadence software."
+        }
+      ]
+    }
+  ],
+  "ports": [],
+  "reported_results": {
+    "measured": [],
+    "simulated": [
+      {
+        "id": "q6",
+        "name": "loop_gain",
+        "operator": "=",
+        "value": 58,
+        "unit": "dB",
+        "conditions": "100mA load current",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_44",
+            "page": 5,
+            "section": "５． The simulation results",
+            "ref_label": null,
+            "quote": "As Fig. 5(a) shown, the loop gain is 58dB and phase margin is 64 ° though the Miller compensation."
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "name": "phase_margin",
+        "operator": "=",
+        "value": 64,
+        "unit": "°",
+        "conditions": "100mA load current",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_44",
+            "page": 5,
+            "section": "５． The simulation results",
+            "ref_label": null,
+            "quote": "As Fig. 5(a) shown, the loop gain is 58dB and phase margin is 64 ° though the Miller compensation."
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "name": "static_current",
+        "operator": "=",
+        "value": 45,
+        "unit": "uA",
+        "conditions": "100mA load current, varying input voltages",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_44",
+            "page": 5,
+            "section": "５． The simulation results",
+            "ref_label": null,
+            "quote": "As Fig. 5(b) shown, when the input voltage change, the static current of the circuit is about 45uA, and the power consumption is low."
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "voltage_peak",
+        "operator": "=",
+        "value": 40,
+        "unit": "mV",
+        "conditions": "VIN = -15V, load current changes from 1mA to 100mA",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_47",
+            "page": 5,
+            "section": "５． The simulation results",
+            "ref_label": null,
+            "quote": "After  increasing  the  transient  enhancement  circuit,  voltage  peak  is  40mV ,  the  recovery  time  is  30  us"
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "name": "settling_time",
+        "operator": "=",
+        "value": 30,
+        "unit": "us",
+        "conditions": "VIN = -15V, load current changes from 1mA to 100mA",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_47",
+            "page": 5,
+            "section": "５． The simulation results",
+            "ref_label": null,
+            "quote": "After  increasing  the  transient  enhancement  circuit,  voltage  peak  is  40mV ,  the  recovery  time  is  30  us"
+          }
+        ],
+        "source_name": "recovery_time",
+        "normalization": [
+          "name recovery_time normalised to settling_time"
+        ]
+      },
+      {
+        "id": "q12",
+        "name": "peak_voltage_overshoot",
+        "operator": "=",
+        "value": 40,
+        "unit": "mV",
+        "conditions": "load current change from 1mA to 100mA in 10us",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_52",
+            "page": 6,
+            "section": "6 ． Conclusion",
+            "ref_label": null,
+            "quote": "The transient enhancement module makes the peak voltage 40mV when the load current changes from 1mA to 100mA in 10us."
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "name": "static_current",
+        "operator": "=",
+        "value": 45,
+        "unit": "uA",
+        "conditions": "input voltage range",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_52",
+            "page": 6,
+            "section": "6 ． Conclusion",
+            "ref_label": null,
+            "quote": "By using NPN as pass transistor static current is about 45uA in the input voltage range which realized low power consumption."
+          }
+        ]
+      }
+    ],
+    "unspecified": [
+      {
+        "id": "q4",
+        "name": "peak_voltage_light_to_heavy_load_change",
+        "operator": "=",
+        "value": 40,
+        "unit": "mV",
+        "conditions": "load changes from light to heavy",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_7",
+            "page": 1,
+            "section": "DESIGN OF A CAPACITOR-LESS LOW-DROPOUT VOLTAGE REGULATOR",
+            "ref_label": null,
+            "quote": "When the load changes from light to heavy, the peak voltage is 40mV"
+          }
+        ]
+      }
+    ]
+  },
+  "missing_information": [
+    {
+      "item": "process_node",
+      "status": "not_stated",
+      "note": "No supported statement of process_node was extracted from the processed pages."
+    },
+    {
+      "item": "input_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of input_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "output_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of output_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "dropout_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of dropout_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "load_current",
+      "status": "not_stated",
+      "note": "No supported statement of load_current was extracted from the processed pages."
+    },
+    {
+      "item": "quiescent_current",
+      "status": "not_stated",
+      "note": "No supported statement of quiescent_current was extracted from the processed pages."
+    },
+    {
+      "item": "psrr",
+      "status": "not_stated",
+      "note": "No supported statement of psrr was extracted from the processed pages."
+    },
+    {
+      "item": "load_capacitance",
+      "status": "not_stated",
+      "note": "No supported statement of load_capacitance was extracted from the processed pages."
+    },
+    {
+      "item": "undershoot",
+      "status": "not_stated",
+      "note": "No supported statement of undershoot was extracted from the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "19e59676ca39dea861b0f528e1d4ccad64ca9302fee6b592755a24d42b2eeca3",
+    "generated_at": "2026-12-14T03:27:28+00:00",
+    "stage_c": "v2"
+  }
+}

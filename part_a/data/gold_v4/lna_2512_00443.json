@@ -1,0 +1,576 @@
+{
+ "paper_id": "lna_2512_00443",
+ "family": "lna",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 6,
+ "circuit_type": {
+  "family": "lna",
+  "value": "40 GHz mm-wave variable-gain low noise amplifier",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   5,
+   6
+  ]
+ },
+ "function": {
+  "value": "variable-gain low-noise amplification of mm-wave (40 GHz) receiver signals",
+  "keywords": [
+   "low noise",
+   "variable gain",
+   "amplifier"
+  ]
+ },
+ "topology": {
+  "value": "two-stage cascode common-source LNA with SNIM magnetically coupled (Lg-Ls) feedback in the first stage, auxiliary transistor MVG in series with DC-blocking capacitor C0 for output-resistance gain control, and forward body biasing",
+  "keywords": [
+   "two-stage",
+   "cascode",
+   "auxiliary transistor",
+   "body bias"
+  ],
+  "figure": "Fig. 4",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   5,
+   6
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "power_consumption",
+  "gain",
+  "operating_frequency",
+  "noise_figure",
+  "p1db",
+  "iip3",
+  "s11",
+  "bandwidth",
+  "fom",
+  "body_bias_voltage"
+ ],
+ "quantities": [
+  {
+   "gold_id": "lna_2512_00443_q01",
+   "name": "process_node",
+   "value": 28,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "designed in UMC 28-nm CMOS technology",
+   "note": ""
+  },
+  {
+   "gold_id": "lna_2512_00443_q02",
+   "name": "supply_voltage",
+   "value": 0.7,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "It operates using a 0.7 V supply",
+   "note": ""
+  },
+  {
+   "gold_id": "lna_2512_00443_q03",
+   "name": "power_consumption",
+   "value": 4.5,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "consumes very little power of, only 4.5 mW",
+   "note": "TT corner; 3.2 mW at SS and 5.9 mW at FF (p5)."
+  },
+  {
+   "gold_id": "lna_2512_00443_q04",
+   "name": "gain",
+   "value": 21,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "highest gain|max(imum)? gain|peak gain|vctrl\\s*=\\s*0\\b|zero vctrl"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "achieves a maximum gain of 21 dB at 40.5 GHz with zero Vctrl",
+   "note": "Highest-gain setting (Vctrl = 0)."
+  },
+  {
+   "gold_id": "lna_2512_00443_q05",
+   "name": "gain",
+   "value": 15,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "lowest gain|min(imum)? gain|0\\.7\\s*v"
+   ],
+   "acceptable_pages": [
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a minimum gain of 15 dB at 39.75 GHz with 0.7 V Vctrl",
+   "note": "Conclusion states 15.04 dB."
+  },
+  {
+   "gold_id": "lna_2512_00443_q06",
+   "name": "operating_frequency",
+   "value": 40.5,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ],
+   "relative_tolerance": 0.015,
+   "evidence_quote": "peak gain of 21 dB at 40.5 GHz",
+   "note": "Peak-gain frequency f0 at highest gain; title/nominal design frequency is 40 GHz (relative tolerance widened to accept 40 GHz ~1.2%). Lowest-gain f0 = 39.75 GHz."
+  },
+  {
+   "gold_id": "lna_2512_00443_q07",
+   "name": "noise_figure",
+   "value": 2.8,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "highest gain|max(imum)? gain|peak gain"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "At the highest gain, the LNA presents a very good noise figure of 2.8 dB",
+   "note": ""
+  },
+  {
+   "gold_id": "lna_2512_00443_q08",
+   "name": "noise_figure",
+   "value": 5.5,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "lowest gain|min(imum)? gain"
+   ],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a noise figure of 5.5 dB at the lowest gain",
+   "note": ""
+  },
+  {
+   "gold_id": "lna_2512_00443_q09",
+   "name": "p1db",
+   "value": -21,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "highest gain|max(imum)? gain"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "input-referred 1-dB compression point (P1dB) at 42 GHz with the highest gain is -21 dBm",
+   "note": "Input-referred, at 42 GHz."
+  },
+  {
+   "gold_id": "lna_2512_00443_q10",
+   "name": "p1db",
+   "value": -14.8,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "lowest gain|min(imum)? gain"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "goes up to -14.8 dBm at the lowest gain bias",
+   "note": "Input-referred, at 42 GHz."
+  },
+  {
+   "gold_id": "lna_2512_00443_q11",
+   "name": "iip3",
+   "value": -7.8,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "highest gain|max(imum)? gain"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "At the highest gain, IIP3 is -7.8 dBm",
+   "note": "At 42 GHz, TT corner."
+  },
+  {
+   "gold_id": "lna_2512_00443_q12",
+   "name": "iip3",
+   "value": 1.2,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "lowest gain|min(imum)? gain"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "and 1.2 dBm at the lowest gain state",
+   "note": "At 42 GHz, TT corner."
+  },
+  {
+   "gold_id": "lna_2512_00443_q13",
+   "name": "s11",
+   "value": -26.3,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "40\\s*ghz"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "It has a minimum S11 of -26.3 dB at 40 GHz",
+   "note": "S11 < -10 dB from 34 to 45 GHz across gain settings."
+  },
+  {
+   "gold_id": "lna_2512_00443_q14",
+   "name": "bandwidth",
+   "value": [
+    37,
+    43.8
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "highest gain|max(imum)? gain"
+   ],
+   "acceptable_pages": [
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a 3-dB bandwidth between 37 GHz to 43.8 GHz, which is a span of 6.8 GHz",
+   "note": "3-dB BW at highest gain; span 6.8 GHz."
+  },
+  {
+   "gold_id": "lna_2512_00443_q15",
+   "name": "bandwidth",
+   "value": [
+    34.8,
+    44.6
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "lowest gain|min(imum)? gain"
+   ],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a 3-dB bandwidth between 34.8 GHz and 44.6 GHz, which is a span of 9.8 GHz",
+   "note": "3-dB BW at lowest gain."
+  },
+  {
+   "gold_id": "lna_2512_00443_q16",
+   "name": "fom",
+   "value": 63.15,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "highest gain|max(imum)? gain"
+   ],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "At the highest gain, the proposed LNA has an FoM of 63.15 dB",
+   "note": "63.02 dB at lowest gain; FoM = 20log(Gain*BW*f0*IIP3/((F-1)*PDC))."
+  },
+  {
+   "gold_id": "lna_2512_00443_q17",
+   "name": "body_bias_voltage",
+   "value": 0.55,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "with a body bias voltage of 0.55 V, the threshold voltages of the transistors were brought down from 0.46 V to 0.41 V",
+   "note": "Forward body bias."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "lna_2512_00443_t01",
+   "value": "S-parameter (S11, S21 magnitude/phase) simulation from 35 to 45 GHz for Vctrl swept 0 to 0.7 V",
+   "keywords": [
+    "s21",
+    "vctrl",
+    "frequency"
+   ],
+   "acceptable_pages": [
+    4
+   ]
+  },
+  {
+   "gold_id": "lna_2512_00443_t02",
+   "value": "noise figure simulation versus frequency for different Vctrl",
+   "keywords": [
+    "noise figure",
+    "vctrl"
+   ],
+   "acceptable_pages": [
+    4
+   ]
+  },
+  {
+   "gold_id": "lna_2512_00443_t03",
+   "value": "input-referred P1dB and IIP3 simulation at 42 GHz versus Vctrl across TT/FF/SS process corners",
+   "keywords": [
+    "iip3",
+    "42 ghz",
+    "corners"
+   ],
+   "acceptable_pages": [
+    4,
+    5
+   ]
+  },
+  {
+   "gold_id": "lna_2512_00443_t04",
+   "value": "process corner (TT, FF, SS) simulation of S21 and noise figure at Vctrl = 0",
+   "keywords": [
+    "process corners",
+    "s21",
+    "noise figure"
+   ],
+   "acceptable_pages": [
+    5,
+    6
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "lna_2512_00443_v01",
+   "value": "gate inductor Lg and source degeneration inductor Ls with mutual coupling k (M)",
+   "keywords": [
+    "lg",
+    "ls",
+    "coupling"
+   ]
+  },
+  {
+   "gold_id": "lna_2512_00443_v02",
+   "value": "auxiliary gain-control transistor MVG and its control voltage Vctrl",
+   "keywords": [
+    "mvg",
+    "vctrl"
+   ]
+  },
+  {
+   "gold_id": "lna_2512_00443_v03",
+   "value": "DC-blocking capacitor C0 (0.75 pF)",
+   "keywords": [
+    "c0",
+    "capacitor"
+   ]
+  },
+  {
+   "gold_id": "lna_2512_00443_v04",
+   "value": "forward body bias voltage",
+   "keywords": [
+    "body bias"
+   ]
+  },
+  {
+   "gold_id": "lna_2512_00443_v05",
+   "value": "transistor sizes (4x12 um) and load inductors L1, L2",
+   "keywords": [
+    "transistor",
+    "inductor"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "lna_2512_00443_o01",
+   "value": "Provide power-efficient variable gain while maintaining low noise and robust input matching for mm-wave receiver amplification.",
+   "keywords": [
+    "gain",
+    "noise",
+    "matching"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "gain": "stated",
+  "noise_figure": "stated",
+  "s11": "stated",
+  "iip3": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "All results are pre-layout schematic simulations (Cadence Virtuoso); no measurements. Two gain modes (highest Vctrl=0, lowest Vctrl=0.7 V) recorded as separate entries. No explicit numeric target specifications; qualitative variable-gain, low-power, low-noise and input-matching objectives are stated. design_assets marked stated because the foundry process (UMC 28-nm CMOS) is named and Fig. 4 gives component values/sizings; no PDK files or netlist are provided. Power 5.9 mW at 0.9 V supply without body bias (p3) is a design-comparison value, not included. Title frequency 40 GHz vs peak-gain 40.5 GHz.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 42
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

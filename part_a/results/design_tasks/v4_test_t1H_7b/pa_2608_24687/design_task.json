@@ -1,0 +1,317 @@
+{
+  "schema_version": "2.0",
+  "task_id": "pa_2608_24687",
+  "source": {
+    "paper_id": "pa_2608_24687",
+    "title": "An Efficient W-/D-Band Power Amplifier in a 130 nm SiGe BiCMOS Process",
+    "pdf_sha256": "8bdd335c391721d9733e4d222269333cded32913df2ce05b03fb410bd9da1b12",
+    "pages_processed": 4
+  },
+  "circuit_type": {
+    "family": "pa",
+    "value": "two-stage cascode PA",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_251",
+        "page": 4,
+        "section": "V. CONCLUSION",
+        "ref_label": null,
+        "quote": "This paper presents a two-stage W -and D -band cascode PA implemented in Infineon Technologies' 130-nm SiGe BiCMOS process."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "wideband power amplifier for upper W -band and lower D -band applications",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_6",
+        "page": 1,
+        "section": "An Efficient W D -/ -Band Power Amplifier in a 130 nm SiGe BiCMOS Process",
+        "ref_label": null,
+        "quote": "This paper presents a wideband power amplifier (PA) designed and implemented in Infineon Technologies' 130-nm SiGe BiCMOS process for upper W -band and lower D -band applications."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "cascode configuration with compensation transmission line",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_12",
+        "page": 1,
+        "section": "A. Load-Pull Simulation and Impedance Modeling",
+        "ref_label": null,
+        "quote": "To alleviate this limitation, a compensation transmission line is introduced between the common-emitter and common-base transistors."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "high PSRR at high frequency",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_6",
+          "page": 1,
+          "section": "An Efficient W D -/ -Band Power Amplifier in a 130 nm SiGe BiCMOS Process",
+          "ref_label": null,
+          "quote": "These results demonstrate the potential of SiGe BiCMOS technology for wideband and integrated transmitter front ends operating across the W D -/ -band frequency range."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q5",
+      "name": "bias_current_driver",
+      "operator": "=",
+      "value": 0.8,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_154",
+          "page": 3,
+          "section": "III. CIRCUIT IMPLEMENTATION",
+          "ref_label": null,
+          "quote": "The driver stage is biased close to Class-B operation with a base bias voltage of 0.8 V"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "name": "bias_current_output",
+      "operator": "=",
+      "value": 0.85,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_154",
+          "page": 3,
+          "section": "III. CIRCUIT IMPLEMENTATION",
+          "ref_label": null,
+          "quote": "The output stage is biased in Class-AB operation with a base bias voltage of 0.85 V"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "small-signal characterization, large-signal characterization",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_156",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "For small-signal characterization, E-band (WR12), F-band (WR8), and D-band (WR6) frequency extenders are employed to cover the entire frequency range of interest. For large-signal characterization, an F-band frequency extender is used for signal generation, while the output power is measured using a VDI Erickson power meter."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "transistor size",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_12",
+          "page": 1,
+          "section": "A. Load-Pull Simulation and Impedance Modeling",
+          "ref_label": null,
+          "quote": "A transistor size of 10 µ m is selected to provide sufficient output power while maintaining adequate gain at the target frequencies."
+        }
+      ]
+    }
+  ],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q1",
+        "name": "small_signal_dc_gain_bandwidth",
+        "operator": "=",
+        "value": [
+          71,
+          133
+        ],
+        "unit": "GHz",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_6",
+            "page": 1,
+            "section": "An Efficient W D -/ -Band Power Amplifier in a 130 nm SiGe BiCMOS Process",
+            "ref_label": null,
+            "quote": "The fabricated PA prototype achieves a small-signal gain 3-dB bandwidth of 71-133 GHz."
+          }
+        ],
+        "review_flags": [
+          "interval_operator_needs_review"
+        ]
+      },
+      {
+        "id": "q2",
+        "name": "small_signal_dc_gain",
+        "operator": "=",
+        "value": 15.7,
+        "unit": "dB",
+        "conditions": "75-128 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_6",
+            "page": 1,
+            "section": "An Efficient W D -/ -Band Power Amplifier in a 130 nm SiGe BiCMOS Process",
+            "ref_label": null,
+            "quote": "It maintains a relatively flat gain of approximately 15.7 dB over 75-128 GHz, with less than 1-dB fluctuation."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "name": "saturated_output_power",
+        "operator": "=",
+        "value": [
+          8.8,
+          11.7
+        ],
+        "unit": "dBm",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_6",
+            "page": 1,
+            "section": "An Efficient W D -/ -Band Power Amplifier in a 130 nm SiGe BiCMOS Process",
+            "ref_label": null,
+            "quote": "The measured saturated output power is 8.8-11.7 dBm"
+          }
+        ],
+        "review_flags": [
+          "interval_operator_needs_review"
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "power_added_efficiency",
+        "operator": "=",
+        "value": [
+          7.2,
+          11.1
+        ],
+        "unit": "%",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_6",
+            "page": 1,
+            "section": "An Efficient W D -/ -Band Power Amplifier in a 130 nm SiGe BiCMOS Process",
+            "ref_label": null,
+            "quote": "The measured peak power-added efficiency (PAE) is 7.2-11.1%."
+          }
+        ],
+        "source_name": "peak_power_added_efficiency",
+        "normalization": [
+          "name peak_power_added_efficiency normalised to power_added_efficiency"
+        ],
+        "review_flags": [
+          "interval_operator_needs_review"
+        ]
+      },
+      {
+        "id": "q7",
+        "name": "peak_saturation_power",
+        "operator": "=",
+        "value": 11.7,
+        "unit": "dBm",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_248",
+            "page": 4,
+            "section": "IV. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The PA achieves a saturated output power of 8.8-11.7 dBm"
+          }
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "process_node",
+      "status": "not_stated",
+      "note": "No supported statement of process_node was extracted from the processed pages."
+    },
+    {
+      "item": "supply_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of supply_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "operating_frequency",
+      "status": "not_stated",
+      "note": "No supported statement of operating_frequency was extracted from the processed pages."
+    },
+    {
+      "item": "p1db",
+      "status": "not_stated",
+      "note": "No supported statement of p1db was extracted from the processed pages."
+    },
+    {
+      "item": "gain",
+      "status": "not_stated",
+      "note": "No supported statement of gain was extracted from the processed pages."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "7e232ae8662805cbd5b82f514b05bbd6b3bd88ca29bfc85d9069856724b835f7",
+    "generated_at": "2026-12-16T02:56:01+00:00",
+    "stage_c": "v2"
+  }
+}

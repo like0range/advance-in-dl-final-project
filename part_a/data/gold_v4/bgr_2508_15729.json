@@ -1,0 +1,476 @@
+{
+ "paper_id": "bgr_2508_15729",
+ "family": "bandgap",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 6,
+ "circuit_type": {
+  "family": "bandgap",
+  "value": "0.5 V all-CMOS (BJT-free) curvature-compensated voltage reference",
+  "acceptable_pages": [
+   1,
+   2,
+   4,
+   6
+  ]
+ },
+ "function": {
+  "value": "temperature-insensitive low-voltage reference voltage generation",
+  "keywords": [
+   "voltage reference",
+   "temperature"
+  ]
+ },
+ "topology": {
+  "value": "current-mode CMOS reference: subthreshold MOS PTAT generator (M1/M2 with R1), UICM-based CTAT generator (M0 copied across R2), subthreshold-leakage curvature compensation transistor M7, and cascode-mirror output generator summing currents into R3",
+  "keywords": [
+   "ptat",
+   "ctat",
+   "curvature compensation",
+   "subthreshold"
+  ],
+  "figure": "Fig. 1",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "output_voltage",
+  "temperature_coefficient",
+  "temperature_range",
+  "line_regulation",
+  "psrr",
+  "power_consumption",
+  "quiescent_current"
+ ],
+ "quantities": [
+  {
+   "gold_id": "bgr_2508_15729_q01",
+   "name": "process_node",
+   "value": 90,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "designed in a 90 nm process node using low voltage threshold (LVT) transistor models",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2508_15729_q02",
+   "name": "supply_voltage",
+   "value": 0.5,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "min(imum)?"
+   ],
+   "acceptable_pages": [
+    1,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "reaches its nominal value of 205 mV (with less than 1% error) for a tremendously low minimum supply voltage of 0.5 V",
+   "note": "Minimum operating supply."
+  },
+  {
+   "gold_id": "bgr_2508_15729_q03",
+   "name": "supply_voltage",
+   "value": [
+    0.5,
+    3.3
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "has a wide range of operational voltage starting from 0.5 V to over 3.3 V",
+   "note": "Table: supply range 0.5-3.3 V."
+  },
+  {
+   "gold_id": "bgr_2508_15729_q04",
+   "name": "supply_voltage",
+   "value": 1,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "nominal"
+   ],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The voltage reference nominal supply voltage is 1V",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2508_15729_q05",
+   "name": "output_voltage",
+   "value": 205,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The proposed circuit was designed to produce a reference voltage of 205 mV",
+   "note": "Design value; simulated 205.5 mV at 27 C and 204.85 mV Monte Carlo mean both within tolerance."
+  },
+  {
+   "gold_id": "bgr_2508_15729_q06",
+   "name": "temperature_coefficient",
+   "value": 16.28,
+   "unit": "ppm/C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "-?40\\s*(°|deg)?\\s*c?\\s*(to|-|–)\\s*130"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "with compensation, the proposed circuit achieves a brilliant temperature coefficient of 16.28 ppm/°C",
+   "note": "With curvature compensation; 137 ppm/C without. Max deviation 0.57 mV."
+  },
+  {
+   "gold_id": "bgr_2508_15729_q07",
+   "name": "temperature_range",
+   "value": [
+    -40,
+    130
+   ],
+   "unit": "C",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "over a wide range from -40 °C to 130 °C",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2508_15729_q08",
+   "name": "line_regulation",
+   "value": 1.65,
+   "unit": "%/V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "having a line sensitivity of just 1.65%/V, which is only about a 3.4 mV increase in VREF",
+   "note": "Line sensitivity; equivalently 3.4 mV/V."
+  },
+  {
+   "gold_id": "bgr_2508_15729_q09",
+   "name": "psrr",
+   "value": -50,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "10\\s*khz"
+   ],
+   "acceptable_pages": [
+    1,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a power supply rejection ratio (PSRR) of -50 dB at 10 kHz",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2508_15729_q10",
+   "name": "psrr",
+   "value": -41,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "100\\s*khz"
+   ],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The circuit also achieves a PSRR of -41 dB at a high frequency of 100 kHz",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2508_15729_q11",
+   "name": "power_consumption",
+   "value": 0.67,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "0\\.5\\s*v"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The power consumption ranges from 0.67 uW with a supply of 0.5V to 4.3uW with a supply of 3.3V",
+   "note": "Table lists 670 nW."
+  },
+  {
+   "gold_id": "bgr_2508_15729_q12",
+   "name": "power_consumption",
+   "value": 4.3,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "3\\.3\\s*v"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "to 4.3uW with a supply of 3.3V",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_2508_15729_q13",
+   "name": "power_consumption",
+   "value": 1.3,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "1\\s*v\\b"
+   ],
+   "acceptable_pages": [
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "consuming just 0.67 uW at a 0.5 V supply and 1.3 uW at a 1 V supply",
+   "note": "Consistent with 1.3 uA quiescent current at 1 V."
+  },
+  {
+   "gold_id": "bgr_2508_15729_q14",
+   "name": "quiescent_current",
+   "value": 1.3,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "room temperature|27"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "with a Quiescent current of 1.3 uA at room temperature",
+   "note": ""
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "bgr_2508_15729_t01",
+   "value": "temperature sweep of VREF from -40 C to 130 C with and without curvature compensation",
+   "keywords": [
+    "temperature",
+    "-40",
+    "130"
+   ],
+   "acceptable_pages": [
+    1,
+    4
+   ]
+  },
+  {
+   "gold_id": "bgr_2508_15729_t02",
+   "value": "supply voltage sweep (0 to 3.3 V) of VREF with and without cascode mirrors, and temperature sweeps at VDD = 0.5, 0.8, 1.2, 1.8, 2.4 V",
+   "keywords": [
+    "supply voltage",
+    "line sensitivity"
+   ],
+   "acceptable_pages": [
+    4,
+    5
+   ]
+  },
+  {
+   "gold_id": "bgr_2508_15729_t03",
+   "value": "PSRR versus frequency (10 Hz to 10 MHz) with and without cascode",
+   "keywords": [
+    "psrr",
+    "frequency"
+   ],
+   "acceptable_pages": [
+    5
+   ]
+  },
+  {
+   "gold_id": "bgr_2508_15729_t04",
+   "value": "Monte Carlo simulation of reference voltage and temperature coefficient",
+   "keywords": [
+    "monte carlo"
+   ],
+   "acceptable_pages": [
+    6
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "bgr_2508_15729_v01",
+   "value": "PTAT transistor size ratio Np and resistor R1",
+   "keywords": [
+    "np",
+    "r1"
+   ]
+  },
+  {
+   "gold_id": "bgr_2508_15729_v02",
+   "value": "aspect ratio of M0 (inversion level) and CTAT mirror ratio Nc with R2",
+   "keywords": [
+    "m0",
+    "nc"
+   ]
+  },
+  {
+   "gold_id": "bgr_2508_15729_v03",
+   "value": "curvature compensation transistor M7 aspect ratio",
+   "keywords": [
+    "m7",
+    "curvature"
+   ]
+  },
+  {
+   "gold_id": "bgr_2508_15729_v04",
+   "value": "output mirror ratios alpha_p, alpha_c and output resistor R3",
+   "keywords": [
+    "mirror ratio",
+    "r3"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "bgr_2508_15729_o01",
+   "value": "produce a reference voltage of 205 mV",
+   "keywords": [
+    "205 mv",
+    "reference"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "output_voltage": "stated",
+  "temperature_coefficient": "stated",
+  "psrr": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "All results are simulations (no measurements; conclusion mentions Monte Carlo). Not a classical BJT bandgap: an all-MOS subthreshold voltage reference (sub-bandgap 205 mV output). The only explicit design target is the 205 mV output ('designed to produce'), recorded as implementation value and as a stated objective. Foundry/PDK not named (only '90 nm process node using LVT models'), so design_assets not_stated. Power consumption depends on supply (0.67 uW @0.5 V, 1.3 uW @1 V, 4.3 uW @3.3 V).",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 36
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

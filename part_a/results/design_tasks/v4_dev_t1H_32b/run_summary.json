@@ -1,0 +1,79 @@
+[
+  {
+    "paper_id": "ota_2508_05499",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "ldo_2507_20522",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "lna_2509_17242",
+    "schema_valid": true,
+    "stage_t_claims": 1,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "pa_2306_14668",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "ldo_jssc2023_3279843",
+    "schema_valid": true,
+    "stage_t_claims": 14,
+    "stage_t_new_facts": 3,
+    "stage_t_duplicates": 9
+  },
+  {
+    "paper_id": "lna_tcsi2024_liu",
+    "schema_valid": true,
+    "stage_t_claims": 17,
+    "stage_t_new_facts": 4,
+    "stage_t_duplicates": 3
+  },
+  {
+    "paper_id": "ota_tcsi2023_3239757",
+    "schema_valid": true,
+    "stage_t_claims": 19,
+    "stage_t_new_facts": 6,
+    "stage_t_duplicates": 5
+  },
+  {
+    "paper_id": "bgr_tcsi2024_3425828",
+    "schema_valid": true,
+    "stage_t_claims": 10,
+    "stage_t_new_facts": 2,
+    "stage_t_duplicates": 6
+  },
+  {
+    "paper_id": "dcdc_jssc2015_boost",
+    "schema_valid": true,
+    "stage_t_claims": 8,
+    "stage_t_new_facts": 1,
+    "stage_t_duplicates": 3
+  },
+  {
+    "paper_id": "osc_tcsi2011_zhang",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "circ_jssc2019_nagulu",
+    "schema_valid": true,
+    "stage_t_claims": 12,
+    "stage_t_new_facts": 4,
+    "stage_t_duplicates": 5
+  }
+]

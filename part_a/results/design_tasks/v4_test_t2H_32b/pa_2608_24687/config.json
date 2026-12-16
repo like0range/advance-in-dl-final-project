@@ -1,0 +1,49 @@
+{
+  "pipeline_version": "parta-v4.1",
+  "split": "test",
+  "exp": "t2H",
+  "manifest": "data/manifest_v3.json",
+  "model": {
+    "id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "revision": "7cfb30d71a1f4f49a57592323337a4a4727301da"
+  },
+  "methods": [
+    "structured"
+  ],
+  "base_run": "results/v2_test_f1_32b",
+  "base_config_sha256": "a9a56e088ebda997a7a1d4eb471cb7edf371cfdc0c5bfa42c889f77ab15dc747",
+  "stage_t": "stage_t_v1.1",
+  "stage_t_max_new_tokens": 1536,
+  "do_sample": false,
+  "stage_c": "v2",
+  "table_ocr_dir": "data/table_ocr_v5",
+  "stage_t_backend": "hf",
+  "stage_t_runtime": {
+    "runtime": "transformers bf16 (parta.qwen)"
+  },
+  "input_sha256": {
+    "base_numeric_candidates": "3a39d7172a4321507463fc5690dd18f5efb757d5bdd9e985011a8c12b7d4cb01",
+    "base_descriptive": "d92d3aa7cd62c57ca06f00cf5dcbd95d82c336aa3422a7d19cc67ba1fbe263a8",
+    "base_summary": "6cb0a435348798cb7bd1fa27b7fa9f4a284db6a0ef660e935baf50e8c0d916d8",
+    "evidence": "5516be50b99ac0d9024cb9b7bb90dc9b3100787d28fb40cdd7d3ffa040a88b0c",
+    "table_ocr": "6940d6c50add69055b5ad4baf38f34eb75c090efc4881118692b72e365765e11"
+  },
+  "code_sha256": {
+    "parta/run_v4.py": "96ae1d03a647f3737256ba5edec0d724847a65141994e3df15317ae67a384b56",
+    "parta/stage_t.py": "a342cd35981238d99de4c195984cb1c5b672c43bb90093fd6cc519d69556d2e7",
+    "parta/table_ocr_v4.py": "3dbc774a2e0341ed7ee5a91d6211d6ed7062418cdd5b1ebb88f9b4e44bc7ae2a",
+    "parta/table_crops_v4.py": "7bdafdba778acf15a1132f9c7d5c12b44fc7526605e0e270b6de33cb30e266ef",
+    "parta/llama_local.py": "05b752d0c62a816efd95722b9d1cb707519bb2f1f9515d5c0b754f4891d6a732",
+    "parta/prepare_v3.py": "2918894e843ed77f63fa03a3776335077b51c22e5defebd51dfb99b43a2fcd71",
+    "parta/assemble.py": "5ce2dba2d660e27579c069212b8756232bc6be78f247dc082d87cf89fe44254a",
+    "parta/names.py": "2b5582a9264103a15cd9467e1111f2cb96aa458c82c379f252a90b1644136d39",
+    "parta/normalize.py": "d19704fedb1ad8c17257bddf38ef44fe86af6b07a4f9875d350c0fa22be57efd",
+    "parta/qwen.py": "5aab17c45ecee15471f734510d0bcad96aca42525d77999eca479edfe5c07595",
+    "parta/export_brief_v2.py": "caa3acfdd1b0af7957021f8afd6c451bd95f41b43bf428c4bdf23442b2f8e2f4",
+    "parta/run_heldout.py": "42d2b46c7d64d98ee0504563a12a5b871a28767108c8a779ca63adda03d66ae2",
+    "merge_pagewise_candidates.py": "ea1b38dd5e0140506d4eb1477bd6308d31ffe155728cb38bd27e3104bbc0e70e",
+    "audit_pagewise_guards.py": "98a636eab520d529b792c8299cc9eb5fc131c2f55089e13fc2931f0acb388203",
+    "part_a.py": "e8a6f3b976dec74051ba86ce1bc1e2be918563e60dced4429f3314ec4fab0700",
+    "schemas/design_task.v2.schema.json": "02d5572ec4fb1417029a0be95500d9298f1765f0e07498be0497f67a703120ff"
+  }
+}

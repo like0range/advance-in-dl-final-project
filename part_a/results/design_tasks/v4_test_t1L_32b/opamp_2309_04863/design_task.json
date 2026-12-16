@@ -1,0 +1,560 @@
+{
+  "schema_version": "2.0",
+  "task_id": "opamp_2309_04863",
+  "source": {
+    "paper_id": "opamp_2309_04863",
+    "title": "Design of a Low-Power High-Gain Bio-Medical Operational Amplifier in 65nm Technology using gm/ID Methodology",
+    "pdf_sha256": "1dc5122a3a3f70ff72ea721a765acea94225a16c304fd127d39ecc61727468ff",
+    "pages_processed": 5
+  },
+  "circuit_type": {
+    "family": "op_amp",
+    "value": "two-stage operational amplifier",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_12",
+        "page": 1,
+        "section": "II. DESIGN METHODOLOGY",
+        "ref_label": null,
+        "quote": "This section outlines a step-by-step process for creating a two-stage operational amplifier (also known as a Miller amplifier)"
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-power high-gain operational amplifier for biomedical applications",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_5",
+        "page": 1,
+        "section": "Design of a Low-Power High-Gain Bio-Medical Operational Amplifier in 65nm Technology using gm/ID Methodology",
+        "ref_label": null,
+        "quote": "a low-power high-gain Op-Amp designed for biomedical applications using TSMC 65nm technology has been proposed"
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "two-stage Miller-compensated topology",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_5",
+        "page": 1,
+        "section": "Design of a Low-Power High-Gain Bio-Medical Operational Amplifier in 65nm Technology using gm/ID Methodology",
+        "ref_label": null,
+        "quote": "This Op-Amp incorporates a two-stage miller compensated topology, which is well-known for its superior performance in gain, gain bandwidth product and power consumption"
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q2",
+      "name": "phase_margin",
+      "operator": "<",
+      "value": 60,
+      "unit": "degrees",
+      "conditions": "unstable signal response",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_32",
+          "page": 2,
+          "section": "E. Design Equations and Methodology",
+          "ref_label": null,
+          "quote": "A phase margin of less than 60 degrees will lead to an unstable signal response at the output."
+        }
+      ],
+      "source_name": "phase_margin_threshold",
+      "normalization": [
+        "name phase_margin_threshold normalised to phase_margin"
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "low-noise, low-power amplifier for enhanced measurement accuracy and reliability in biomedical signal analysis",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_10",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "The objective is to design a low-noise, low-power amplifier to enhance measurement accuracy and reliability"
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "improved monitoring quality and efficiency for medical professionals and patients",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_10",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "By addressing challenges in signal analysis, our innovative design aims to improve monitoring quality and efficiency for medical professionals and patients"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "process_node",
+      "operator": "=",
+      "value": 65,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_5",
+          "page": 1,
+          "section": "Design of a Low-Power High-Gain Bio-Medical Operational Amplifier in 65nm Technology using gm/ID Methodology",
+          "ref_label": null,
+          "quote": "TSMC 65nm technology"
+        },
+        {
+          "source_id": "d_texts_48",
+          "page": 3,
+          "section": "E. Design Equations and Methodology",
+          "ref_label": "Fig. 4",
+          "quote": "Length (L) varies from 65nm to 180nm"
+        },
+        {
+          "source_id": "d_texts_70",
+          "page": 4,
+          "section": "F. Calculated Dimensions of the MOSFETs",
+          "ref_label": null,
+          "quote": "simulated utilizing the 65 nm Low Voltage Threshold (lvt) MOSFET (tsmcN65 technology)."
+        },
+        {
+          "source_id": "d_tables_2",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": "Table III",
+          "quote": "Technology                   | 65nm"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q3",
+      "name": "process_node",
+      "operator": "=",
+      "value": 180,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_48",
+          "page": 3,
+          "section": "E. Design Equations and Methodology",
+          "ref_label": "Fig. 4",
+          "quote": "Length (L) varies from 65nm to 180nm"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q4",
+      "name": "transistor_length",
+      "operator": "range",
+      "value": [
+        65,
+        180
+      ],
+      "unit": "nm",
+      "conditions": "pMOS devices",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_48",
+          "page": 3,
+          "section": "E. Design Equations and Methodology",
+          "ref_label": "Fig. 4",
+          "quote": "Length (L) varies from 65nm to 180nm"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q8",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 0.9,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_2",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": "Table III",
+          "quote": "Supply Voltage ( V dd )      | 0.9V"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "name": "load_capacitance",
+      "operator": "=",
+      "value": 4,
+      "unit": "pF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_2",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": "Table III",
+          "quote": "Load Capacitance ( C L )     | 4 pF"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "name": "common_mode_input_low",
+      "operator": "<=",
+      "value": 0.125,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_tables_2",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": "Table III",
+          "quote": "Common Mode Input (low)      | ≤ 0.125 V"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q13",
+      "name": "common_mode_input_high",
+      "operator": ">=",
+      "value": 5,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_tables_2",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": "Table III",
+          "quote": "Common Mode Input (high)     | ≥ 5V"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "AC analysis",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_10",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": "Fig. 7",
+          "quote": "Fig. 7: AC analysis of the Op-Amp"
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "transistor W/L dimensions (M1, M2, M3, M4, M5, M6)",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_tables_1",
+          "page": 4,
+          "section": "F. Calculated Dimensions of the MOSFETs",
+          "ref_label": "Table II",
+          "quote": "TABLE II: MOS Specifications"
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "compensation capacitor Cc",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_30",
+          "page": 2,
+          "section": "E. Design Equations and Methodology",
+          "ref_label": null,
+          "quote": "Miller Capacitance ( C c ) : For a given value of the gain-bandwidth product (GBW), the compensation capacitance C c can be calculated from the Eq. 3 [5]"
+        }
+      ]
+    },
+    {
+      "id": "dv3",
+      "field": "design_variable",
+      "value": "bias currents (ID1, ID5)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_35",
+          "page": 2,
+          "section": "E. Design Equations and Methodology",
+          "ref_label": null,
+          "quote": "From the given slew rate specification the value of currents i.e. I D 5 and I D 1 can be easily calculated"
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "TSMC 65nm technology, tsmcN65 library, nch lvt mac, pch lvt mac",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_14",
+          "page": 1,
+          "section": "A. Choice of Devices",
+          "ref_label": null,
+          "quote": "The chosen devices for the design are the nch lvt mac and pch lvt mac from the tsmcN65 library"
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "VIN+, VIN-, VOUT, VDD, GND",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_24",
+          "page": 2,
+          "section": "E. Design Equations and Methodology",
+          "ref_label": null,
+          "quote": "The schematic of the two-stage operational amplifier is shown in Fig. 6"
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [],
+    "simulated": [],
+    "unspecified": [
+      {
+        "id": "q5",
+        "name": "dc_gain",
+        "operator": "=",
+        "value": 40.4,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_80",
+            "page": 4,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "Our op-amp boasts a DC gain of 40.4 dB,"
+          },
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "DC gain ( A o )              | 40.4 dB"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "unity_gain_bandwidth",
+        "operator": "=",
+        "value": 60,
+        "unit": "MHz",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_80",
+            "page": 4,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "a gain bandwidth product of 60 MHz,"
+          },
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "Gain Bandwidth Product (GBW) | 60 MHz"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 0.29,
+        "unit": "mW",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_80",
+            "page": 4,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "and a power dissipation of only 0.29 mW."
+          },
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "Power Dissipation            | 0.29 mW"
+          }
+        ],
+        "source_name": "power_dissipation",
+        "normalization": [
+          "name power_dissipation normalised to power_consumption"
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "input_noise",
+        "operator": "=",
+        "value": 8,
+        "unit": "nV/sqrt(Hz)",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "IRNV 1 ( S n ( f ) )         | 8 nV/ √ Hz"
+          }
+        ],
+        "source_name": "input_referred_noise_voltage",
+        "normalization": [
+          "name input_referred_noise_voltage normalised to input_noise"
+        ]
+      },
+      {
+        "id": "q11",
+        "name": "phase_margin",
+        "operator": "=",
+        "value": 61.3,
+        "unit": "degrees",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "Phase Margin (in degrees)    | 61.3 ◦"
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "name": "cmrr",
+        "operator": "=",
+        "value": 68,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "CMRR                         | 68 dB"
+          }
+        ]
+      },
+      {
+        "id": "q15",
+        "name": "slew_rate",
+        "operator": "=",
+        "value": 18,
+        "unit": "V/us",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "Slew Rate                    | 18 V/ µ s"
+          }
+        ]
+      }
+    ]
+  },
+  "missing_information": [],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "16d291d65aa15282bd176beabd2491e2bcf13145321f12c9a649adde642a110a",
+    "generated_at": "2026-12-14T03:27:28+00:00",
+    "stage_c": "v2"
+  }
+}

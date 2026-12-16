@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.0",
+  "task_id": "bgr_2611_38878",
+  "source": {
+    "paper_id": "bgr_2611_38878",
+    "title": "A 0.9 V Bandgap Reference with 7.09 ppm/$^{\\circ}$C over a 400 $^{\\circ}$C Temperature Range",
+    "pdf_sha256": "05c4080bc09aec6eeb5b613642a645aa764d63248f8ffe26803caf0ed08c6093",
+    "pages_processed": 8
+  },
+  "circuit_type": null,
+  "function": null,
+  "topology_ref": null,
+  "objectives": [],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 1.8,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_56",
+          "page": 2,
+          "section": "III. PROPOSED CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The proposed BGR operates from a 1.8 V supply"
+        },
+        {
+          "source_id": "d_texts_140",
+          "page": 8,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "The circuit was implemented in GPDK 180nm CMOS technology producing V REF ≈ 0 9 . V from a 1.8 V supply"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [],
+  "design_variables": [],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q3",
+        "name": "temperature_coefficient",
+        "operator": "<",
+        "value": 15,
+        "unit": "ppm/°C",
+        "conditions": "over a temperature range four times wider",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_131",
+            "page": 7,
+            "section": "A. Reference Voltage vs. Temperature",
+            "ref_label": null,
+            "quote": "This TC is lower than the average TC reported in [6] and [7] (15 ppm/°C) and is obtained over a temperature range four times wider, as summarised in Table V."
+          }
+        ]
+      }
+    ],
+    "simulated": [
+      {
+        "id": "q2",
+        "name": "dc_gain",
+        "operator": "=",
+        "value": 65,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_108",
+            "page": 5,
+            "section": "C. BGR Core Design",
+            "ref_label": null,
+            "quote": "The DC gain is approximately 65 dB , providing adequate loop gain for the BGR feedback network to enforce V A = V B with negligible systematic offset;"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "opamp_gain",
+        "operator": "=",
+        "value": 65,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_140",
+            "page": 8,
+            "section": "V. CONCLUSION",
+            "ref_label": null,
+            "quote": "A custom two-stage operational amplifier with 65 dB open-loop gain accurately enforces V A = V B across the full temperature range."
+          }
+        ]
+      }
+    ],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "process_node",
+      "status": "not_stated",
+      "note": "No supported statement of process_node was extracted from the processed pages."
+    },
+    {
+      "item": "power_consumption",
+      "status": "not_stated",
+      "note": "No supported statement of power_consumption was extracted from the processed pages."
+    },
+    {
+      "item": "circuit_type",
+      "status": "not_stated",
+      "note": "Circuit type not extracted with evidence."
+    },
+    {
+      "item": "topology_ref",
+      "status": "not_stated",
+      "note": "No topology statement with evidence."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "test_conditions",
+      "status": "not_stated",
+      "note": "No test conditions stated in the processed pages."
+    },
+    {
+      "item": "design_variables",
+      "status": "not_stated",
+      "note": "No design variables stated in the processed pages."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "314ca6df34df636212c5d2c4856f463bcfe5244347189f4ff6f2061deff7b9c4",
+    "generated_at": "2026-12-16T02:56:18+00:00",
+    "stage_c": "v2"
+  }
+}

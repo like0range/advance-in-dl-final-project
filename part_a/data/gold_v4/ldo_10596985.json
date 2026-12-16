@@ -1,0 +1,706 @@
+{
+ "paper_id": "ldo_10596985",
+ "family": "ldo",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-10; no pipeline output seen",
+ "pages_considered": 9,
+ "circuit_type": {
+  "family": "ldo",
+  "value": "NMOS low-dropout (LDO) regulator with high PSRR",
+  "acceptable_pages": [
+   1,
+   2,
+   9
+  ]
+ },
+ "function": {
+  "value": "Regulates a noisy switching-converter output (VIN) into a clean supply with high PSRR up to 10 MHz and low quiescent current, for battery-powered PMICs.",
+  "keywords": [
+   "psrr",
+   "ripple",
+   "regulat"
+  ]
+ },
+ "topology": {
+  "value": "NMOS-pass-transistor LDO with intrinsic gain-tracking ripple cancellation (IGTRC): a replica pass transistor configured as a source follower (sharing gate and drain with the pass device, biased by a current-sensing stage) feeds a summing amplifier together with the error amplifier output, followed by a buffer driving the pass gate; adaptive biasing and load-dependent zero compensation; EA/SA powered from VBAT.",
+  "keywords": [
+   "nmos",
+   "replica",
+   "ripple cancellation"
+  ],
+  "figure": "Fig. 3",
+  "acceptable_pages": [
+   2,
+   4,
+   6,
+   7
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "quiescent_current",
+  "load_capacitance",
+  "load_current",
+  "dropout_voltage",
+  "undershoot",
+  "overshoot",
+  "settling_time",
+  "load_regulation",
+  "line_regulation",
+  "psrr",
+  "area",
+  "phase_margin",
+  "current_efficiency",
+  "figure_of_merit"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ldo_10596985_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q02",
+   "name": "supply_voltage",
+   "value": [
+    1.2,
+    2.0
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "v\\s*_?in|input"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q03",
+   "name": "supply_voltage",
+   "value": [
+    3.0,
+    5.0
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "bat"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q04",
+   "name": "quiescent_current",
+   "value": 3.7,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q05",
+   "name": "quiescent_current",
+   "value": 1.74,
+   "unit": "mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "100\\s*ma|heavy|max|full"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q06",
+   "name": "load_capacitance",
+   "value": 4.7,
+   "unit": "uF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q07",
+   "name": "load_current",
+   "value": 100,
+   "unit": "mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "<=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "max"
+   ],
+   "acceptable_pages": [
+    3,
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q08",
+   "name": "dropout_voltage",
+   "value": 200,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q09",
+   "name": "undershoot",
+   "value": 33,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "100\\s*ma|load"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q10",
+   "name": "overshoot",
+   "value": 17,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "100\\s*ma|load"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q11",
+   "name": "settling_time",
+   "value": 2.6,
+   "unit": "us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q12",
+   "name": "load_regulation",
+   "value": 0.034,
+   "unit": "mV/mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q13",
+   "name": "line_regulation",
+   "value": 6.83,
+   "unit": "mV/V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "100\\s*ma|max"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q14",
+   "name": "psrr",
+   "value": -97,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "100\\s*khz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q15",
+   "name": "psrr",
+   "value": -85,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*mhz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q16",
+   "name": "psrr",
+   "value": -65,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*mhz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q17",
+   "name": "psrr",
+   "value": -91,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*khz"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q18",
+   "name": "psrr",
+   "value": 50,
+   "unit": "dB",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*mhz"
+   ],
+   "acceptable_pages": [
+    2,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q19",
+   "name": "area",
+   "value": 0.022,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q20",
+   "name": "phase_margin",
+   "value": 35,
+   "unit": "deg",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    ">=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "worst"
+   ],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q21",
+   "name": "current_efficiency",
+   "value": 98.2,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "heavy|100\\s*ma|max"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_10596985_q22",
+   "name": "figure_of_merit",
+   "value": 0.005,
+   "unit": "ps",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "fom\\s*_?2"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "condition_patterns": [
+    "fom ?_?1"
+   ],
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "gold_id": "ldo_10596985_qa23",
+   "name": "figure_of_merit",
+   "note": "[removed: IEEE text not redistributed]",
+   "operator": "=",
+   "relative_tolerance": 0.01,
+   "role": "reported_measurement",
+   "unit": "",
+   "value": 7600000000
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ldo_10596985_t01",
+   "value": "Steady-state and PSRR measurements at VIN = 1.4 V, VREF = 1.2 V, VBAT = 3.8 V; PSRR measured with a Rohde & Schwarz FPL1003 spectrum analyzer for IL = 0.1, 50 and 100 mA (about 18-25 C).",
+   "keywords": [
+    "1.4 v",
+    "3.8 v",
+    "spectrum analyzer"
+   ],
+   "acceptable_pages": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_t02",
+   "value": "Load transient: IL stepped from 100 uA to 100 mA with 100 ns edge time; CL = 4.7 uF.",
+   "keywords": [
+    "100 ma",
+    "100 ns",
+    "load"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_t03",
+   "value": "Line transient: VIN stepped from 1.4 V to 2.4 V with 200 ns edge time at maximum load (100 mA).",
+   "keywords": [
+    "1.4",
+    "2.4 v",
+    "line"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_t04",
+   "value": "1000-run Monte Carlo PSRR simulation at IL = 100 mA (VIN = 1.4 V, VREF = 1.2 V, VBAT = 3.8 V, 27 C) and post-layout PVT phase-margin simulation.",
+   "keywords": [
+    "monte carlo",
+    "1000"
+   ],
+   "acceptable_pages": [
+    3,
+    5,
+    7
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ldo_10596985_v01",
+   "value": "Aspect ratio of MPT to MRPT set to 1/466 (replica pass transistor sizing).",
+   "keywords": [
+    "466",
+    "replica"
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_v02",
+   "value": "Summing-amplifier feedback resistors RFB1 (9 parallel 20.1 kohm units) and RFB2 (16 series units), ratio about 160; high-sheet-resistance poly to limit Cp(SA) (~29.3 fF).",
+   "keywords": [
+    "rfb",
+    "160"
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_v03",
+   "value": "Compensation zero from series RZ, M18 and CZ with adaptively biased M18 resistance.",
+   "keywords": [
+    "cz",
+    "rz"
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_v04",
+   "value": "Low-pass filters in bias mirror branches: 1 pF CLF and 1 Mohm RLF.",
+   "keywords": [
+    "low-pass",
+    "1 pf"
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_v05",
+   "value": "Current-sensing ratio M38/MPT for adaptive biasing of EA and SA.",
+   "keywords": [
+    "adaptive bias",
+    "sens"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ldo_10596985_o01",
+   "value": "Achieve high PSRR over a wide load-current and frequency range with an NMOS LDO.",
+   "keywords": [
+    "high psrr",
+    "nmos"
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_o02",
+   "value": "Reduce quiescent current and circuit complexity by avoiding auxiliary amplifiers and an adaptive second reference.",
+   "keywords": [
+    "quiescent",
+    "auxiliary"
+   ]
+  },
+  {
+   "gold_id": "ldo_10596985_o03",
+   "value": "Maintain loop stability despite the parasitic capacitance of the large feedback resistor.",
+   "keywords": [
+    "stability",
+    "parasitic"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "input_voltage": "stated",
+  "output_voltage": "not_stated",
+  "dropout_voltage": "stated",
+  "load_current": "stated",
+  "quiescent_current": "stated",
+  "psrr": "stated",
+  "load_capacitance": "stated",
+  "undershoot": "stated",
+  "settling_time": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 52
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

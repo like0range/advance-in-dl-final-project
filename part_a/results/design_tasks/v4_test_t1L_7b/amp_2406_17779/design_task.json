@@ -1,0 +1,437 @@
+{
+  "schema_version": "2.0",
+  "task_id": "amp_2406_17779",
+  "source": {
+    "paper_id": "amp_2406_17779",
+    "title": "Design and Implementation of a Low-Power Low-Noise Biopotential Amplifier in 28 nm CMOS Technology with a Compact Die-Area of 2500 $μ$m$^2$",
+    "pdf_sha256": "158903eb172ad58eaa1813b7f515fcf25ef1ea94fe091b2468b647351359e52a",
+    "pages_processed": 11
+  },
+  "circuit_type": {
+    "family": "amplifier",
+    "value": "biopotential amplifier",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_38",
+        "page": 2,
+        "section": "III. BIOAMPLIFIER CIRCUIT DESIGN",
+        "ref_label": null,
+        "quote": "The proposed biopotential amplifier's system diagram is depicted in Fig. 3, consisting of two single-ended operational transconductance amplifiers (OTA)."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-power, low-noise bioamplifier for multi-channel electrode arrays",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_5",
+        "page": 1,
+        "section": "Design and Implementation of a Low-Power Low-Noise Biopotential Amplifier in 28 nm CMOS Technology with a Compact Die-Area of 2500 µ m 2",
+        "ref_label": null,
+        "quote": "This paper presents a compact low-power, low-noise bioamplifier for multi-channel electrode arrays, aimed at recording action potentials."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "two single-ended operational transconductance amplifiers (OTA)",
+    "figure": "Fig. 3",
+    "figure_source_id": "d_pictures_2",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_38",
+        "page": 2,
+        "section": "III. BIOAMPLIFIER CIRCUIT DESIGN",
+        "ref_label": null,
+        "quote": "The proposed biopotential amplifier's system diagram is depicted in Fig. 3, consisting of two single-ended operational transconductance amplifiers (OTA)."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [],
+  "constraints": [
+    {
+      "id": "q4",
+      "name": "load_capacitance",
+      "operator": "=",
+      "value": 150,
+      "unit": "fF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_38",
+          "page": 2,
+          "section": "III. BIOAMPLIFIER CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The amplifier's output typically encounters a load capacitance CL of around 150 fF."
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q7",
+      "name": "process_node",
+      "operator": "=",
+      "value": 28,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_123",
+          "page": 7,
+          "section": "VI. RESULTS",
+          "ref_label": null,
+          "quote": "The biopotential amplifier is fabricated in a 28 nm process from TSMC Semiconductor Manufacturing Company."
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 1.2,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_123",
+          "page": 7,
+          "section": "VI. RESULTS",
+          "ref_label": null,
+          "quote": "The circuit operates from a 1.2 V supply voltage."
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "name": "tech_node",
+      "operator": "=",
+      "value": 28,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_1",
+          "page": 10,
+          "section": "COMPARISON TABLE WITH PRIOR ARTS.",
+          "ref_label": null,
+          "quote": "Tech. | 28 nm"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "name": "vdd_voltage",
+      "operator": "=",
+      "value": 1.2,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_1",
+          "page": 10,
+          "section": "COMPARISON TABLE WITH PRIOR ARTS.",
+          "ref_label": null,
+          "quote": "VDD (V) | 1.2"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "name": "area",
+      "operator": "=",
+      "value": 0.0025,
+      "unit": "mm²",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_1",
+          "page": 10,
+          "section": "COMPARISON TABLE WITH PRIOR ARTS.",
+          "ref_label": null,
+          "quote": "Area (mm 2 ) | 0.0025"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [],
+  "design_variables": [],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q1",
+        "name": "mid_band_gain",
+        "operator": "=",
+        "value": 58,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_5",
+            "page": 1,
+            "section": "Design and Implementation of a Low-Power Low-Noise Biopotential Amplifier in 28 nm CMOS Technology with a Compact Die-Area of 2500 µ m 2",
+            "ref_label": null,
+            "quote": "With a mid-band gain of 58 dB, a -3 dB bandwidth of 7 kHz (from 150 Hz to 7.1 kHz), and an input-referred noise of 15.8 µ V rms corresponding to a NEF of 12."
+          },
+          {
+            "source_id": "d_texts_130",
+            "page": 7,
+            "section": "A. Frequency Bandwidth and Mid-Band Gain",
+            "ref_label": null,
+            "quote": "The mid-band gain is 58 dB."
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "name": "power_efficiency_factor",
+        "operator": "=",
+        "value": 175,
+        "unit": "unknown",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_5",
+            "page": 1,
+            "section": "Design and Implementation of a Low-Power Low-Noise Biopotential Amplifier in 28 nm CMOS Technology with a Compact Die-Area of 2500 µ m 2",
+            "ref_label": null,
+            "quote": "The amplifier occupies the smallest area of 2500 µ m 2 and consumes only 3.4 µ W from a 1.2 V power supply corresponding to a power efficiency factor of 175 and an area efficiency factor of 0.43, respectively."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "name": "area_efficiency_factor",
+        "operator": "=",
+        "value": 0.43,
+        "unit": "unknown",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_5",
+            "page": 1,
+            "section": "Design and Implementation of a Low-Power Low-Noise Biopotential Amplifier in 28 nm CMOS Technology with a Compact Die-Area of 2500 µ m 2",
+            "ref_label": null,
+            "quote": "The amplifier occupies the smallest area of 2500 µ m 2 and consumes only 3.4 µ W from a 1.2 V power supply corresponding to a power efficiency factor of 175 and an area efficiency factor of 0.43, respectively."
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "name": "input_noise",
+        "operator": "<",
+        "value": 10,
+        "unit": "µV",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_102",
+            "page": 6,
+            "section": "D. Input-Referred Noise",
+            "ref_label": null,
+            "quote": "RMS voltmeter URE3 is an analog measurement instrument with less than 10 µ V rms input noise"
+          }
+        ],
+        "source_name": "input_referred_noise_rms",
+        "normalization": [
+          "name input_referred_noise_rms normalised to input_noise"
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "total_amplifier_supply_current",
+        "operator": "=",
+        "value": 10,
+        "unit": "fA",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_113",
+            "page": 6,
+            "section": "G. Efficiency",
+            "ref_label": null,
+            "quote": "This instrument has a digit resolution of 10 fA."
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "psrr",
+        "operator": "=",
+        "value": 50,
+        "unit": "dB",
+        "conditions": "150 Hz to 7.1 kHz bandwidth",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_139",
+            "page": 8,
+            "section": "C. PSRR",
+            "ref_label": null,
+            "quote": "According to this curve and Eq. 5, the worst measured PSRR of the LNA in the bandwidth (150 Hz to 7.1 kHz) is 50 dB."
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "name": "nef",
+        "operator": "=",
+        "value": 10.6,
+        "unit": "dimensionless",
+        "conditions": "measured BW of 7 kHz and the measured input-referred noise level of 15.8 µVrms",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_158",
+            "page": 9,
+            "section": "COMPARISON TABLE FOR DIFFERENT PROCESS CORNER SIMULATIONS.",
+            "ref_label": null,
+            "quote": "Based on the measured BW of 7 kHz and the measured input-referred noise level of 15.8 µVrms, the NEF of the LNA was determined to be 10.6."
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "name": "pef",
+        "operator": "=",
+        "value": 134.8,
+        "unit": "dimensionless",
+        "conditions": "supply voltage of 1.2 V",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_158",
+            "page": 9,
+            "section": "COMPARISON TABLE FOR DIFFERENT PROCESS CORNER SIMULATIONS.",
+            "ref_label": null,
+            "quote": "With a supply voltage of 1.2 V, the PEF was calculated to be 134.8."
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "name": "area_efficiency_factor",
+        "operator": "=",
+        "value": 0.34,
+        "unit": "dimensionless",
+        "conditions": "layout area of 2500 µm²",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_158",
+            "page": 9,
+            "section": "COMPARISON TABLE FOR DIFFERENT PROCESS CORNER SIMULATIONS.",
+            "ref_label": null,
+            "quote": "Then, by assigning a layout area of 2500 µ m 2 to the LNA, an Area Efficiency Factor (AEF) of 0.34 was obtained"
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "name": "gain_db",
+        "operator": "=",
+        "value": 58,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_1",
+            "page": 10,
+            "section": "COMPARISON TABLE WITH PRIOR ARTS.",
+            "ref_label": null,
+            "quote": "Gain (dB) | 58"
+          }
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "gain",
+      "status": "not_stated",
+      "note": "No supported statement of gain was extracted from the processed pages."
+    },
+    {
+      "item": "bandwidth",
+      "status": "not_stated",
+      "note": "No supported statement of bandwidth was extracted from the processed pages."
+    },
+    {
+      "item": "cmrr",
+      "status": "not_stated",
+      "note": "No supported statement of cmrr was extracted from the processed pages."
+    },
+    {
+      "item": "power_consumption",
+      "status": "not_stated",
+      "note": "No supported statement of power_consumption was extracted from the processed pages."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "test_conditions",
+      "status": "not_stated",
+      "note": "No test conditions stated in the processed pages."
+    },
+    {
+      "item": "design_variables",
+      "status": "not_stated",
+      "note": "No design variables stated in the processed pages."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "4b3961fe776d76096bcb525a50817fab0c45a68fa6424c0d865477115ea3d032",
+    "generated_at": "2026-12-13T20:29:21+00:00",
+    "stage_c": "v2"
+  }
+}

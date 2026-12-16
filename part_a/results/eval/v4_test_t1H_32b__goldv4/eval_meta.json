@@ -1,0 +1,127 @@
+{
+  "run": "results/v4_test_t1H_32b",
+  "split": "test",
+  "manifest": "data/manifest_v3.json",
+  "gold_dir": "data/gold_v4",
+  "gold_files": {
+    "ldo_2310_18998": {
+      "annotation_status": "human_verified",
+      "sha256": "320528f1b9f838d530c195fd802d18a362ef96b63016ce67f517238f8e63c544"
+    },
+    "ldo_1405_0806": {
+      "annotation_status": "human_verified",
+      "sha256": "d8654103d3248b5b6b8a1fcb9818a4ff8d006be1842aadff8dfd279eeb2b5a41"
+    },
+    "lna_2512_00443": {
+      "annotation_status": "human_verified",
+      "sha256": "3bffc1ddaf5921c2b115075dbaff4d7073b786fb9d359873b0d4354df76c8594"
+    },
+    "pa_2608_24686": {
+      "annotation_status": "human_verified",
+      "sha256": "5788d60890b72893fba63b39038eda61df851af09c8f1ddea3102eabe684b6af"
+    },
+    "pa_2608_24687": {
+      "annotation_status": "human_verified",
+      "sha256": "58abbe7a062c325916be0f083c1bdbc997e734d6b470e03c031e8073d1ed2c25"
+    },
+    "opamp_2309_04863": {
+      "annotation_status": "human_verified",
+      "sha256": "901d1d21c5a3adccc06edad277f7691cc0c587a13a547b65690a4bbb27e7c234"
+    },
+    "ota_1409_0171": {
+      "annotation_status": "human_verified",
+      "sha256": "57e777ab2d7d3c6355b9e168bf05b183e643729a7c0c242ae3e17df9878557fd"
+    },
+    "amp_2406_17779": {
+      "annotation_status": "human_verified",
+      "sha256": "dcae3eeef0754ec970116ff0b4d944eda20d159340878984b0ce669617ce92c2"
+    },
+    "bgr_2508_15729": {
+      "annotation_status": "human_verified",
+      "sha256": "02e73c06a99ec68fc728b2807767c9a81f6d24478c46e4ee68bf52ce613e1622"
+    },
+    "bgr_2611_38878": {
+      "annotation_status": "human_verified",
+      "sha256": "edd6836046d6bb048ae98b45ff6390a9601d81dd03b1503f9faa0b768d29d4dc"
+    },
+    "bgr_1807_06242": {
+      "annotation_status": "human_verified",
+      "sha256": "3c585c12c638125fe6eed4d7aa16f215922f6d60c02bdff7b2be7ed606298f3c"
+    },
+    "ldo_10596985": {
+      "annotation_status": "human_verified",
+      "sha256": "aacbcda04b6752bba59730c0e521f2760f72e804c63723f06304a56d5675a485"
+    },
+    "lna_10398190": {
+      "annotation_status": "human_verified",
+      "sha256": "0c8b0e0f55d840127a365a066bbbc185d86b8ebddab877e5379def6dc3a8c23f"
+    },
+    "pa_10546477": {
+      "annotation_status": "human_verified",
+      "sha256": "9281bbfba13826c50284a2682e0c4148da3f975f619f9a1d9d96a330f91c06ee"
+    },
+    "lna_jssc2024_3440053": {
+      "annotation_status": "human_verified",
+      "sha256": "342aeed387ac52d5a27acff62166188320a93d41578c3b58264f1a164fe5dc5d"
+    },
+    "pa_jssc2024_3453321": {
+      "annotation_status": "human_verified",
+      "sha256": "acbdafaca11204990927693d7f419eb041d2f0a64811912c291c5eca87b0c762"
+    },
+    "pa_jssc2023_3310980": {
+      "annotation_status": "human_verified",
+      "sha256": "c9c952a760e4f40be8e77c5f127bd9328d65d1468da9387bec9a6d22d010c3ed"
+    },
+    "opamp_tvlsi2023_10296839": {
+      "annotation_status": "human_verified",
+      "sha256": "92fec59554146dbec1dd499eb55d958151f7dacd0d7874b65b1d3c54ee302867"
+    },
+    "amp_jssc2023_3225950": {
+      "annotation_status": "human_verified",
+      "sha256": "28b73d539d68d738360bcd406e1697a577e0b91ab1a7083682b5d16788cecf71"
+    },
+    "amp_jssc2022_3151106": {
+      "annotation_status": "human_verified",
+      "sha256": "1e91862e83b5057c76d94e1d4990db4e30e3e17837b9cde1d93c1d9a93d5e9cd"
+    },
+    "bgr_jssc2024_3294996": {
+      "annotation_status": "human_verified",
+      "sha256": "dec314c50cfdd51e13eb54676035f603d8df4d9d33e46f4e563952bae770b29c"
+    },
+    "bgr_tcsi2023_segmented": {
+      "annotation_status": "human_verified",
+      "sha256": "98635a30acf5e8dcd84855b1e1854058e6968c902fbf1c49d0fe878895f6e8c8"
+    },
+    "osc_tcsi2023_3261182": {
+      "annotation_status": "human_verified",
+      "sha256": "c925b71fa64fb93c0f4ee6c8082bc97ae80c322b15bc715a08efa4ac3fc9d7c9"
+    },
+    "ldo_jssc2014_onabajo": {
+      "annotation_status": "human_verified",
+      "sha256": "ec31dbd869cbe1adc82f0261845aca619e4f56451770fadd3298f2e9054c7614"
+    },
+    "lna_tcsi2018_onabajo": {
+      "annotation_status": "human_verified",
+      "sha256": "3eb799dee5dbc850283ae47f5328f4590e987d00cd8f8e8d7834658fc46f6950"
+    },
+    "dcdc_jssc2016_zhang": {
+      "annotation_status": "human_verified",
+      "sha256": "86ce9bea62581e17c8868de47c5cfea0b95a27728dfd0b2109105f4d6b9ecbc0"
+    },
+    "circ_jssc2020_nagulu": {
+      "annotation_status": "human_verified",
+      "sha256": "49b1b5afebb92281aabbdad19709b03bb30c007b9019d2a54aaf7a98db55c48a"
+    }
+  },
+  "gold_all_reviewed": false,
+  "review_overrides_file": null,
+  "review_overrides": 0,
+  "rocktnet_dir": "results/original_rocktnet_v2",
+  "evaluated_at": "2026-12-16T03:16:33+00:00",
+  "code_sha256": {
+    "parta/evaluate_v2.py": "d08a40c1414edf405e0e8a0857065a1e3eb0f834ddcf3cc56b19eeec10409f96",
+    "parta/names.py": "2b5582a9264103a15cd9467e1111f2cb96aa458c82c379f252a90b1644136d39",
+    "part_a.py": "e8a6f3b976dec74051ba86ce1bc1e2be918563e60dced4429f3314ec4fab0700"
+  },
+  "note": "Gold v2 is an assistant draft pending user review; scores are provisional."
+}

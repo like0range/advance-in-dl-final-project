@@ -1,0 +1,2006 @@
+{
+ "papers": [
+  {
+   "pid": "amp_2406_17779",
+   "split": "test",
+   "source": "arxiv",
+   "family": "op_amp",
+   "nq": 25,
+   "ntc": 7,
+   "ndv": 4,
+   "nobj": 4,
+   "nchk": 12,
+   "pages": 11,
+   "qpages": 5,
+   "roles": {
+    "implementation": 3,
+    "reported_measurement": 14,
+    "reported_simulation": 3,
+    "reported_result_unspecified": 2,
+    "test_definition": 1,
+    "design_requirement": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "amp_jssc2022_3151106",
+   "split": "test",
+   "source": "ieee",
+   "family": "amplifier",
+   "nq": 21,
+   "ntc": 4,
+   "ndv": 6,
+   "nobj": 3,
+   "nchk": 11,
+   "pages": 11,
+   "qpages": 7,
+   "roles": {
+    "implementation": 6,
+    "reported_measurement": 15
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "amp_jssc2023_3225950",
+   "split": "test",
+   "source": "ieee",
+   "family": "amplifier",
+   "nq": 23,
+   "ntc": 3,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 11,
+   "pages": 9,
+   "qpages": 6,
+   "roles": {
+    "implementation": 4,
+    "reported_measurement": 16,
+    "test_definition": 2,
+    "reported_simulation": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "bgr_1807_06242",
+   "split": "test",
+   "source": "arxiv",
+   "family": "bandgap",
+   "nq": 13,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 1,
+   "nchk": 10,
+   "pages": 5,
+   "qpages": 4,
+   "roles": {
+    "implementation": 3,
+    "test_definition": 2,
+    "reported_measurement": 8
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "bgr_2508_15729",
+   "split": "test",
+   "source": "arxiv",
+   "family": "bandgap",
+   "nq": 14,
+   "ntc": 4,
+   "ndv": 4,
+   "nobj": 1,
+   "nchk": 10,
+   "pages": 6,
+   "qpages": 4,
+   "roles": {
+    "implementation": 3,
+    "reported_simulation": 10,
+    "test_definition": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "bgr_2611_38878",
+   "split": "test",
+   "source": "arxiv",
+   "family": "bandgap",
+   "nq": 15,
+   "ntc": 4,
+   "ndv": 6,
+   "nobj": 2,
+   "nchk": 10,
+   "pages": 8,
+   "qpages": 3,
+   "roles": {
+    "implementation": 8,
+    "reported_simulation": 4,
+    "test_definition": 1,
+    "reported_result_unspecified": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "bgr_jssc2024_3294996",
+   "split": "test",
+   "source": "ieee",
+   "family": "bandgap",
+   "nq": 18,
+   "ntc": 3,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 10,
+   "pages": 10,
+   "qpages": 3,
+   "roles": {
+    "implementation": 2,
+    "test_definition": 2,
+    "reported_measurement": 14
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "bgr_tcsi2023_segmented",
+   "split": "test",
+   "source": "ieee",
+   "family": "bandgap",
+   "nq": 19,
+   "ntc": 3,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 10,
+   "pages": 11,
+   "qpages": 3,
+   "roles": {
+    "implementation": 4,
+    "reported_measurement": 7,
+    "reported_simulation": 4,
+    "test_definition": 2,
+    "design_requirement": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "bgr_tcsi2024_3425828",
+   "split": "dev",
+   "source": "ieee",
+   "family": "bandgap",
+   "nq": 12,
+   "ntc": 4,
+   "ndv": 4,
+   "nobj": 3,
+   "nchk": 10,
+   "pages": 13,
+   "qpages": 3,
+   "roles": {
+    "implementation": 3,
+    "reported_measurement": 7,
+    "test_definition": 1,
+    "reported_simulation": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "circ_jssc2019_nagulu",
+   "split": "dev",
+   "source": "ieee",
+   "family": "circulator",
+   "nq": 23,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 12,
+   "pages": 15,
+   "qpages": 7,
+   "roles": {
+    "implementation": 5,
+    "reported_measurement": 17,
+    "reported_result_unspecified": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "circ_jssc2020_nagulu",
+   "split": "test",
+   "source": "ieee",
+   "family": "circulator",
+   "nq": 24,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 12,
+   "pages": 12,
+   "qpages": 7,
+   "roles": {
+    "implementation": 6,
+    "reported_measurement": 18
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "dcdc_jssc2015_boost",
+   "split": "dev",
+   "source": "ieee",
+   "family": "dc_dc",
+   "nq": 20,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 10,
+   "pages": 12,
+   "qpages": 6,
+   "roles": {
+    "implementation": 7,
+    "reported_measurement": 10,
+    "reported_result_unspecified": 1,
+    "test_definition": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "dcdc_jssc2016_zhang",
+   "split": "test",
+   "source": "ieee",
+   "family": "dc_dc",
+   "nq": 18,
+   "ntc": 3,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 10,
+   "pages": 10,
+   "qpages": 7,
+   "roles": {
+    "implementation": 8,
+    "reported_measurement": 7,
+    "test_definition": 2,
+    "reported_result_unspecified": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ldo_10596985",
+   "split": "test",
+   "source": "ieee",
+   "family": "ldo",
+   "nq": 23,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 14,
+   "pages": 9,
+   "qpages": 6,
+   "roles": {
+    "implementation": 6,
+    "reported_measurement": 16,
+    "reported_simulation": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ldo_1405_0806",
+   "split": "test",
+   "source": "arxiv",
+   "family": "ldo",
+   "nq": 11,
+   "ntc": 3,
+   "ndv": 3,
+   "nobj": 1,
+   "nchk": 14,
+   "pages": 6,
+   "qpages": 3,
+   "roles": {
+    "implementation": 3,
+    "reported_simulation": 6,
+    "test_definition": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ldo_2310_18998",
+   "split": "test",
+   "source": "arxiv",
+   "family": "ldo",
+   "nq": 25,
+   "ntc": 4,
+   "ndv": 4,
+   "nobj": 1,
+   "nchk": 14,
+   "pages": 5,
+   "qpages": 4,
+   "roles": {
+    "implementation": 9,
+    "reported_measurement": 13,
+    "reported_simulation": 2,
+    "test_definition": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ldo_2507_20522",
+   "split": "dev",
+   "source": "arxiv",
+   "family": "ldo",
+   "nq": 15,
+   "ntc": 3,
+   "ndv": 4,
+   "nobj": 1,
+   "nchk": 14,
+   "pages": 9,
+   "qpages": 3,
+   "roles": {
+    "implementation": 4,
+    "reported_simulation": 10,
+    "test_definition": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ldo_jssc2014_onabajo",
+   "split": "test",
+   "source": "ieee",
+   "family": "ldo",
+   "nq": 24,
+   "ntc": 4,
+   "ndv": 4,
+   "nobj": 2,
+   "nchk": 14,
+   "pages": 15,
+   "qpages": 5,
+   "roles": {
+    "implementation": 6,
+    "reported_measurement": 16,
+    "test_definition": 1,
+    "reported_simulation": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ldo_jssc2023_3279843",
+   "split": "dev",
+   "source": "ieee",
+   "family": "ldo",
+   "nq": 19,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 14,
+   "pages": 12,
+   "qpages": 3,
+   "roles": {
+    "implementation": 6,
+    "reported_measurement": 8,
+    "reported_simulation": 3,
+    "test_definition": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "lna_10398190",
+   "split": "test",
+   "source": "ieee",
+   "family": "lna",
+   "nq": 13,
+   "ntc": 2,
+   "ndv": 3,
+   "nobj": 2,
+   "nchk": 12,
+   "pages": 8,
+   "qpages": 3,
+   "roles": {
+    "implementation": 2,
+    "reported_measurement": 11
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "lna_2509_17242",
+   "split": "dev",
+   "source": "arxiv",
+   "family": "lna",
+   "nq": 19,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 2,
+   "nchk": 12,
+   "pages": 4,
+   "qpages": 3,
+   "roles": {
+    "implementation": 3,
+    "design_requirement": 1,
+    "reported_measurement": 14,
+    "reported_result_unspecified": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "lna_2512_00443",
+   "split": "test",
+   "source": "arxiv",
+   "family": "lna",
+   "nq": 17,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 1,
+   "nchk": 12,
+   "pages": 6,
+   "qpages": 4,
+   "roles": {
+    "implementation": 3,
+    "reported_simulation": 14
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "lna_jssc2024_3440053",
+   "split": "test",
+   "source": "ieee",
+   "family": "lna",
+   "nq": 17,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 12,
+   "pages": 12,
+   "qpages": 4,
+   "roles": {
+    "implementation": 3,
+    "reported_measurement": 13,
+    "reported_simulation": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "lna_tcsi2018_onabajo",
+   "split": "test",
+   "source": "ieee",
+   "family": "lna",
+   "nq": 13,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 12,
+   "pages": 10,
+   "qpages": 4,
+   "roles": {
+    "implementation": 5,
+    "reported_measurement": 8
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "lna_tcsi2024_liu",
+   "split": "dev",
+   "source": "ieee",
+   "family": "lna",
+   "nq": 14,
+   "ntc": 3,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 12,
+   "pages": 12,
+   "qpages": 4,
+   "roles": {
+    "implementation": 3,
+    "reported_measurement": 11
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "opamp_2309_04863",
+   "split": "test",
+   "source": "arxiv",
+   "family": "op_amp",
+   "nq": 11,
+   "ntc": 2,
+   "ndv": 4,
+   "nobj": 2,
+   "nchk": 12,
+   "pages": 5,
+   "qpages": 3,
+   "roles": {
+    "implementation": 2,
+    "reported_simulation": 7,
+    "test_definition": 1,
+    "reported_result_unspecified": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "opamp_tvlsi2023_10296839",
+   "split": "test",
+   "source": "ieee",
+   "family": "op_amp",
+   "nq": 25,
+   "ntc": 3,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 12,
+   "pages": 9,
+   "qpages": 5,
+   "roles": {
+    "implementation": 4,
+    "reported_measurement": 11,
+    "reported_simulation": 4,
+    "test_definition": 4,
+    "design_requirement": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "osc_tcsi2011_zhang",
+   "split": "dev",
+   "source": "ieee",
+   "family": "oscillator",
+   "nq": 14,
+   "ntc": 3,
+   "ndv": 3,
+   "nobj": 3,
+   "nchk": 10,
+   "pages": 10,
+   "qpages": 4,
+   "roles": {
+    "implementation": 4,
+    "design_requirement": 1,
+    "reported_measurement": 6,
+    "reported_simulation": 3
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "osc_tcsi2023_3261182",
+   "split": "test",
+   "source": "ieee",
+   "family": "oscillator",
+   "nq": 19,
+   "ntc": 3,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 10,
+   "pages": 10,
+   "qpages": 6,
+   "roles": {
+    "implementation": 5,
+    "reported_measurement": 11,
+    "reported_simulation": 1,
+    "test_definition": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ota_1409_0171",
+   "split": "test",
+   "source": "arxiv",
+   "family": "ota",
+   "nq": 16,
+   "ntc": 4,
+   "ndv": 4,
+   "nobj": 3,
+   "nchk": 12,
+   "pages": 8,
+   "qpages": 6,
+   "roles": {
+    "implementation": 4,
+    "reported_measurement": 6,
+    "reported_result_unspecified": 3,
+    "reported_simulation": 2,
+    "test_definition": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ota_2508_05499",
+   "split": "dev",
+   "source": "arxiv",
+   "family": "ota",
+   "nq": 28,
+   "ntc": 5,
+   "ndv": 4,
+   "nobj": 1,
+   "nchk": 12,
+   "pages": 4,
+   "qpages": 3,
+   "roles": {
+    "implementation": 6,
+    "test_definition": 2,
+    "reported_measurement": 17,
+    "reported_result_unspecified": 2,
+    "reported_simulation": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "ota_tcsi2023_3239757",
+   "split": "dev",
+   "source": "ieee",
+   "family": "ota",
+   "nq": 19,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 12,
+   "pages": 14,
+   "qpages": 3,
+   "roles": {
+    "implementation": 4,
+    "test_definition": 1,
+    "reported_measurement": 13,
+    "reported_result_unspecified": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "pa_10546477",
+   "split": "test",
+   "source": "ieee",
+   "family": "pa",
+   "nq": 21,
+   "ntc": 2,
+   "ndv": 4,
+   "nobj": 3,
+   "nchk": 11,
+   "pages": 10,
+   "qpages": 4,
+   "roles": {
+    "implementation": 3,
+    "reported_measurement": 18
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "pa_2306_14668",
+   "split": "dev",
+   "source": "arxiv",
+   "family": "pa",
+   "nq": 19,
+   "ntc": 4,
+   "ndv": 5,
+   "nobj": 2,
+   "nchk": 11,
+   "pages": 10,
+   "qpages": 4,
+   "roles": {
+    "implementation": 5,
+    "design_requirement": 2,
+    "reported_simulation": 12
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "pa_2608_24686",
+   "split": "test",
+   "source": "arxiv",
+   "family": "pa",
+   "nq": 18,
+   "ntc": 3,
+   "ndv": 5,
+   "nobj": 3,
+   "nchk": 11,
+   "pages": 4,
+   "qpages": 4,
+   "roles": {
+    "implementation": 5,
+    "reported_measurement": 11,
+    "design_requirement": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "pa_2608_24687",
+   "split": "test",
+   "source": "arxiv",
+   "family": "pa",
+   "nq": 15,
+   "ntc": 3,
+   "ndv": 4,
+   "nobj": 2,
+   "nchk": 11,
+   "pages": 4,
+   "qpages": 3,
+   "roles": {
+    "implementation": 6,
+    "reported_measurement": 8,
+    "design_requirement": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "pa_jssc2023_3310980",
+   "split": "test",
+   "source": "ieee",
+   "family": "pa",
+   "nq": 18,
+   "ntc": 3,
+   "ndv": 3,
+   "nobj": 3,
+   "nchk": 11,
+   "pages": 10,
+   "qpages": 3,
+   "roles": {
+    "implementation": 4,
+    "reported_measurement": 13,
+    "test_definition": 1
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  },
+  {
+   "pid": "pa_jssc2024_3453321",
+   "split": "test",
+   "source": "ieee",
+   "family": "pa",
+   "nq": 23,
+   "ntc": 3,
+   "ndv": 4,
+   "nobj": 3,
+   "nchk": 11,
+   "pages": 15,
+   "qpages": 7,
+   "roles": {
+    "implementation": 5,
+    "reported_measurement": 15,
+    "test_definition": 1,
+    "design_requirement": 2
+   },
+   "status": "human_verified",
+   "review": "Vikram Verma"
+  }
+ ],
+ "dev": {
+  "n": 11,
+  "src": {
+   "ieee": 7,
+   "arxiv": 4
+  },
+  "fam": {
+   "bandgap": 1,
+   "circulator": 1,
+   "dc_dc": 1,
+   "ldo": 2,
+   "lna": 2,
+   "oscillator": 1,
+   "ota": 2,
+   "pa": 1
+  },
+  "nq": 202,
+  "ntc": 42,
+  "ndv": 50,
+  "nobj": 27,
+  "nchk": 129,
+  "roles": {
+   "implementation": 50,
+   "reported_measurement": 103,
+   "test_definition": 9,
+   "reported_simulation": 30,
+   "reported_result_unspecified": 6,
+   "design_requirement": 4
+  }
+ },
+ "test": {
+  "n": 27,
+  "src": {
+   "arxiv": 11,
+   "ieee": 16
+  },
+  "fam": {
+   "op_amp": 3,
+   "amplifier": 2,
+   "bandgap": 5,
+   "circulator": 1,
+   "dc_dc": 1,
+   "ldo": 4,
+   "lna": 4,
+   "oscillator": 1,
+   "ota": 1,
+   "pa": 5
+  },
+  "nq": 499,
+  "ntc": 94,
+  "ndv": 122,
+  "nobj": 67,
+  "nchk": 311,
+  "roles": {
+   "implementation": 122,
+   "reported_measurement": 269,
+   "reported_simulation": 61,
+   "reported_result_unspecified": 9,
+   "test_definition": 27,
+   "design_requirement": 11
+  }
+ },
+ "all_items": 1657,
+ "status": {
+  "human_verified": 38
+ },
+ "srcall": {
+  "arxiv": 15,
+  "ieee": 23
+ },
+ "famall": {
+  "op_amp": 3,
+  "amplifier": 2,
+  "bandgap": 6,
+  "circulator": 2,
+  "dc_dc": 2,
+  "ldo": 6,
+  "lna": 6,
+  "oscillator": 2,
+  "ota": 3,
+  "pa": 6
+ },
+ "results": {
+  "7b_base": {
+   "plain|numeric": {
+    "precision": 0.4423076923076923,
+    "recall": 0.04609218436873747,
+    "f1": 0.08348457350272233,
+    "tp": 23.0,
+    "fp": 29.0,
+    "fn": 476.0
+   },
+   "plain|numeric_role_lenient": {
+    "precision": 0.5192307692307693,
+    "recall": 0.05410821643286573,
+    "f1": 0.09800362976406533,
+    "tp": 27.0,
+    "fp": 25.0,
+    "fn": 472.0
+   },
+   "plain|circuit_family": {
+    "precision": 0.9411764705882353,
+    "recall": 0.5925925925925926,
+    "f1": 0.7272727272727273,
+    "tp": 16.0,
+    "fp": 1.0,
+    "fn": 11.0
+   },
+   "plain|function": {
+    "precision": 0.5714285714285714,
+    "recall": 0.2962962962962963,
+    "f1": 0.3902439024390244,
+    "tp": 8.0,
+    "fp": 6.0,
+    "fn": 19.0
+   },
+   "plain|topology": {
+    "precision": 0.4444444444444444,
+    "recall": 0.14814814814814814,
+    "f1": 0.2222222222222222,
+    "tp": 4.0,
+    "fp": 5.0,
+    "fn": 23.0
+   },
+   "plain|test_conditions": {
+    "precision": 0.07692307692307693,
+    "recall": 0.010638297872340425,
+    "f1": 0.018691588785046728,
+    "tp": 1.0,
+    "fp": 12.0,
+    "fn": 93.0
+   },
+   "plain|design_variables": {
+    "precision": 0.5789473684210527,
+    "recall": 0.09016393442622951,
+    "f1": 0.15602836879432624,
+    "tp": 11.0,
+    "fp": 8.0,
+    "fn": 111.0
+   },
+   "plain|objectives": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 0.0,
+    "fp": 5.0,
+    "fn": 67.0
+   },
+   "plain|missing_info": {
+    "precision": 1.0,
+    "recall": 0.3311897106109325,
+    "f1": 0.4975845410628019,
+    "tp": 103.0,
+    "fp": 0.0,
+    "fn": 208.0
+   },
+   "plain|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.1462925851703407,
+    "f1": 0.25524475524475526,
+    "tp": 73.0,
+    "fp": 0.0,
+    "fn": 426.0
+   },
+   "plain|mechanical_unsupported_rate": {
+    "precision": 0.7049924357034796,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 466.0,
+    "fp": 0.0,
+    "fn": 195.0
+   },
+   "original_rocktnet|lenient_value_recall": {
+    "precision": 0.0,
+    "recall": 0.24849699398797595,
+    "f1": 0.0,
+    "tp": 124.0,
+    "fp": 0.0,
+    "fn": 375.0
+   },
+   "structured|numeric": {
+    "precision": 0.3958333333333333,
+    "recall": 0.11422845691382766,
+    "f1": 0.17729393468118196,
+    "tp": 57.0,
+    "fp": 87.0,
+    "fn": 442.0
+   },
+   "structured|numeric_role_lenient": {
+    "precision": 0.4791666666666667,
+    "recall": 0.13827655310621242,
+    "f1": 0.21461897356143078,
+    "tp": 69.0,
+    "fp": 75.0,
+    "fn": 430.0
+   },
+   "structured|circuit_family": {
+    "precision": 0.9090909090909091,
+    "recall": 0.7407407407407407,
+    "f1": 0.8163265306122449,
+    "tp": 20.0,
+    "fp": 2.0,
+    "fn": 7.0
+   },
+   "structured|function": {
+    "precision": 0.45454545454545453,
+    "recall": 0.37037037037037035,
+    "f1": 0.40816326530612246,
+    "tp": 10.0,
+    "fp": 12.0,
+    "fn": 17.0
+   },
+   "structured|topology": {
+    "precision": 0.2727272727272727,
+    "recall": 0.2222222222222222,
+    "f1": 0.24489795918367346,
+    "tp": 6.0,
+    "fp": 16.0,
+    "fn": 21.0
+   },
+   "structured|test_conditions": {
+    "precision": 0.15384615384615385,
+    "recall": 0.02127659574468085,
+    "f1": 0.037383177570093455,
+    "tp": 2.0,
+    "fp": 11.0,
+    "fn": 92.0
+   },
+   "structured|design_variables": {
+    "precision": 0.7307692307692307,
+    "recall": 0.1557377049180328,
+    "f1": 0.25675675675675674,
+    "tp": 19.0,
+    "fp": 7.0,
+    "fn": 103.0
+   },
+   "structured|objectives": {
+    "precision": 0.4090909090909091,
+    "recall": 0.13432835820895522,
+    "f1": 0.20224719101123595,
+    "tp": 9.0,
+    "fp": 13.0,
+    "fn": 58.0
+   },
+   "structured|missing_info": {
+    "precision": 1.0,
+    "recall": 0.5048231511254019,
+    "f1": 0.6709401709401709,
+    "tp": 157.0,
+    "fp": 0.0,
+    "fn": 154.0
+   },
+   "structured|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.342685370741483,
+    "f1": 0.5104477611940299,
+    "tp": 171.0,
+    "fp": 0.0,
+    "fn": 328.0
+   },
+   "structured|mechanical_unsupported_rate": {
+    "precision": 0.4538922155688623,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 379.0,
+    "fp": 0.0,
+    "fn": 456.0
+   }
+  },
+  "32b_base": {
+   "plain|numeric": {
+    "precision": 0.375,
+    "recall": 0.12024048096192384,
+    "f1": 0.18209408194233687,
+    "tp": 60.0,
+    "fp": 100.0,
+    "fn": 439.0
+   },
+   "plain|numeric_role_lenient": {
+    "precision": 0.55625,
+    "recall": 0.17835671342685372,
+    "f1": 0.2701062215477997,
+    "tp": 89.0,
+    "fp": 71.0,
+    "fn": 410.0
+   },
+   "plain|circuit_family": {
+    "precision": 0.9473684210526315,
+    "recall": 0.6666666666666666,
+    "f1": 0.782608695652174,
+    "tp": 18.0,
+    "fp": 1.0,
+    "fn": 9.0
+   },
+   "plain|function": {
+    "precision": 0.6111111111111112,
+    "recall": 0.4074074074074074,
+    "f1": 0.4888888888888889,
+    "tp": 11.0,
+    "fp": 7.0,
+    "fn": 16.0
+   },
+   "plain|topology": {
+    "precision": 0.46153846153846156,
+    "recall": 0.2222222222222222,
+    "f1": 0.3,
+    "tp": 6.0,
+    "fp": 7.0,
+    "fn": 21.0
+   },
+   "plain|test_conditions": {
+    "precision": 0.20454545454545456,
+    "recall": 0.09574468085106383,
+    "f1": 0.13043478260869565,
+    "tp": 9.0,
+    "fp": 35.0,
+    "fn": 85.0
+   },
+   "plain|design_variables": {
+    "precision": 0.5384615384615384,
+    "recall": 0.1721311475409836,
+    "f1": 0.2608695652173913,
+    "tp": 21.0,
+    "fp": 18.0,
+    "fn": 101.0
+   },
+   "plain|objectives": {
+    "precision": 0.28888888888888886,
+    "recall": 0.19402985074626866,
+    "f1": 0.23214285714285715,
+    "tp": 13.0,
+    "fp": 32.0,
+    "fn": 54.0
+   },
+   "plain|missing_info": {
+    "precision": 1.0,
+    "recall": 0.5755627009646302,
+    "f1": 0.7306122448979592,
+    "tp": 179.0,
+    "fp": 0.0,
+    "fn": 132.0
+   },
+   "plain|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.4088176352705411,
+    "f1": 0.5803698435277382,
+    "tp": 204.0,
+    "fp": 0.0,
+    "fn": 295.0
+   },
+   "plain|mechanical_unsupported_rate": {
+    "precision": 0.6173814898419865,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 1094.0,
+    "fp": 0.0,
+    "fn": 678.0
+   },
+   "original_rocktnet|lenient_value_recall": {
+    "precision": 0.0,
+    "recall": 0.24849699398797595,
+    "f1": 0.0,
+    "tp": 124.0,
+    "fp": 0.0,
+    "fn": 375.0
+   },
+   "structured|numeric": {
+    "precision": 0.36728395061728397,
+    "recall": 0.23847695390781562,
+    "f1": 0.2891859052247874,
+    "tp": 119.0,
+    "fp": 205.0,
+    "fn": 380.0
+   },
+   "structured|numeric_role_lenient": {
+    "precision": 0.49382716049382713,
+    "recall": 0.32064128256513025,
+    "f1": 0.3888213851761847,
+    "tp": 160.0,
+    "fp": 164.0,
+    "fn": 339.0
+   },
+   "structured|circuit_family": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 27.0,
+    "fp": 0.0,
+    "fn": 0.0
+   },
+   "structured|function": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "tp": 18.0,
+    "fp": 9.0,
+    "fn": 9.0
+   },
+   "structured|topology": {
+    "precision": 0.8695652173913043,
+    "recall": 0.7407407407407407,
+    "f1": 0.8,
+    "tp": 20.0,
+    "fp": 3.0,
+    "fn": 7.0
+   },
+   "structured|test_conditions": {
+    "precision": 0.30303030303030304,
+    "recall": 0.3191489361702128,
+    "f1": 0.31088082901554404,
+    "tp": 30.0,
+    "fp": 69.0,
+    "fn": 64.0
+   },
+   "structured|design_variables": {
+    "precision": 0.6891891891891891,
+    "recall": 0.4180327868852459,
+    "f1": 0.5204081632653061,
+    "tp": 51.0,
+    "fp": 23.0,
+    "fn": 71.0
+   },
+   "structured|objectives": {
+    "precision": 0.3333333333333333,
+    "recall": 0.5671641791044776,
+    "f1": 0.4198895027624309,
+    "tp": 38.0,
+    "fp": 76.0,
+    "fn": 29.0
+   },
+   "structured|missing_info": {
+    "precision": 1.0,
+    "recall": 0.7588424437299035,
+    "f1": 0.8628884826325411,
+    "tp": 236.0,
+    "fp": 0.0,
+    "fn": 75.0
+   },
+   "structured|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.6372745490981964,
+    "f1": 0.7784577723378213,
+    "tp": 318.0,
+    "fp": 0.0,
+    "fn": 181.0
+   },
+   "structured|mechanical_unsupported_rate": {
+    "precision": 0.3510427010923535,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 707.0,
+    "fp": 0.0,
+    "fn": 1307.0
+   }
+  },
+  "7b_ocr": {
+   "structured|numeric": {
+    "precision": 0.375,
+    "recall": 0.12024048096192384,
+    "f1": 0.18209408194233687,
+    "tp": 60.0,
+    "fp": 100.0,
+    "fn": 439.0
+   },
+   "structured|numeric_role_lenient": {
+    "precision": 0.4625,
+    "recall": 0.14829659318637275,
+    "f1": 0.22458270106221548,
+    "tp": 74.0,
+    "fp": 86.0,
+    "fn": 425.0
+   },
+   "structured|circuit_family": {
+    "precision": 0.9090909090909091,
+    "recall": 0.7407407407407407,
+    "f1": 0.8163265306122449,
+    "tp": 20.0,
+    "fp": 2.0,
+    "fn": 7.0
+   },
+   "structured|function": {
+    "precision": 0.45454545454545453,
+    "recall": 0.37037037037037035,
+    "f1": 0.40816326530612246,
+    "tp": 10.0,
+    "fp": 12.0,
+    "fn": 17.0
+   },
+   "structured|topology": {
+    "precision": 0.2727272727272727,
+    "recall": 0.2222222222222222,
+    "f1": 0.24489795918367346,
+    "tp": 6.0,
+    "fp": 16.0,
+    "fn": 21.0
+   },
+   "structured|test_conditions": {
+    "precision": 0.15384615384615385,
+    "recall": 0.02127659574468085,
+    "f1": 0.037383177570093455,
+    "tp": 2.0,
+    "fp": 11.0,
+    "fn": 92.0
+   },
+   "structured|design_variables": {
+    "precision": 0.7307692307692307,
+    "recall": 0.1557377049180328,
+    "f1": 0.25675675675675674,
+    "tp": 19.0,
+    "fp": 7.0,
+    "fn": 103.0
+   },
+   "structured|objectives": {
+    "precision": 0.4090909090909091,
+    "recall": 0.13432835820895522,
+    "f1": 0.20224719101123595,
+    "tp": 9.0,
+    "fp": 13.0,
+    "fn": 58.0
+   },
+   "structured|missing_info": {
+    "precision": 1.0,
+    "recall": 0.5434083601286174,
+    "f1": 0.7041666666666667,
+    "tp": 169.0,
+    "fp": 0.0,
+    "fn": 142.0
+   },
+   "structured|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.37675350701402804,
+    "f1": 0.5473071324599709,
+    "tp": 188.0,
+    "fp": 0.0,
+    "fn": 311.0
+   },
+   "structured|mechanical_unsupported_rate": {
+    "precision": 0.4959677419354839,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 492.0,
+    "fp": 0.0,
+    "fn": 500.0
+   },
+   "original_rocktnet|lenient_value_recall": {
+    "precision": 0.0,
+    "recall": 0.24849699398797595,
+    "f1": 0.0,
+    "tp": 124.0,
+    "fp": 0.0,
+    "fn": 375.0
+   }
+  },
+  "32b_ocr": {
+   "structured|numeric": {
+    "precision": 0.3638814016172507,
+    "recall": 0.27054108216432865,
+    "f1": 0.3103448275862069,
+    "tp": 135.0,
+    "fp": 236.0,
+    "fn": 364.0
+   },
+   "structured|numeric_role_lenient": {
+    "precision": 0.4797843665768194,
+    "recall": 0.35671342685370744,
+    "f1": 0.4091954022988506,
+    "tp": 178.0,
+    "fp": 193.0,
+    "fn": 321.0
+   },
+   "structured|circuit_family": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 27.0,
+    "fp": 0.0,
+    "fn": 0.0
+   },
+   "structured|function": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "tp": 18.0,
+    "fp": 9.0,
+    "fn": 9.0
+   },
+   "structured|topology": {
+    "precision": 0.8695652173913043,
+    "recall": 0.7407407407407407,
+    "f1": 0.8,
+    "tp": 20.0,
+    "fp": 3.0,
+    "fn": 7.0
+   },
+   "structured|test_conditions": {
+    "precision": 0.30303030303030304,
+    "recall": 0.3191489361702128,
+    "f1": 0.31088082901554404,
+    "tp": 30.0,
+    "fp": 69.0,
+    "fn": 64.0
+   },
+   "structured|design_variables": {
+    "precision": 0.6891891891891891,
+    "recall": 0.4180327868852459,
+    "f1": 0.5204081632653061,
+    "tp": 51.0,
+    "fp": 23.0,
+    "fn": 71.0
+   },
+   "structured|objectives": {
+    "precision": 0.3333333333333333,
+    "recall": 0.5671641791044776,
+    "f1": 0.4198895027624309,
+    "tp": 38.0,
+    "fp": 76.0,
+    "fn": 29.0
+   },
+   "structured|missing_info": {
+    "precision": 1.0,
+    "recall": 0.7942122186495176,
+    "f1": 0.8853046594982079,
+    "tp": 247.0,
+    "fp": 0.0,
+    "fn": 64.0
+   },
+   "structured|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.7014028056112225,
+    "f1": 0.8244994110718492,
+    "tp": 350.0,
+    "fp": 0.0,
+    "fn": 149.0
+   },
+   "structured|mechanical_unsupported_rate": {
+    "precision": 0.3554244212437585,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 783.0,
+    "fp": 0.0,
+    "fn": 1420.0
+   },
+   "original_rocktnet|lenient_value_recall": {
+    "precision": 0.0,
+    "recall": 0.24849699398797595,
+    "f1": 0.0,
+    "tp": 124.0,
+    "fp": 0.0,
+    "fn": 375.0
+   }
+  },
+  "dev7_t0": {
+   "structured|numeric": {
+    "precision": 0.45588235294117646,
+    "recall": 0.15346534653465346,
+    "f1": 0.22962962962962963,
+    "tp": 31.0,
+    "fp": 37.0,
+    "fn": 171.0
+   },
+   "structured|numeric_role_lenient": {
+    "precision": 0.4852941176470588,
+    "recall": 0.16336633663366337,
+    "f1": 0.24444444444444444,
+    "tp": 33.0,
+    "fp": 35.0,
+    "fn": 169.0
+   },
+   "structured|circuit_family": {
+    "precision": 0.8181818181818182,
+    "recall": 0.8181818181818182,
+    "f1": 0.8181818181818182,
+    "tp": 9.0,
+    "fp": 2.0,
+    "fn": 2.0
+   },
+   "structured|function": {
+    "precision": 0.75,
+    "recall": 0.5454545454545454,
+    "f1": 0.631578947368421,
+    "tp": 6.0,
+    "fp": 2.0,
+    "fn": 5.0
+   },
+   "structured|topology": {
+    "precision": 0.375,
+    "recall": 0.2727272727272727,
+    "f1": 0.3157894736842105,
+    "tp": 3.0,
+    "fp": 5.0,
+    "fn": 8.0
+   },
+   "structured|test_conditions": {
+    "precision": 0.6666666666666666,
+    "recall": 0.14285714285714285,
+    "f1": 0.23529411764705882,
+    "tp": 6.0,
+    "fp": 3.0,
+    "fn": 36.0
+   },
+   "structured|design_variables": {
+    "precision": 0.9,
+    "recall": 0.18,
+    "f1": 0.3,
+    "tp": 9.0,
+    "fp": 1.0,
+    "fn": 41.0
+   },
+   "structured|objectives": {
+    "precision": 0.1,
+    "recall": 0.037037037037037035,
+    "f1": 0.05405405405405406,
+    "tp": 1.0,
+    "fp": 9.0,
+    "fn": 26.0
+   },
+   "structured|missing_info": {
+    "precision": 1.0,
+    "recall": 0.49612403100775193,
+    "f1": 0.6632124352331606,
+    "tp": 64.0,
+    "fp": 0.0,
+    "fn": 65.0
+   },
+   "structured|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.28217821782178215,
+    "f1": 0.44015444015444016,
+    "tp": 57.0,
+    "fp": 0.0,
+    "fn": 145.0
+   },
+   "structured|mechanical_unsupported_rate": {
+    "precision": 0.524547803617571,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 203.0,
+    "fp": 0.0,
+    "fn": 184.0
+   }
+  },
+  "dev7_t1": {
+   "structured|numeric": {
+    "precision": 0.4634146341463415,
+    "recall": 0.18811881188118812,
+    "f1": 0.2676056338028169,
+    "tp": 38.0,
+    "fp": 44.0,
+    "fn": 164.0
+   },
+   "structured|numeric_role_lenient": {
+    "precision": 0.524390243902439,
+    "recall": 0.21287128712871287,
+    "f1": 0.3028169014084507,
+    "tp": 43.0,
+    "fp": 39.0,
+    "fn": 159.0
+   },
+   "structured|circuit_family": {
+    "precision": 0.8181818181818182,
+    "recall": 0.8181818181818182,
+    "f1": 0.8181818181818182,
+    "tp": 9.0,
+    "fp": 2.0,
+    "fn": 2.0
+   },
+   "structured|function": {
+    "precision": 0.75,
+    "recall": 0.5454545454545454,
+    "f1": 0.631578947368421,
+    "tp": 6.0,
+    "fp": 2.0,
+    "fn": 5.0
+   },
+   "structured|topology": {
+    "precision": 0.375,
+    "recall": 0.2727272727272727,
+    "f1": 0.3157894736842105,
+    "tp": 3.0,
+    "fp": 5.0,
+    "fn": 8.0
+   },
+   "structured|test_conditions": {
+    "precision": 0.6666666666666666,
+    "recall": 0.14285714285714285,
+    "f1": 0.23529411764705882,
+    "tp": 6.0,
+    "fp": 3.0,
+    "fn": 36.0
+   },
+   "structured|design_variables": {
+    "precision": 0.9,
+    "recall": 0.18,
+    "f1": 0.3,
+    "tp": 9.0,
+    "fp": 1.0,
+    "fn": 41.0
+   },
+   "structured|objectives": {
+    "precision": 0.1,
+    "recall": 0.037037037037037035,
+    "f1": 0.05405405405405406,
+    "tp": 1.0,
+    "fp": 9.0,
+    "fn": 26.0
+   },
+   "structured|missing_info": {
+    "precision": 1.0,
+    "recall": 0.5658914728682171,
+    "f1": 0.7227722772277227,
+    "tp": 73.0,
+    "fp": 0.0,
+    "fn": 56.0
+   },
+   "structured|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.3564356435643564,
+    "f1": 0.5255474452554745,
+    "tp": 72.0,
+    "fp": 0.0,
+    "fn": 130.0
+   },
+   "structured|mechanical_unsupported_rate": {
+    "precision": 0.5321888412017167,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 248.0,
+    "fp": 0.0,
+    "fn": 218.0
+   }
+  },
+  "dev32_t0": {
+   "structured|numeric": {
+    "precision": 0.367816091954023,
+    "recall": 0.31683168316831684,
+    "f1": 0.3404255319148936,
+    "tp": 64.0,
+    "fp": 110.0,
+    "fn": 138.0
+   },
+   "structured|numeric_role_lenient": {
+    "precision": 0.4540229885057471,
+    "recall": 0.3910891089108911,
+    "f1": 0.42021276595744683,
+    "tp": 79.0,
+    "fp": 95.0,
+    "fn": 123.0
+   },
+   "structured|circuit_family": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 11.0,
+    "fp": 0.0,
+    "fn": 0.0
+   },
+   "structured|function": {
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "tp": 10.0,
+    "fp": 0.0,
+    "fn": 1.0
+   },
+   "structured|topology": {
+    "precision": 0.8,
+    "recall": 0.7272727272727273,
+    "f1": 0.7619047619047619,
+    "tp": 8.0,
+    "fp": 2.0,
+    "fn": 3.0
+   },
+   "structured|test_conditions": {
+    "precision": 0.32,
+    "recall": 0.38095238095238093,
+    "f1": 0.34782608695652173,
+    "tp": 16.0,
+    "fp": 34.0,
+    "fn": 26.0
+   },
+   "structured|design_variables": {
+    "precision": 0.5675675675675675,
+    "recall": 0.42,
+    "f1": 0.4827586206896552,
+    "tp": 21.0,
+    "fp": 16.0,
+    "fn": 29.0
+   },
+   "structured|objectives": {
+    "precision": 0.25925925925925924,
+    "recall": 0.5185185185185185,
+    "f1": 0.345679012345679,
+    "tp": 14.0,
+    "fp": 40.0,
+    "fn": 13.0
+   },
+   "structured|missing_info": {
+    "precision": 1.0,
+    "recall": 0.7984496124031008,
+    "f1": 0.8879310344827587,
+    "tp": 103.0,
+    "fp": 0.0,
+    "fn": 26.0
+   },
+   "structured|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.6336633663366337,
+    "f1": 0.7757575757575758,
+    "tp": 128.0,
+    "fp": 0.0,
+    "fn": 74.0
+   },
+   "structured|mechanical_unsupported_rate": {
+    "precision": 0.3531827515400411,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 344.0,
+    "fp": 0.0,
+    "fn": 630.0
+   }
+  },
+  "dev32_t1": {
+   "structured|numeric": {
+    "precision": 0.3829787234042553,
+    "recall": 0.3564356435643564,
+    "f1": 0.36923076923076925,
+    "tp": 72.0,
+    "fp": 116.0,
+    "fn": 130.0
+   },
+   "structured|numeric_role_lenient": {
+    "precision": 0.46808510638297873,
+    "recall": 0.43564356435643564,
+    "f1": 0.4512820512820513,
+    "tp": 88.0,
+    "fp": 100.0,
+    "fn": 114.0
+   },
+   "structured|circuit_family": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 11.0,
+    "fp": 0.0,
+    "fn": 0.0
+   },
+   "structured|function": {
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1": 0.9523809523809523,
+    "tp": 10.0,
+    "fp": 0.0,
+    "fn": 1.0
+   },
+   "structured|topology": {
+    "precision": 0.8,
+    "recall": 0.7272727272727273,
+    "f1": 0.7619047619047619,
+    "tp": 8.0,
+    "fp": 2.0,
+    "fn": 3.0
+   },
+   "structured|test_conditions": {
+    "precision": 0.32,
+    "recall": 0.38095238095238093,
+    "f1": 0.34782608695652173,
+    "tp": 16.0,
+    "fp": 34.0,
+    "fn": 26.0
+   },
+   "structured|design_variables": {
+    "precision": 0.5675675675675675,
+    "recall": 0.42,
+    "f1": 0.4827586206896552,
+    "tp": 21.0,
+    "fp": 16.0,
+    "fn": 29.0
+   },
+   "structured|objectives": {
+    "precision": 0.25925925925925924,
+    "recall": 0.5185185185185185,
+    "f1": 0.345679012345679,
+    "tp": 14.0,
+    "fp": 40.0,
+    "fn": 13.0
+   },
+   "structured|missing_info": {
+    "precision": 1.0,
+    "recall": 0.8062015503875969,
+    "f1": 0.8927038626609443,
+    "tp": 104.0,
+    "fp": 0.0,
+    "fn": 25.0
+   },
+   "structured|lenient_value_recall": {
+    "precision": 1.0,
+    "recall": 0.6881188118811881,
+    "f1": 0.8152492668621701,
+    "tp": 139.0,
+    "fp": 0.0,
+    "fn": 63.0
+   },
+   "structured|mechanical_unsupported_rate": {
+    "precision": 0.354656632173095,
+    "recall": 0.0,
+    "f1": 0.0,
+    "tp": 377.0,
+    "fp": 0.0,
+    "fn": 686.0
+   }
+  }
+ },
+ "per_paper": {
+  "ldo_2310_18998": {
+   "7b_ocr": 0.56,
+   "rocktnet": 0.32,
+   "nq": 25,
+   "32b_ocr": 0.92,
+   "32b_base": 0.84
+  },
+  "ldo_1405_0806": {
+   "7b_ocr": 0.18181818181818182,
+   "rocktnet": 0.36363636363636365,
+   "nq": 11,
+   "32b_ocr": 0.6363636363636364,
+   "32b_base": 0.6363636363636364
+  },
+  "lna_2512_00443": {
+   "7b_ocr": 0.35294117647058826,
+   "rocktnet": 0.47058823529411764,
+   "nq": 17,
+   "32b_ocr": 0.8235294117647058,
+   "32b_base": 0.8235294117647058
+  },
+  "pa_2608_24686": {
+   "7b_ocr": 0.3888888888888889,
+   "rocktnet": 0.2777777777777778,
+   "nq": 18,
+   "32b_ocr": 0.3888888888888889,
+   "32b_base": 0.3888888888888889
+  },
+  "pa_2608_24687": {
+   "7b_ocr": 0.5333333333333333,
+   "rocktnet": 0.26666666666666666,
+   "nq": 15,
+   "32b_ocr": 0.7333333333333333,
+   "32b_base": 0.7333333333333333
+  },
+  "opamp_2309_04863": {
+   "7b_ocr": 0.5454545454545454,
+   "rocktnet": 0.2727272727272727,
+   "nq": 11,
+   "32b_ocr": 0.9090909090909091,
+   "32b_base": 0.9090909090909091
+  },
+  "ota_1409_0171": {
+   "7b_ocr": 0.375,
+   "rocktnet": 0.1875,
+   "nq": 16,
+   "32b_ocr": 0.5625,
+   "32b_base": 0.5625
+  },
+  "amp_2406_17779": {
+   "7b_ocr": 0.28,
+   "rocktnet": 0.32,
+   "nq": 25,
+   "32b_ocr": 0.68,
+   "32b_base": 0.68
+  },
+  "bgr_2508_15729": {
+   "7b_ocr": 0.35714285714285715,
+   "rocktnet": 0.35714285714285715,
+   "nq": 14,
+   "32b_ocr": 0.5714285714285714,
+   "32b_base": 0.5714285714285714
+  },
+  "bgr_2611_38878": {
+   "7b_ocr": 0.13333333333333333,
+   "rocktnet": 0.3333333333333333,
+   "nq": 15,
+   "32b_ocr": 0.4,
+   "32b_base": 0.4
+  },
+  "bgr_1807_06242": {
+   "7b_ocr": 0.0,
+   "rocktnet": 0.15384615384615385,
+   "nq": 13,
+   "32b_ocr": 0.23076923076923078,
+   "32b_base": 0.23076923076923078
+  },
+  "ldo_10596985": {
+   "7b_ocr": 0.391304347826087,
+   "rocktnet": 0.13043478260869565,
+   "nq": 23,
+   "32b_ocr": 0.782608695652174,
+   "32b_base": 0.5652173913043478
+  },
+  "lna_10398190": {
+   "7b_ocr": 0.38461538461538464,
+   "rocktnet": 0.38461538461538464,
+   "nq": 13,
+   "32b_ocr": 1.0,
+   "32b_base": 0.6153846153846154
+  },
+  "pa_10546477": {
+   "7b_ocr": 0.5238095238095238,
+   "rocktnet": 0.14285714285714285,
+   "nq": 21,
+   "32b_ocr": 0.7619047619047619,
+   "32b_base": 0.5714285714285714
+  },
+  "lna_jssc2024_3440053": {
+   "7b_ocr": 0.8823529411764706,
+   "rocktnet": 0.17647058823529413,
+   "nq": 17,
+   "32b_ocr": 1.0,
+   "32b_base": 0.9411764705882353
+  },
+  "pa_jssc2024_3453321": {
+   "7b_ocr": 0.6086956521739131,
+   "rocktnet": 0.2608695652173913,
+   "nq": 23,
+   "32b_ocr": 0.8695652173913043,
+   "32b_base": 0.7391304347826086
+  },
+  "pa_jssc2023_3310980": {
+   "7b_ocr": 0.2777777777777778,
+   "rocktnet": 0.3333333333333333,
+   "nq": 18,
+   "32b_ocr": 0.8333333333333334,
+   "32b_base": 0.7777777777777778
+  },
+  "opamp_tvlsi2023_10296839": {
+   "7b_ocr": 0.44,
+   "rocktnet": 0.16,
+   "nq": 25,
+   "32b_ocr": 0.76,
+   "32b_base": 0.68
+  },
+  "amp_jssc2023_3225950": {
+   "7b_ocr": 0.08695652173913043,
+   "rocktnet": 0.08695652173913043,
+   "nq": 23,
+   "32b_ocr": 0.391304347826087,
+   "32b_base": 0.391304347826087
+  },
+  "amp_jssc2022_3151106": {
+   "7b_ocr": 0.2857142857142857,
+   "rocktnet": 0.14285714285714285,
+   "nq": 21,
+   "32b_ocr": 0.5714285714285714,
+   "32b_base": 0.5238095238095238
+  },
+  "bgr_jssc2024_3294996": {
+   "7b_ocr": 0.2777777777777778,
+   "rocktnet": 0.3333333333333333,
+   "nq": 18,
+   "32b_ocr": 0.7222222222222222,
+   "32b_base": 0.7222222222222222
+  },
+  "bgr_tcsi2023_segmented": {
+   "7b_ocr": 0.3684210526315789,
+   "rocktnet": 0.2631578947368421,
+   "nq": 19,
+   "32b_ocr": 0.5263157894736842,
+   "32b_base": 0.5263157894736842
+  },
+  "osc_tcsi2023_3261182": {
+   "7b_ocr": 0.21052631578947367,
+   "rocktnet": 0.2631578947368421,
+   "nq": 19,
+   "32b_ocr": 0.7894736842105263,
+   "32b_base": 0.7368421052631579
+  },
+  "ldo_jssc2014_onabajo": {
+   "7b_ocr": 0.4583333333333333,
+   "rocktnet": 0.20833333333333334,
+   "nq": 24,
+   "32b_ocr": 0.75,
+   "32b_base": 0.5416666666666666
+  },
+  "lna_tcsi2018_onabajo": {
+   "7b_ocr": 0.23076923076923078,
+   "rocktnet": 0.07692307692307693,
+   "nq": 13,
+   "32b_ocr": 0.6923076923076923,
+   "32b_base": 0.6923076923076923
+  },
+  "dcdc_jssc2016_zhang": {
+   "7b_ocr": 0.5,
+   "rocktnet": 0.3333333333333333,
+   "nq": 18,
+   "32b_ocr": 0.6666666666666666,
+   "32b_base": 0.6666666666666666
+  },
+  "circ_jssc2020_nagulu": {
+   "7b_ocr": 0.3333333333333333,
+   "rocktnet": 0.25,
+   "nq": 24,
+   "32b_ocr": 0.7916666666666666,
+   "32b_base": 0.7083333333333334
+  }
+ },
+ "fate32": {
+  "exact": 135,
+  "found_detail_off": 215,
+  "not_found": 149
+ },
+ "detail32": {
+  "role": 51,
+  "no_prediction_with_name": 93,
+  "conditions": 39,
+  "value": 18,
+  "operator": 14
+ },
+ "pilot": {
+  "papers": [
+   "ldo_2310_18998",
+   "lna_2512_00443",
+   "pa_2608_24686"
+  ],
+  "ours": 0.6970387243735763,
+  "rocktnet": 0.23462414578587698
+ }
+}

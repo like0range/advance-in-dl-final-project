@@ -1,0 +1,521 @@
+{
+ "paper_id": "ota_1409_0171",
+ "family": "ota",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 8,
+ "circuit_type": {
+  "family": "ota",
+  "value": "ultra-low-transconductance OTA (gm-C time-constant / 200 GOhm resistance)",
+  "acceptable_pages": [
+   1,
+   2
+  ]
+ },
+ "function": {
+  "value": "pS-range low-transconductance OTA for long time-constant exponential decay generation in neuromorphic circuits",
+  "keywords": [
+   "low transconductance",
+   "ota",
+   "neuromorphic"
+  ]
+ },
+ "topology": {
+  "value": "source-degenerated differential pair with current splitting and series-parallel current mirrors (current downscaling), used in gm-C configuration",
+  "keywords": [
+   "current splitting",
+   "source degeneration",
+   "series-parallel current mirror"
+  ],
+  "figure": "Fig. 1",
+  "acceptable_pages": [
+   2
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "area",
+  "transconductance",
+  "transconductance_mean_measured",
+  "bias_current",
+  "power_consumption",
+  "output_noise",
+  "output_noise_density",
+  "linear_range",
+  "load_capacitance",
+  "time_constant",
+  "input_offset"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ota_1409_0171_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "fabricated in a 180 nm CMOS process",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_1409_0171_q02",
+   "name": "supply_voltage",
+   "value": 1.8,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "using 1.8 V supply voltage",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_1409_0171_q03",
+   "name": "area",
+   "value": 700,
+   "unit": "um^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    6,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "achieves a gm of 5 pS in only 700 µm2",
+   "note": "Table 1 lists 0.0007 mm2."
+  },
+  {
+   "gold_id": "ota_1409_0171_q04",
+   "name": "transconductance",
+   "value": 5,
+   "unit": "pS",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*ua|ncscale\\s*=\\s*900|900"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a silicon verified operational transconductance amplifier that achieves a gm of 5 pS",
+   "note": "Nominal gm at Ibias = 1 uA, NCScale = 900. Equivalent to the 200 GOhm in the title."
+  },
+  {
+   "gold_id": "ota_1409_0171_q05",
+   "name": "transconductance",
+   "value": [
+    5,
+    50
+   ],
+   "unit": "pS",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "allows a range of (nominal) 5 to 50 pS for the overall transconductance",
+   "note": "Tunable nominal range (Table 1 'Transconductance range 5-50')."
+  },
+  {
+   "gold_id": "ota_1409_0171_q06",
+   "name": "transconductance_mean_measured",
+   "value": 5.9,
+   "unit": "pS",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "65\\s*instances|mean"
+   ],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Histogram of measured transconductances of 65 instances, mean 5.9 pS, standard deviation 2.1 pS",
+   "note": "Name not in scope_names canonical list; reviewer may merge into transconductance."
+  },
+  {
+   "gold_id": "ota_1409_0171_q07",
+   "name": "bias_current",
+   "value": [
+    1,
+    10
+   ],
+   "unit": "uA",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "designed to operate from Ibias = 1 µA to Ibias = 10 µA",
+   "note": "Measurements done at Ibias = 1 uA (p.4)."
+  },
+  {
+   "gold_id": "ota_1409_0171_q08",
+   "name": "power_consumption",
+   "value": 2.7,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    6,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the power consumption at 2.7 µW is somewhat high",
+   "note": "Paper reports 2.7 uW in the results and Table 1. Eq.(2), Pdiss=3*Ibias*VDD, gives 5.4 uW at Ibias=1 uA and VDD=1.8 V. Retain 2.7 uW as a source-reported value with unspecified measurement/simulation provenance, without claiming arithmetic consistency."
+  },
+  {
+   "gold_id": "ota_1409_0171_q09",
+   "name": "output_noise",
+   "value": 950,
+   "unit": "uV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*hz\\s*to\\s*1\\s*khz|1\\s*hz.{0,10}1\\s*khz"
+   ],
+   "acceptable_pages": [
+    3,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The measured output noise of the OTA is 950 µVRMS in a frequency band of 1 Hz to 1 kHz",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_1409_0171_q10",
+   "name": "output_noise",
+   "value": 391,
+   "unit": "uV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "300\\s*k|room\\s*temperature"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "For room temperature (300 K), nominal simulation yields 391 µVRMS",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_1409_0171_q11",
+   "name": "output_noise",
+   "value": 925,
+   "unit": "uV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "353\\s*k"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "operating temperature of 353 K, simulation yields 925 µVRMS",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_1409_0171_q12",
+   "name": "output_noise_density",
+   "value": 30,
+   "unit": "uV/Hz**0.5",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    6,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "translates to a noise density of 30 µV/ √Hz",
+   "note": "Derived from measured 950 uVrms."
+  },
+  {
+   "gold_id": "ota_1409_0171_q13",
+   "name": "linear_range",
+   "value": 1.2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "20\\s*%"
+   ],
+   "acceptable_pages": [
+    4,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "with a 20 % error a voltage swing of 1.2 V can be achieved",
+   "note": "Linear range / voltage swing for linearity measure alpha = 20%."
+  },
+  {
+   "gold_id": "ota_1409_0171_q14",
+   "name": "load_capacitance",
+   "value": 250,
+   "unit": "fF",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "In this case the load capacitance is about 250 fF",
+   "note": "gm-C capacitance in exponential-decay measurement."
+  },
+  {
+   "gold_id": "ota_1409_0171_q15",
+   "name": "time_constant",
+   "value": 50,
+   "unit": "ms",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "time constants on the order of 50 ms can be achieved",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_1409_0171_q16",
+   "name": "input_offset",
+   "value": 9.9,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "mean"
+   ],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "input referred offsets of 65 instances, mean 9.9 mV, standard deviation 75 mV",
+   "note": "Mean; sigma 75 mV."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ota_1409_0171_t01",
+   "value": "measurements at Ibias = 1 uA and NCScale = 900 (nominal gm 5 pS) on 13 chips x 5 instances",
+   "keywords": [
+    "1 ua",
+    "13 chips"
+   ],
+   "acceptable_pages": [
+    4
+   ]
+  },
+  {
+   "gold_id": "ota_1409_0171_t02",
+   "value": "output noise measured over 1 Hz to 1 kHz with INA103 instrumentation amplifier and oscilloscope",
+   "keywords": [
+    "noise",
+    "1 hz",
+    "1 khz"
+   ],
+   "acceptable_pages": [
+    3,
+    5
+   ]
+  },
+  {
+   "gold_id": "ota_1409_0171_t03",
+   "value": "gm-C configuration driven by square wave input to generate exponential decay (load about 250 fF)",
+   "keywords": [
+    "square wave",
+    "exponential decay"
+   ],
+   "acceptable_pages": [
+    2,
+    4
+   ]
+  },
+  {
+   "gold_id": "ota_1409_0171_t04",
+   "value": "noise simulation at 300 K and 353 K",
+   "keywords": [
+    "noise simulation",
+    "353 k"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ota_1409_0171_v01",
+   "value": "current splitting ratio Nsplit (= 1/61)",
+   "keywords": [
+    "splitting ratio"
+   ]
+  },
+  {
+   "gold_id": "ota_1409_0171_v02",
+   "value": "current mirror scaling factor NCScale (1/900 or 1/300, switchable)",
+   "keywords": [
+    "current mirror",
+    "scaling"
+   ]
+  },
+  {
+   "gold_id": "ota_1409_0171_v03",
+   "value": "bias current Ibias (1-10 uA)",
+   "keywords": [
+    "bias current"
+   ]
+  },
+  {
+   "gold_id": "ota_1409_0171_v04",
+   "value": "W/L ratios of input pair M1/M2 and degeneration transistors M3/M4 (beta1, beta3)",
+   "keywords": [
+    "w/l",
+    "degeneration"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ota_1409_0171_o01",
+   "value": "wide voltage swing at input and output",
+   "keywords": [
+    "voltage swing",
+    "wide"
+   ]
+  },
+  {
+   "gold_id": "ota_1409_0171_o02",
+   "value": "transconductance on the order of 10 pS with capacitances <= 1 pF for time constants of hundreds of ms",
+   "keywords": [
+    "10 ps",
+    "transconductance"
+   ]
+  },
+  {
+   "gold_id": "ota_1409_0171_o03",
+   "value": "minimal circuit area for high-density integration; avoid weak inversion where possible; linearity can be traded off",
+   "keywords": [
+    "area",
+    "integration"
+   ]
+  }
+ ],
+ "checklist": {
+  "supply_voltage": "stated",
+  "process_node": "stated",
+  "load_capacitance": "stated",
+  "dc_gain": "not_stated",
+  "unity_gain_bandwidth": "not_stated",
+  "phase_margin": "not_stated",
+  "slew_rate": "not_stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "Unusual OTA: key metric is transconductance (5 pS) rather than gain/GBW; standard op-amp checklist items (gain, UGB, PM, SR) are absent. Design objectives are mostly qualitative ('design target ... wide voltage swing'); 10 pS requirement is a motivation statement. Power 2.7 uW is in results text/Table 1 but not stated whether measured. Noise density 30 uV/rtHz is derived from the measured RMS value. Load capacitance 250 fF is for the decay demonstration only. The 2.7-uW value is kept as source-reported; its note no longer incorrectly claims consistency with Eq.(2).",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 42
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

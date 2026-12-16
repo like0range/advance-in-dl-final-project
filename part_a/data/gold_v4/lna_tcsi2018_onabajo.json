@@ -1,0 +1,486 @@
+{
+ "paper_id": "lna_tcsi2018_onabajo",
+ "family": "lna",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-11; no pipeline output seen",
+ "pages_considered": 10,
+ "circuit_type": {
+  "family": "lna",
+  "value": "subthreshold common-source cascode RF low-noise amplifier with IIP3 improvement",
+  "acceptable_pages": [
+   1,
+   2,
+   7,
+   10
+  ]
+ },
+ "function": {
+  "value": "Low-power 1.8-GHz narrowband RF low-noise amplifier for battery-powered or energy-harvesting receivers, with improved third-order linearity (IIP3) at no extra power.",
+  "keywords": [
+   "low-power",
+   "linearity",
+   "1.8 ghz"
+  ]
+ },
+ "topology": {
+  "value": "Inductively source-degenerated common-source cascode LNA biased in subthreshold; an inductor Lg2 between the cascode-transistor gate and VDD plus a 3-bit digitally programmable MIM capacitor Cgd2_ext between the cascode gate and drain provide partial third-order nonlinearity cancellation; off-chip input matching and an output buffer for test.",
+  "keywords": [
+   "cascode",
+   "subthreshold",
+   "programmable capacitor"
+  ],
+  "figure": "Fig. 3",
+  "acceptable_pages": [
+   1,
+   2,
+   3
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "quiescent_current",
+  "power_consumption",
+  "area",
+  "operating_frequency",
+  "gain",
+  "noise_figure",
+  "iip3",
+  "input_p1db",
+  "s11",
+  "isolation",
+  "fom"
+ ],
+ "quantities": [
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q01",
+   "name": "process_node",
+   "value": 0.11,
+   "unit": "um",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "cmos"
+   ],
+   "acceptable_pages": [
+    1,
+    7,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q02",
+   "name": "supply_voltage",
+   "value": 0.7,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q03",
+   "name": "quiescent_current",
+   "value": 480,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q04",
+   "name": "power_consumption",
+   "value": 0.336,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q05",
+   "name": "area",
+   "value": 0.624,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q06",
+   "name": "operating_frequency",
+   "value": 1.8,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q07",
+   "name": "gain",
+   "value": 14.8,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q08",
+   "name": "noise_figure",
+   "value": 3.7,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q09",
+   "name": "iip3",
+   "value": -3.7,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q10",
+   "name": "input_p1db",
+   "value": -12.6,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q11",
+   "name": "s11",
+   "value": -10,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\.8\\s*ghz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q12",
+   "name": "isolation",
+   "value": -40,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "s12"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_q13",
+   "name": "fom",
+   "value": 19.4,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "lna_tcsi2018_onabajo_t01",
+   "value": "Chip packaged in QFN16 and mounted on a PCB; measured with an output buffer (-5.3 dB gain) and 50-ohm equipment, results de-embedded for buffer loss and SMA cables.",
+   "keywords": [
+    "qfn16",
+    "buffer",
+    "de-embed"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_t02",
+   "value": "Two-tone IIP3 test with tones at 1.8 GHz and 1.7995 GHz and -35 dBm input power.",
+   "keywords": [
+    "two-tone",
+    "1.7995",
+    "-35 dbm"
+   ],
+   "acceptable_pages": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_t03",
+   "value": "P1dB from a power sweep of a single 1.8 GHz tone.",
+   "keywords": [
+    "single",
+    "1.8 ghz",
+    "sweep"
+   ],
+   "acceptable_pages": [
+    8
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_t04",
+   "value": "Simulated IIP3 over PVT: typical/slow/fast corners, VDD 0.63/0.7/0.77 V, temperatures -10, 27 and 85 C.",
+   "keywords": [
+    "pvt",
+    "corner",
+    "85"
+   ],
+   "acceptable_pages": [
+    9,
+    10
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "lna_tcsi2018_onabajo_v01",
+   "value": "Cascode gate inductor Lg2 = 3.5 nH",
+   "keywords": [
+    "lg2",
+    "3.5 nh"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_v02",
+   "value": "Programmable Cgd2_ext: fixed 70 fF plus 3-bit bank of 20, 40, 80 fF (70-210 fF); code 100 (150 fF) chosen",
+   "keywords": [
+    "cgd2_ext",
+    "3-bit"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_v03",
+   "value": "Input matching Lg1 = 7.5 nH, source degeneration Ls = 2.4 nH, Cgs1_ext = 130 fF",
+   "keywords": [
+    "lg1",
+    "ls"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_v04",
+   "value": "Load Ld = 6.4 nH, Cd = 88 fF, Rd = 720 ohm",
+   "keywords": [
+    "ld",
+    "rd"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_v05",
+   "value": "M1/M2 W/L per finger 6 um/0.13 um, 64 fingers; gm/ID of M1 = 22 S/A (subthreshold bias)",
+   "keywords": [
+    "gm/id",
+    "fingers"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "lna_tcsi2018_onabajo_o01",
+   "value": "Improve the IIP3 of a subthreshold LNA without extra power consumption, using only passive components.",
+   "keywords": [
+    "iip3",
+    "without extra power",
+    "passive"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_o02",
+   "value": "Provide digitally programmable IIP3 tuning to counter process/PVT variations for RF front-end calibration.",
+   "keywords": [
+    "programmable",
+    "tuning",
+    "variation"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2018_onabajo_o03",
+   "value": "Maintain adequate reverse isolation and stability (keep the cascode transistor).",
+   "keywords": [
+    "reverse isolation",
+    "stability"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "gain": "stated",
+  "noise_figure": "stated",
+  "s11": "stated",
+  "iip3": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 40
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

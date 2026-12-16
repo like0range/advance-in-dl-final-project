@@ -1,0 +1,63 @@
+{
+  "run": "results/v4_dev_t1H_32b",
+  "split": "dev",
+  "manifest": "data/manifest_v3.json",
+  "gold_dir": "data/gold_v4",
+  "gold_files": {
+    "ota_2508_05499": {
+      "annotation_status": "human_verified",
+      "sha256": "ff976232d98a61f092ca4494df770386a2a93a0989d6739ce65b8fac49fa7391"
+    },
+    "ldo_2507_20522": {
+      "annotation_status": "human_verified",
+      "sha256": "920df4db5aec44bda7bf914f287ef58e8ceb3beca94f687242e0aefe09357a0c"
+    },
+    "lna_2509_17242": {
+      "annotation_status": "human_verified",
+      "sha256": "fa0b805be64a6a7cb44e4517dc2c111de32d903c1eec120d2e3c53fca0583b7a"
+    },
+    "pa_2306_14668": {
+      "annotation_status": "human_verified",
+      "sha256": "468139bbd000523a126814ac58dc4556da01e4c41325d8aa5e2a357483ad2449"
+    },
+    "ldo_jssc2023_3279843": {
+      "annotation_status": "human_verified",
+      "sha256": "72d67750f23a6d0567554ad51e5d5f040ae83a28ca6a82155f168373e220e5f7"
+    },
+    "lna_tcsi2024_liu": {
+      "annotation_status": "human_verified",
+      "sha256": "4e9dcdcf8d5a4ffcee519b1fd4999d36dd7d2fd537ba2bb70b83852f7c25cc2d"
+    },
+    "ota_tcsi2023_3239757": {
+      "annotation_status": "human_verified",
+      "sha256": "d91978112fc3667ac62fa51f1ab1a6f2699f903ceb5c5b628372a7a7a25a39ec"
+    },
+    "bgr_tcsi2024_3425828": {
+      "annotation_status": "human_verified",
+      "sha256": "bc977a5f27c34fa74a16c36eeaf96f6d3901293561724de76b293f55a7f8f686"
+    },
+    "dcdc_jssc2015_boost": {
+      "annotation_status": "human_verified",
+      "sha256": "0679b3acab004dc8f7451b3f1d744bdc6424985f07515e3b00674578a43e24c3"
+    },
+    "osc_tcsi2011_zhang": {
+      "annotation_status": "human_verified",
+      "sha256": "20b69aa71d029a75d91e8f7fc997a299752d3cef717770f059849ef151b14562"
+    },
+    "circ_jssc2019_nagulu": {
+      "annotation_status": "human_verified",
+      "sha256": "3f824fe19a40be99ed05e0a8e05a82ad18c1a7d4de3d354efa0530875f8357b1"
+    }
+  },
+  "gold_all_reviewed": false,
+  "review_overrides_file": null,
+  "review_overrides": 0,
+  "rocktnet_dir": "results/original_rocktnet_v2",
+  "evaluated_at": "2026-12-16T03:15:58+00:00",
+  "code_sha256": {
+    "parta/evaluate_v2.py": "d08a40c1414edf405e0e8a0857065a1e3eb0f834ddcf3cc56b19eeec10409f96",
+    "parta/names.py": "2b5582a9264103a15cd9467e1111f2cb96aa458c82c379f252a90b1644136d39",
+    "part_a.py": "e8a6f3b976dec74051ba86ce1bc1e2be918563e60dced4429f3314ec4fab0700"
+  },
+  "note": "Gold v2 is an assistant draft pending user review; scores are provisional."
+}

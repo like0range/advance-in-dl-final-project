@@ -1,0 +1,614 @@
+{
+  "schema_version": "2.0",
+  "task_id": "bgr_2611_38878",
+  "source": {
+    "paper_id": "bgr_2611_38878",
+    "title": "A 0.9 V Bandgap Reference with 7.09 ppm/$^{\\circ}$C over a 400 $^{\\circ}$C Temperature Range",
+    "pdf_sha256": "05c4080bc09aec6eeb5b613642a645aa764d63248f8ffe26803caf0ed08c6093",
+    "pages_processed": 8
+  },
+  "circuit_type": {
+    "family": "bandgap",
+    "value": "0.9V Bandgap Reference (BGR)",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_1",
+        "page": 1,
+        "section": "A 0.9 V Bandgap Reference with 7.09 ppm/°C over a 400 °C Temperature Range",
+        "ref_label": null,
+        "quote": "A 0.9 V Bandgap Reference with 7.09 ppm/°C over a 400 °C Temperature Range"
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "sub-1 V bandgap reference with low temperature coefficient over a wide temperature range",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_7",
+        "page": 1,
+        "section": "Dr. Akhil Masurkar",
+        "ref_label": null,
+        "quote": "This paper presents an opamp-based β -multiplier BGR in GPDK 180nm CMOS that achieves, in simulation, 7.09 ppm/°C over a 400 °C range ( -200 °C to +200 °C), a span two to four times wider than that of the prior works compared here."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "opamp-based β-multiplier topology combining PTAT current generator, CTAT V BE stage, two-stage operational amplifier, and start-up circuit",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_7",
+        "page": 1,
+        "section": "Dr. Akhil Masurkar",
+        "ref_label": null,
+        "quote": "The proposed circuit combines a PTAT current generator (dual PNP BJTs, emitter-area ratio N = 8 ), a CTAT V BE stage, a two-stage operational amplifier (65 dB open-loop gain), and a dedicated start-up circuit, all implemented and verified in Cadence Virtuoso."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "achieve low temperature coefficient (TC) over a wide temperature range",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_7",
+          "page": 1,
+          "section": "Dr. Akhil Masurkar",
+          "ref_label": null,
+          "quote": "This paper presents an opamp-based β -multiplier BGR in GPDK 180nm CMOS that achieves, in simulation, 7.09 ppm/°C over a 400 °C range ( -200 °C to +200 °C), a span two to four times wider than that of the prior works compared here."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "maintain stable output voltage under wide PVT variations",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_7",
+          "page": 1,
+          "section": "Dr. Akhil Masurkar",
+          "ref_label": null,
+          "quote": "Voltage references used in data converters, powermanagement ICs, and sensor interfaces must maintain stable output under wide process, voltage, and temperature (PVT) variations."
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "field": "design_objective",
+      "value": "generate a sub-1 V reference while preserving low TC",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_21",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Generating a sub-1 V reference while preserving low TC requires current-mode resistive division [5], [6], thresholdvoltage based references [7], or sub-threshold MOSFET operation [8], [9], each with trade-offs in stability, power, and area."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q2",
+      "name": "output_voltage",
+      "operator": "=",
+      "value": 0.9,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_26",
+          "page": 1,
+          "section": "Contributions",
+          "ref_label": null,
+          "quote": "A 0.9V BGR in GPDK 180nm CMOS achieving 7.09 ppm/°C in simulation over -200 °C to +200 °C"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q3",
+      "name": "process_node",
+      "operator": "=",
+      "value": 180,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_26",
+          "page": 1,
+          "section": "Contributions",
+          "ref_label": null,
+          "quote": "A 0.9V BGR in GPDK 180nm CMOS achieving 7.09 ppm/°C in simulation over -200 °C to +200 °C"
+        },
+        {
+          "source_id": "d_texts_140",
+          "page": 8,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "The circuit was implemented in GPDK 180nm CMOS technology"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "name": "temperature_range",
+      "operator": "range",
+      "value": [
+        -200,
+        200
+      ],
+      "unit": "°C",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_26",
+          "page": 1,
+          "section": "Contributions",
+          "ref_label": null,
+          "quote": "A 0.9V BGR in GPDK 180nm CMOS achieving 7.09 ppm/°C in simulation over -200 °C to +200 °C"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q5",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 1.8,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_56",
+          "page": 2,
+          "section": "III. PROPOSED CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The proposed BGR operates from a 1.8 V supply"
+        },
+        {
+          "source_id": "d_texts_140",
+          "page": 8,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "producing V REF ≈ 0 9 . V from a 1.8 V supply"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "name": "output_capacitance",
+      "operator": "=",
+      "value": 2,
+      "unit": "pF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_103",
+          "page": 5,
+          "section": "C. BGR Core Design",
+          "ref_label": null,
+          "quote": "A 200fF Miller capacitor ( C 2 ) compensates the amplifier, and C 1 = 2 pF loads the output."
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "name": "temperature_span",
+      "operator": "=",
+      "value": 400,
+      "unit": "°C",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_140",
+          "page": 8,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "over a 400 °C range ( -200 °C to +200 °C"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q13",
+      "name": "opamp_gain",
+      "operator": "=",
+      "value": 65,
+      "unit": "dB",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_140",
+          "page": 8,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "A custom two-stage operational amplifier with 65 dB open-loop gain"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "DC operating point analysis",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_122",
+          "page": 6,
+          "section": "IV. SIMULATION RESULTS AND DISCUSSION",
+          "ref_label": null,
+          "quote": "All simulations were performed in Cadence Virtuoso using the GPDK 180nm process design kit at the typical process corner. Analyses include DC operating point, temperature sweep, AC analysis, transient analysis and power consumption estimation."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "temperature sweep from -200°C to +200°C",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_122",
+          "page": 6,
+          "section": "IV. SIMULATION RESULTS AND DISCUSSION",
+          "ref_label": null,
+          "quote": "The proposed BGR achieves a temperature coefficient of 7.09 ppm/°C over a 400 °C span ( -200 °C to +200 °C)"
+        }
+      ]
+    },
+    {
+      "id": "tc3",
+      "field": "test_condition",
+      "value": "transient analysis of start-up circuit",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_119",
+          "page": 6,
+          "section": "D. Start-Up Circuit",
+          "ref_label": null,
+          "quote": "Figure 9 shows the transient simulation of the VAMP node driven by the start-up circuit."
+        }
+      ]
+    },
+    {
+      "id": "tc4",
+      "field": "test_condition",
+      "value": "power consumption estimation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_140",
+          "page": 8,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "Total quiescent power consumption is estimated at about 162 µ W."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "emitter-area ratio N = 8 for dual PNP BJTs",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_59",
+          "page": 3,
+          "section": "III. PROPOSED CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The PTAT current generator exploits ∆ V BE of two substrate PNP BJTs ( Q 1 , Q 2 ) with emitter-area ratio N to produce a current that rises linearly with absolute temperature."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "resistor network (R1, R2, R3, R4)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_59",
+          "page": 3,
+          "section": "III. PROPOSED CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The summation and output stage combines the PTAT current and CTAT voltage through the resistor network ( R 1 -R 4 ); the ratio R /R 4 3 provides resistive division that scales V REF to the target 0.9 V ."
+        }
+      ]
+    },
+    {
+      "id": "dv3",
+      "field": "design_variable",
+      "value": "two-stage operational amplifier with 65 dB open-loop gain",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_59",
+          "page": 3,
+          "section": "III. PROPOSED CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The operational amplifier closes the feedback loop by forcing V A = V B , ensuring accurate current splitting independent of temperature and supply."
+        }
+      ]
+    },
+    {
+      "id": "dv4",
+      "field": "design_variable",
+      "value": "start-up circuit with RC time delay",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_110",
+          "page": 5,
+          "section": "D. Start-Up Circuit",
+          "ref_label": null,
+          "quote": "A dedicated start-up circuit is therefore necessary to guarantee that the BGR always converges to its correct bias state."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "GPDK 180nm CMOS process design kit",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_56",
+          "page": 2,
+          "section": "III. PROPOSED CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The proposed BGR operates from a 1.8 V supply and produces V REF ≈ 0 9 . V. It comprises four primary sub-blocks: a start-up circuit, a PTAT current generator, a CTAT voltage stage, and an opamp-based summation network, described in detail below."
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "VDD",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_56",
+          "page": 2,
+          "section": "III. PROPOSED CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The proposed BGR operates from a 1.8 V supply"
+        }
+      ]
+    },
+    {
+      "id": "pt2",
+      "field": "port",
+      "value": "GND",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_56",
+          "page": 2,
+          "section": "III. PROPOSED CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The proposed BGR operates from a 1.8 V supply"
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [],
+    "simulated": [
+      {
+        "id": "q1",
+        "name": "temperature_coefficient",
+        "operator": "=",
+        "value": 7.09,
+        "unit": "ppm/°C",
+        "conditions": "-200 °C to +200 °C",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_26",
+            "page": 1,
+            "section": "Contributions",
+            "ref_label": null,
+            "quote": "A 0.9V BGR in GPDK 180nm CMOS achieving 7.09 ppm/°C in simulation over -200 °C to +200 °C"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "temperature_coefficient",
+        "operator": "=",
+        "value": 7.09,
+        "unit": "ppm/°C",
+        "conditions": "over a 400 °C span",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_54",
+            "page": 2,
+            "section": "D. Gap Analysis and Motivation for This Work",
+            "ref_label": null,
+            "quote": "achieving 7.09 ppm/°C over a 400 °C span in simulation"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "name": "dc_gain",
+        "operator": "=",
+        "value": 65,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_108",
+            "page": 5,
+            "section": "C. BGR Core Design",
+            "ref_label": null,
+            "quote": "The DC gain is approximately 65 dB , providing adequate loop gain for the BGR feedback network to enforce V A = V B with negligible systematic offset;"
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "temperature_coefficient",
+        "operator": "=",
+        "value": 7.09,
+        "unit": "ppm/°C",
+        "conditions": "-200°C to +200°C",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_122",
+            "page": 6,
+            "section": "IV. SIMULATION RESULTS AND DISCUSSION",
+            "ref_label": null,
+            "quote": "The proposed BGR achieves a temperature coefficient of 7.09 ppm/°C over a 400 °C span ( -200 °C to +200 °C)"
+          },
+          {
+            "source_id": "d_texts_138",
+            "page": 8,
+            "section": "C. Performance Summary",
+            "ref_label": null,
+            "quote": "The proposed design achieves a TC of 7.09 ppm/°C"
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "name": "reference_voltage_range",
+        "operator": "range",
+        "value": [
+          897.8,
+          900.4
+        ],
+        "unit": "mV",
+        "conditions": "-200 °C to +200 °C",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_126",
+            "page": 7,
+            "section": "A. Reference Voltage vs. Temperature",
+            "ref_label": null,
+            "quote": "Across the 400 °C span the marker values remain within the narrow band of 897.8 mV to 900.4 mV"
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "name": "total_variation_in_reference_voltage",
+        "operator": "=",
+        "value": 2.55,
+        "unit": "mV",
+        "conditions": "-200 °C to +200 °C",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_126",
+            "page": 7,
+            "section": "A. Reference Voltage vs. Temperature",
+            "ref_label": null,
+            "quote": "a total variation of only 2.55 mV"
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "name": "quiescent_power_consumption",
+        "operator": "=",
+        "value": 162,
+        "unit": "µW",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_140",
+            "page": 8,
+            "section": "V. CONCLUSION",
+            "ref_label": null,
+            "quote": "Total quiescent power consumption is estimated at about 162 µ W"
+          }
+        ]
+      }
+    ],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "psrr",
+      "status": "not_stated",
+      "note": "No supported statement of psrr was extracted from the processed pages."
+    },
+    {
+      "item": "power_consumption",
+      "status": "not_stated",
+      "note": "No supported statement of power_consumption was extracted from the processed pages."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "c6fecf24245e0baa3199c6d26bc1040666d32b78a3e10b3185754f7ce051a27a",
+    "generated_at": "2026-12-14T03:27:28+00:00",
+    "stage_c": "v2"
+  }
+}

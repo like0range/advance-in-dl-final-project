@@ -1,0 +1,986 @@
+{
+  "schema_version": "2.0",
+  "task_id": "pa_2306_14668",
+  "source": {
+    "paper_id": "pa_2306_14668",
+    "title": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+    "pdf_sha256": "767ced6c015e65a01adee90b105fc828c0e2f2756e2ac6d0d4f77fec921ae51c",
+    "pages_processed": 10
+  },
+  "circuit_type": {
+    "family": "pa",
+    "value": "dual-band 28/38-GHz power amplifier (PA)",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_2",
+        "page": 1,
+        "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+        "ref_label": null,
+        "quote": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications"
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "dual-band 28/38-GHz power amplifier with inter-band suppression",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_4",
+        "page": 1,
+        "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+        "ref_label": null,
+        "quote": "In this article, we present a dual-band 28/38-GHz power amplifier (PA) with inter-band suppression for millimeterwave 5G communications."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "center-tapped transformer network with an extra resonator for dual-band operation and inter-band suppression",
+    "figure": "Fig. 1(a)",
+    "figure_source_id": null,
+    "status": "ambiguous",
+    "evidence": [
+      {
+        "source_id": "d_texts_23",
+        "page": 2,
+        "section": "A. Proposed Network",
+        "ref_label": null,
+        "quote": "The proposed transformer network for dual-band impedance matching and inter-band suppression is shown in Fig. 1(a). The secondary winding of the transformer is center-tapped with a reactive resonator network."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q6",
+      "name": "lower_frequency",
+      "operator": "=",
+      "value": 28,
+      "unit": "GHz",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_69",
+          "page": 3,
+          "section": "B. Design Approach",
+          "ref_label": null,
+          "quote": "The network is designed for the lower frequency of 28 GHz"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 1.6,
+      "unit": "V",
+      "conditions": "in stacked amplifier",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_92",
+          "page": 5,
+          "section": "B. Stacked Power Cell",
+          "ref_label": null,
+          "quote": "two transistors are stacked to increase the maximum supply voltage from nominal 0.8 V to 1.6 V."
+        }
+      ],
+      "source_name": "maximum_supply_voltage",
+      "normalization": [
+        "name maximum_supply_voltage normalised to supply_voltage"
+      ]
+    },
+    {
+      "id": "q19",
+      "name": "inductor_quality_factor",
+      "operator": ">=",
+      "value": 40,
+      "unit": "",
+      "conditions": "to achieve 10 dB suppression",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_85",
+          "page": 5,
+          "section": "D. Impact of Resonator Loss",
+          "ref_label": null,
+          "quote": "For example, to achieve 10 dB suppression, the quality factor of the resonator inductor should be at least 40 which is difficult to reach in this lowresistivity substrate process"
+        }
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "high output power at 28/38 GHz",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+          "ref_label": null,
+          "quote": "The PA achieves simulated performance of 22.6/22.0 dBm saturated output power, 19.8/20.0 dBm output power at 1-dB gain compression, and 33/32 % maximum power-added efficiency (PAE) at 28/38 GHz."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "inter-band suppression at 33 GHz",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+          "ref_label": null,
+          "quote": "The inter-band suppression is 6 dB at 33 GHz."
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "field": "design_objective",
+      "value": "unconditionally stable operation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_139",
+          "page": 8,
+          "section": "A. Small-Signal Simulations",
+          "ref_label": null,
+          "quote": "Furthermore, the stability K factor (Rollet criterion), shown in Fig. 19, indicates that the PA is unconditionally stable."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "process_node",
+      "operator": "=",
+      "value": 22,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+          "ref_label": null,
+          "quote": "The PA is designed using a 22nm fully-depleted silicon-on-insulator (FD-SOI) CMOS process"
+        },
+        {
+          "source_id": "d_texts_89",
+          "page": 5,
+          "section": "A. FD-SOI CMOS Process",
+          "ref_label": null,
+          "quote": "The PA is implemented in the Global Foundries 22-nm fully-depleted silicon-on-insulator (FD-SOI) CMOS process (22FDX)."
+        },
+        {
+          "source_id": "d_texts_157",
+          "page": 9,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "A proof-ofconcept 28/38-GHz power amplifier (PA) was designed using the proposed network in 22-nm Fully-Depleted Silicon-onInsulator (FD-SOI) CMOS process"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "name": "upper_frequency",
+      "operator": "=",
+      "value": 38,
+      "unit": "GHz",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_69",
+          "page": 3,
+          "section": "B. Design Approach",
+          "ref_label": null,
+          "quote": "the upper frequency of 38 GHz"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q8",
+      "name": "short_circuit_frequency",
+      "operator": "=",
+      "value": 33,
+      "unit": "GHz",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_69",
+          "page": 3,
+          "section": "B. Design Approach",
+          "ref_label": null,
+          "quote": "and the short-circuit frequency of f SC = √ f L H f ≈ 33 GHz"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q9",
+      "name": "transformer_coupling_coefficient",
+      "operator": "=",
+      "value": 1,
+      "unit": "unitless",
+      "conditions": "ideal lossless elements and perfect transformer coupling",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_69",
+          "page": 3,
+          "section": "B. Design Approach",
+          "ref_label": null,
+          "quote": "The network is realized using ideal lossless elements and perfect transformer coupling ( K m = 1 )"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q11",
+      "name": "coupling_coefficient",
+      "operator": "=",
+      "value": 1,
+      "unit": "dimensionless",
+      "conditions": "to focus on the effects of the transformer quality factor",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_79",
+          "page": 4,
+          "section": "C. Impact of Transformer Loss",
+          "ref_label": null,
+          "quote": "A transformer coupling coefficient of 1 is used"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q12",
+      "name": "gate_length",
+      "operator": "=",
+      "value": 20,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_95",
+          "page": 5,
+          "section": "C. Size of Transistors",
+          "ref_label": null,
+          "quote": "The gate length of all transistors is set at the minimum length of the process, 20 nm."
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 0.8,
+      "unit": "V",
+      "conditions": "for SLVT NMOS transistor",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_90",
+          "page": 5,
+          "section": "A. FD-SOI CMOS Process",
+          "ref_label": null,
+          "quote": "The SLVT NMOS transistor features 0.25 V threshold voltage, 0.8 V nominal supply voltage, f T of 350 GHz, and f max of 370 GHz."
+        }
+      ],
+      "source_name": "nominal_supply_voltage",
+      "normalization": [
+        "name nominal_supply_voltage normalised to supply_voltage",
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q16",
+      "name": "threshold_voltage",
+      "operator": "=",
+      "value": 0.25,
+      "unit": "V",
+      "conditions": "for SLVT NMOS transistor",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_90",
+          "page": 5,
+          "section": "A. FD-SOI CMOS Process",
+          "ref_label": null,
+          "quote": "The SLVT NMOS transistor features 0.25 V threshold voltage, 0.8 V nominal supply voltage, f T of 350 GHz, and f max of 370 GHz."
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q17",
+      "name": "unity_gain_bandwidth",
+      "operator": "=",
+      "value": 350,
+      "unit": "GHz",
+      "conditions": "for SLVT NMOS transistor",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_90",
+          "page": 5,
+          "section": "A. FD-SOI CMOS Process",
+          "ref_label": null,
+          "quote": "The SLVT NMOS transistor features 0.25 V threshold voltage, 0.8 V nominal supply voltage, f T of 350 GHz, and f max of 370 GHz."
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q18",
+      "name": "maximum_frequency",
+      "operator": "=",
+      "value": 370,
+      "unit": "GHz",
+      "conditions": "for SLVT NMOS transistor",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_90",
+          "page": 5,
+          "section": "A. FD-SOI CMOS Process",
+          "ref_label": null,
+          "quote": "The SLVT NMOS transistor features 0.25 V threshold voltage, 0.8 V nominal supply voltage, f T of 350 GHz, and f max of 370 GHz."
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q20",
+      "name": "optimum_load_impedance_real_part",
+      "operator": "=",
+      "value": 50,
+      "unit": "Ω",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_97",
+          "page": 5,
+          "section": "D. Output Power Combiner",
+          "ref_label": null,
+          "quote": "The real part of the optimum load impedance of the power cells is about 50 Ω"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q34",
+      "name": "operating_frequency",
+      "operator": "=",
+      "value": [
+        28,
+        38
+      ],
+      "unit": "GHz",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_157",
+          "page": 9,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "A proof-ofconcept 28/38-GHz power amplifier (PA) was designed using the proposed network in 22-nm Fully-Depleted Silicon-onInsulator (FD-SOI) CMOS process"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ],
+      "review_flags": [
+        "interval_operator_needs_review"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "load-pull simulations for power cell output power",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_10",
+          "page": 6,
+          "section": "D. Output Power Combiner",
+          "ref_label": "Fig. 11",
+          "quote": "The load-pull simulation result for output power at 1-dB gain compression of the power cell: (a) 28 GHz, (b) 38 GHz. The optimum output power is 14.8/14.4 dBm at 28/38 GHz."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "transformer turn ratio",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_24",
+          "page": 2,
+          "section": "A. Proposed Network",
+          "ref_label": null,
+          "quote": "The transformer turn ratio is selected such that it transforms the load impedance RL to the optimum resistance Ropt, while the transformer inductances absorb the parasitic capacitances Cp and Cs."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "22-nm fully-depleted silicon-on-insulator (FD-SOI) CMOS process",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+          "ref_label": null,
+          "quote": "The PA is designed using a 22-nm fully-depleted silicon-on-insulator (FD-SOI) CMOS process."
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "input terminals (VIN)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_87",
+          "page": 5,
+          "section": "III. POWER AMPLIFIER CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The input power is divided between the power cells using the transformers XFMRi and the transmission lines TLin."
+        }
+      ]
+    },
+    {
+      "id": "pt2",
+      "field": "port",
+      "value": "output terminals (VOUT)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_87",
+          "page": 5,
+          "section": "III. POWER AMPLIFIER CIRCUIT DESIGN",
+          "ref_label": null,
+          "quote": "The parallel combining of output signals from two transformers XFMRo also transforms the impedance level to 25 Ω which is then returned to 50 Ω through the series combining by the transformer XFMRout."
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q26",
+        "name": "quiescent_drain_current",
+        "operator": "=",
+        "value": 80,
+        "unit": "mA",
+        "conditions": "quiescent condition",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_125",
+            "page": 7,
+            "section": "IV. POWER AMPLIFIER SIMULATION RESULTS",
+            "ref_label": null,
+            "quote": "The PA consumes 80 mA drain current in the quiescent condition"
+          }
+        ]
+      }
+    ],
+    "simulated": [
+      {
+        "id": "q2",
+        "name": "saturated_output_power",
+        "operator": "=",
+        "value": [
+          22.6,
+          22.0
+        ],
+        "unit": "dBm",
+        "conditions": "at 28/38 GHz",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+            "ref_label": null,
+            "quote": "The PA achieves simulated performance of 22.6/22.0 dBm saturated output power, 19.8/20.0 dBm output power at 1-dB gain compression, and 33/32 % maximum power-added efficiency (PAE) at 28/38 GHz."
+          }
+        ],
+        "review_flags": [
+          "interval_operator_needs_review"
+        ]
+      },
+      {
+        "id": "q3",
+        "name": "p1db",
+        "operator": "=",
+        "value": [
+          19.8,
+          20.0
+        ],
+        "unit": "dBm",
+        "conditions": "at 28/38 GHz",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+            "ref_label": null,
+            "quote": "The PA achieves simulated performance of 22.6/22.0 dBm saturated output power, 19.8/20.0 dBm output power at 1-dB gain compression, and 33/32 % maximum power-added efficiency (PAE) at 28/38 GHz."
+          }
+        ],
+        "source_name": "output_power_at_1_db_compression",
+        "normalization": [
+          "name output_power_at_1_db_compression normalised to p1db"
+        ],
+        "review_flags": [
+          "interval_operator_needs_review"
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "power_added_efficiency",
+        "operator": "=",
+        "value": [
+          33,
+          32
+        ],
+        "unit": "%",
+        "conditions": "at 28/38 GHz",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+            "ref_label": null,
+            "quote": "The PA achieves simulated performance of 22.6/22.0 dBm saturated output power, 19.8/20.0 dBm output power at 1-dB gain compression, and 33/32 % maximum power-added efficiency (PAE) at 28/38 GHz."
+          }
+        ],
+        "source_name": "maximum_pae",
+        "normalization": [
+          "name maximum_pae normalised to power_added_efficiency"
+        ],
+        "review_flags": [
+          "interval_operator_needs_review"
+        ]
+      },
+      {
+        "id": "q5",
+        "name": "inter_band_suppression",
+        "operator": "=",
+        "value": 6,
+        "unit": "dB",
+        "conditions": "at 33 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A Dual-Band 28/38-GHz Power Amplifier With Inter-Band Suppression in 22-nm FD-SOI CMOS for Multi-Standard mm-Wave 5G Communications",
+            "ref_label": null,
+            "quote": "The inter-band suppression is 6 dB at 33 GHz."
+          },
+          {
+            "source_id": "d_texts_117",
+            "page": 7,
+            "section": "D. Output Power Combiner",
+            "ref_label": null,
+            "quote": "the inter-band suppression is 6 dB"
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "name": "output_power",
+        "operator": "=",
+        "value": [
+          14.8,
+          14.4
+        ],
+        "unit": "dBm",
+        "conditions": "at 28/38 GHz",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_95",
+            "page": 5,
+            "section": "C. Size of Transistors",
+            "ref_label": null,
+            "quote": "The optimum output power is 14.8/14.4 dBm at 28/38 GHz."
+          }
+        ],
+        "review_flags": [
+          "interval_operator_needs_review"
+        ]
+      },
+      {
+        "id": "q21",
+        "name": "inductance",
+        "operator": "=",
+        "value": 200,
+        "unit": "pH",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_117",
+            "page": 7,
+            "section": "D. Output Power Combiner",
+            "ref_label": null,
+            "quote": "The inductance is about 200 pH"
+          }
+        ]
+      },
+      {
+        "id": "q22",
+        "name": "quality_factor",
+        "operator": "range",
+        "value": [
+          22,
+          25
+        ],
+        "unit": "unknown",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_117",
+            "page": 7,
+            "section": "D. Output Power Combiner",
+            "ref_label": null,
+            "quote": "the quality factor is 22-25"
+          }
+        ]
+      },
+      {
+        "id": "q23",
+        "name": "insertion_loss",
+        "operator": "=",
+        "value": 1,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_117",
+            "page": 7,
+            "section": "D. Output Power Combiner",
+            "ref_label": null,
+            "quote": "The insertion loss is about 1 dB"
+          }
+        ]
+      },
+      {
+        "id": "q24",
+        "name": "s11",
+        "operator": "<=",
+        "value": -15,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_117",
+            "page": 7,
+            "section": "D. Output Power Combiner",
+            "ref_label": null,
+            "quote": "the input/output return losses are higher than 15 dB"
+          }
+        ],
+        "source_name": "input_return_loss",
+        "normalization": [
+          "return loss input_return_loss restated as s11 (value negated, operator mirrored)"
+        ]
+      },
+      {
+        "id": "q25",
+        "name": "s22",
+        "operator": "<=",
+        "value": -15,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_117",
+            "page": 7,
+            "section": "D. Output Power Combiner",
+            "ref_label": null,
+            "quote": "the input/output return losses are higher than 15 dB"
+          }
+        ],
+        "source_name": "output_return_loss",
+        "normalization": [
+          "return loss output_return_loss restated as s22 (value negated, operator mirrored)"
+        ]
+      },
+      {
+        "id": "q27",
+        "name": "gain",
+        "operator": "=",
+        "value": 16.0,
+        "unit": "dB",
+        "conditions": "28 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_127",
+            "page": 7,
+            "section": "A. Small-Signal Simulations",
+            "ref_label": null,
+            "quote": "The small-signal gain is 16.0 dB at 28 GHz"
+          }
+        ],
+        "source_name": "small_signal_gain_28ghz",
+        "normalization": [
+          "name small_signal_gain_28ghz normalised to gain"
+        ]
+      },
+      {
+        "id": "q28",
+        "name": "inter_band_suppression_small_signal",
+        "operator": "=",
+        "value": 6,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_127",
+            "page": 7,
+            "section": "A. Small-Signal Simulations",
+            "ref_label": null,
+            "quote": "The inter-band suppression is around 6 dB"
+          }
+        ]
+      },
+      {
+        "id": "q29",
+        "name": "saturated_output_power",
+        "operator": "range",
+        "value": [
+          22.6,
+          22.0
+        ],
+        "unit": "dBm",
+        "conditions": "at 28 GHz and 38 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_141",
+            "page": 8,
+            "section": "B. Large-Signal Simulations",
+            "ref_label": null,
+            "quote": "The saturated output power P sat is 22.6 dBm at 28 GHz and 22.0 dBm at 38 GHz."
+          }
+        ]
+      },
+      {
+        "id": "q30",
+        "name": "p1db",
+        "operator": "range",
+        "value": [
+          19.8,
+          20.0
+        ],
+        "unit": "dBm",
+        "conditions": "at 28/38 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_141",
+            "page": 8,
+            "section": "B. Large-Signal Simulations",
+            "ref_label": null,
+            "quote": "The output power at 1dB gain compression P 1dB is 19.8/20.0 dBm at 28/38 GHz, about 2-3 dB lower than the saturated power."
+          }
+        ],
+        "source_name": "output_power_at_1db_gain_compression",
+        "normalization": [
+          "name output_power_at_1db_gain_compression normalised to p1db"
+        ]
+      },
+      {
+        "id": "q31",
+        "name": "s11",
+        "operator": "<=",
+        "value": -10,
+        "unit": "dB",
+        "conditions": "in both bands",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_139",
+            "page": 8,
+            "section": "A. Small-Signal Simulations",
+            "ref_label": null,
+            "quote": "The input return loss is higher than 10 dB is both bands which indicate a good input impedance matching."
+          }
+        ],
+        "source_name": "input_return_loss",
+        "normalization": [
+          "return loss input_return_loss restated as s11 (value negated, operator mirrored)"
+        ]
+      },
+      {
+        "id": "q32",
+        "name": "s22",
+        "operator": "=",
+        "value": -13,
+        "unit": "dB",
+        "conditions": "at the lower band",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_139",
+            "page": 8,
+            "section": "A. Small-Signal Simulations",
+            "ref_label": null,
+            "quote": "The output return loss is 13 dB at the lower"
+          }
+        ],
+        "source_name": "output_return_loss_lower_band",
+        "normalization": [
+          "return loss output_return_loss_lower_band restated as s22 (value negated, operator mirrored)"
+        ]
+      },
+      {
+        "id": "q33",
+        "name": "s22",
+        "operator": "=",
+        "value": -8,
+        "unit": "dB",
+        "conditions": "at the higher band",
+        "role": "reported_simulation",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_139",
+            "page": 8,
+            "section": "A. Small-Signal Simulations",
+            "ref_label": null,
+            "quote": "and 8 dB at the higher band"
+          }
+        ],
+        "source_name": "output_return_loss_higher_band",
+        "normalization": [
+          "return loss output_return_loss_higher_band restated as s22 (value negated, operator mirrored)"
+        ]
+      }
+    ],
+    "unspecified": [
+      {
+        "id": "q10",
+        "name": "quality_factor_transformer",
+        "operator": "range",
+        "value": [
+          20,
+          25
+        ],
+        "unit": "dimensionless",
+        "conditions": "physical structure is an hexagonal spiral",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_79",
+            "page": 4,
+            "section": "C. Impact of Transformer Loss",
+            "ref_label": null,
+            "quote": "This limits its quality factor to about 20-25."
+          }
+        ]
+      }
+    ]
+  },
+  "missing_information": [],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "a734abf8ec61d63b801f84f0bc469c61a3855cb1385da13ee847aa4b59d0b157",
+    "generated_at": "2026-12-13T06:04:04+00:00",
+    "stage_c": "v2"
+  }
+}

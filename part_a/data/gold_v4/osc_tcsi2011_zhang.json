@@ -1,0 +1,464 @@
+{
+ "paper_id": "osc_tcsi2011_zhang",
+ "family": "oscillator",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-10; no pipeline output seen",
+ "pages_considered": 10,
+ "circuit_type": {
+  "family": "oscillator",
+  "value": "process-and-temperature-compensated current-starved ring oscillator",
+  "acceptable_pages": [
+   1,
+   6,
+   9
+  ]
+ },
+ "function": {
+  "value": "A low-power 1.8 GHz on-chip ring oscillator whose frequency is compensated against process and temperature variation without trimming, for frequency references in wake-up radios and low-cost RF receivers.",
+  "keywords": [
+   "ring oscillator",
+   "process",
+   "temperature"
+  ]
+ },
+ "topology": {
+  "value": "3-stage current-starved ring oscillator whose PFET source and NFET sink bias transistors are replaced by addition-based current sources (two transistors with a resistor-generated compensating gate bias whose currents sum to a process/temperature-invariant output current)",
+  "keywords": [
+   "current-starved",
+   "addition-based",
+   "3-stage"
+  ],
+  "figure": "Fig. 5",
+  "acceptable_pages": [
+   6
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "operating_frequency",
+  "temperature_coefficient",
+  "power_consumption",
+  "area",
+  "frequency_variation",
+  "process_variation_reduction",
+  "frequency_drift_over_temperature",
+  "phase_noise",
+  "line_regulation",
+  "startup_time",
+  "number_of_stages"
+ ],
+ "quantities": [
+  {
+   "gold_id": "osc_tcsi2011_zhang_q01",
+   "name": "process_node",
+   "value": 90,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    5,
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q02",
+   "name": "supply_voltage",
+   "value": 1,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q03",
+   "name": "operating_frequency",
+   "value": 1.8,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q04",
+   "name": "operating_frequency",
+   "value": 1.845,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "mean"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q05",
+   "name": "temperature_coefficient",
+   "value": 85,
+   "unit": "ppm/°C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q06",
+   "name": "power_consumption",
+   "value": 87,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q07",
+   "name": "area",
+   "value": 0.013,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.02,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q08",
+   "name": "frequency_variation",
+   "value": 5.8,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "(process|σ|sigma|standard deviation|std)"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q09",
+   "name": "process_variation_reduction",
+   "value": 65.1,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q10",
+   "name": "frequency_drift_over_temperature",
+   "value": 0.47,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "(280|335|55)"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q11",
+   "name": "phase_noise",
+   "value": -103.87,
+   "unit": "dBc/Hz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "10\\s*-?\\s*mhz"
+   ],
+   "acceptable_pages": [
+    6,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q12",
+   "name": "line_regulation",
+   "value": 1.75,
+   "unit": "%/V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "0\\.9.{0,15}1\\.1"
+   ],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q13",
+   "name": "startup_time",
+   "value": 100,
+   "unit": "ps",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_q14",
+   "name": "number_of_stages",
+   "value": 3,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "osc_tcsi2011_zhang_t01",
+   "value": "Frequency spread measured on 167 test chips from two wafer runs in different lots (112 + 55) at 1 V supply",
+   "keywords": [
+    "167",
+    "chips",
+    "lots"
+   ],
+   "acceptable_pages": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_t02",
+   "value": "Temperature dependence measured in an insulated chamber over 280-335 K ambient, referenced to 306 K",
+   "keywords": [
+    "280",
+    "335",
+    "chamber"
+   ],
+   "acceptable_pages": [
+    8
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_t03",
+   "value": "Supply sensitivity simulated by sweeping VDD from 0.9 V to 1.1 V; phase noise simulated with SpectreRF PNOISE from 40 kHz to 600 MHz offset",
+   "keywords": [
+    "0.9 v",
+    "1.1 v",
+    "phase noise"
+   ],
+   "acceptable_pages": [
+    6,
+    7,
+    10
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "osc_tcsi2011_zhang_v01",
+   "value": "Compensation resistor R in the addition-based current source (nominal value chosen per Eq. 10)",
+   "keywords": [
+    "resistor"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_v02",
+   "value": "Transistor size ratio kappa1/kappa2 of the two summed transistors",
+   "keywords": [
+    "kappa",
+    "ratio"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_v03",
+   "value": "Gate bias voltages Vgsp/Vgsn (ratio beta to VDD) and nominal bias current",
+   "keywords": [
+    "gate",
+    "bias"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "osc_tcsi2011_zhang_o01",
+   "value": "Reduce process and temperature variation of the ring-oscillator frequency without post-fabrication calibration or off-chip components",
+   "keywords": [
+    "variation",
+    "calibration"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_o02",
+   "value": "No penalty in oscillation frequency, phase noise or start-up time, with modest power and area overhead",
+   "keywords": [
+    "phase noise",
+    "start-up"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2011_zhang_o03",
+   "value": "Topology scalable to future technology nodes",
+   "keywords": [
+    "scal"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "temperature_coefficient": "stated",
+  "power_consumption": "stated",
+  "area": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 36
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

@@ -1,0 +1,244 @@
+{
+  "schema_version": "2.0",
+  "task_id": "ldo_1405_0806",
+  "source": {
+    "paper_id": "ldo_1405_0806",
+    "title": "Design of a capacitor-less low-dropout voltage regulator",
+    "pdf_sha256": "af05cee3a90359274e2122d5baf78f957c2127434a62cf195e851e99fe3570cb",
+    "pages_processed": 6
+  },
+  "circuit_type": {
+    "family": "ldo",
+    "value": "capacitor-less LDO",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_52",
+        "page": 6,
+        "section": "6 ． Conclusion",
+        "ref_label": null,
+        "quote": "This paper proposes a capacitor-less LDO which can apply to in SOC or multi-core design."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-dropout voltage regulator",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_52",
+        "page": 6,
+        "section": "6 ． Conclusion",
+        "ref_label": null,
+        "quote": "This paper proposes a capacitor-less LDO which can apply to in SOC or multi-core design."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "Multi-level current amplifier combined with a transient response enhancement network",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_11",
+        "page": 1,
+        "section": "1 ． Instruction",
+        "ref_label": null,
+        "quote": "In this paper, a new topology which is based on Multi-level current amplifier combined with a transient response enhancement network is proposed."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "high stability and fast transient response",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_11",
+          "page": 1,
+          "section": "1 ． Instruction",
+          "ref_label": null,
+          "quote": "For a full load range from 1mA to 200mA, it can achieve not only high stability but also fast transient response."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "output_capacitance",
+      "operator": "=",
+      "value": 10,
+      "unit": "pF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_22",
+          "page": 2,
+          "section": "３． The LDO structure for SoC",
+          "ref_label": null,
+          "quote": "C F is the output parasitic capacitance, generally is 10 pF to 100 pF"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "load transient from 1mA to 100mA",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_47",
+          "page": 5,
+          "section": "５． The simulation results",
+          "ref_label": null,
+          "quote": "Fig. 6 is the load transient response curve at VIN is -15V when load curent changes from 1mA to 100mA. After increasing the transient enhancement circuit, voltage peak is 40mV , the recovery time is 30 us."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "Miller capacitor Cm",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_7",
+          "page": 1,
+          "section": "DESIGN OF A CAPACITOR-LESS LOW-DROPOUT VOLTAGE REGULATOR",
+          "ref_label": null,
+          "quote": "With the Miller compensation, a more than 50°phase margin is guaranteed in full load."
+        }
+      ]
+    }
+  ],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [],
+    "simulated": [
+      {
+        "id": "q2",
+        "name": "loop_gain",
+        "operator": "=",
+        "value": 58,
+        "unit": "dB",
+        "conditions": "100mA load current",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_44",
+            "page": 5,
+            "section": "５． The simulation results",
+            "ref_label": null,
+            "quote": "The loop gain is 58dB and phase margin is 64 ° though the Miller compensation."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "name": "static_current",
+        "operator": "=",
+        "value": 45,
+        "unit": "uA",
+        "conditions": "100mA load current at different input voltages",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_44",
+            "page": 5,
+            "section": "５． The simulation results",
+            "ref_label": null,
+            "quote": "when the input voltage change, the static current of the circuit is about 45uA, and the power consumption is low."
+          }
+        ]
+      }
+    ],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "process_node",
+      "status": "not_stated",
+      "note": "No supported statement of process_node was extracted from the processed pages."
+    },
+    {
+      "item": "input_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of input_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "output_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of output_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "dropout_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of dropout_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "load_current",
+      "status": "not_stated",
+      "note": "No supported statement of load_current was extracted from the processed pages."
+    },
+    {
+      "item": "quiescent_current",
+      "status": "not_stated",
+      "note": "No supported statement of quiescent_current was extracted from the processed pages."
+    },
+    {
+      "item": "psrr",
+      "status": "not_stated",
+      "note": "No supported statement of psrr was extracted from the processed pages."
+    },
+    {
+      "item": "load_capacitance",
+      "status": "not_stated",
+      "note": "No supported statement of load_capacitance was extracted from the processed pages."
+    },
+    {
+      "item": "undershoot",
+      "status": "not_stated",
+      "note": "No supported statement of undershoot was extracted from the processed pages."
+    },
+    {
+      "item": "settling_time",
+      "status": "not_stated",
+      "note": "No supported statement of settling_time was extracted from the processed pages."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "82766b11288f6e79dcafb86dd51052c6246a87db0a9c74512ea0c05579bc9c3a",
+    "generated_at": "2026-12-13T20:28:49+00:00",
+    "stage_c": "v2"
+  }
+}

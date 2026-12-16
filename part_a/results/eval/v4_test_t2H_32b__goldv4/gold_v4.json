@@ -1,0 +1,6 @@
+{
+  "gold_dir": "data/gold_v4",
+  "all_human_verified": true,
+  "reviewer": "Vikram Verma (manual verification, 2026-12-12)",
+  "note": "evaluate_v2's 'provisional' note in eval_meta.json refers to gold v2/v3 status names and does not apply: every gold v4 file is human_verified."
+}

@@ -1,0 +1,713 @@
+{
+ "paper_id": "ldo_2310_18998",
+ "family": "ldo",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 5,
+ "circuit_type": {
+  "family": "ldo",
+  "value": "output capacitor-less analog LDO with dual-range load current (bias switching)",
+  "acceptable_pages": [
+   1,
+   2
+  ]
+ },
+ "function": {
+  "value": "low-quiescent-current voltage regulation for dual-range load currents in biomedical systems",
+  "keywords": [
+   "regulator",
+   "dual-range",
+   "load current"
+  ]
+ },
+ "topology": {
+  "value": "flipped voltage follower (FVF) LDO with low/high current bias-switching circuit, two-stage error amplifier, super source follower gate buffer, PMOS pass switch, two feedback loops, on-chip Cc and CLOAD",
+  "keywords": [
+   "flipped voltage follower",
+   "bias switching",
+   "source follower"
+  ],
+  "figure": "Fig. 2",
+  "acceptable_pages": [
+   1,
+   2,
+   3
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "input_voltage",
+  "output_voltage",
+  "quiescent_current",
+  "load_current",
+  "undershoot",
+  "overshoot",
+  "settling_time",
+  "response_time",
+  "current_efficiency",
+  "fom",
+  "area",
+  "compensation_capacitance",
+  "load_capacitance",
+  "unity_gain_bandwidth",
+  "psrr",
+  "load_step_edge_time",
+  "dropout_voltage"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ldo_2310_18998_q01",
+   "name": "process_node",
+   "value": 65,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "fabricated in a 65nm TSMC LP process",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q02",
+   "name": "input_voltage",
+   "value": 1.5,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "implemented in a 65nm CMOS process with 1.5V input and 1.2V output voltages",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q03",
+   "name": "output_voltage",
+   "value": 1.2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "1.5V input and 1.2V output voltages",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q04",
+   "name": "quiescent_current",
+   "value": 3,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "low current mode|low-current|0\\s*-\\s*500\\s*ua"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The measured quiescent current is as low as 3uA and 50uA for the 0-500uA and 5-15mA load current ranges",
+   "note": "Low current mode."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q05",
+   "name": "quiescent_current",
+   "value": 50,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "high current mode|high-current|5\\s*-\\s*15\\s*ma"
+   ],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "as low as 3uA and 50uA for the 0-500uA and 5-15mA load current ranges",
+   "note": "High current mode lower bound (abstract)."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q06",
+   "name": "quiescent_current",
+   "value": [
+    50,
+    110
+   ],
+   "unit": "uA",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "high current mode|high-current|5\\s*ma.{0,10}15\\s*ma"
+   ],
+   "acceptable_pages": [
+    2,
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the measured quiescent current varies between 50uA and 110uA, depending on the load current that ranges from 5mA to 15mA",
+   "note": "High current mode."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q07",
+   "name": "load_current",
+   "value": [
+    0,
+    500
+   ],
+   "unit": "uA",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "low current mode|low-current"
+   ],
+   "acceptable_pages": [
+    1,
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "During low current mode, the load current remains within the 0-500uA range",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q08",
+   "name": "load_current",
+   "value": [
+    5,
+    15
+   ],
+   "unit": "mA",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "high current mode|high-current"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "load current requirements, which can range from 5 to 15mA",
+   "note": "Maximum load 15 mA."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q09",
+   "name": "undershoot",
+   "value": 100,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\s*to\\s*15\\s*ma|80\\s*ns"
+   ],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "An undershoot voltage of 100mV is observed when the load current switches from 0 to 15mA within 80ns",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q10",
+   "name": "overshoot",
+   "value": 60,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\s*to\\s*15\\s*ma|80\\s*ns"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "undershoot and overshoot voltages of 100mV and 60mV were observed",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q11",
+   "name": "settling_time",
+   "value": 500,
+   "unit": "ns",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The output voltage settles in less than 500ns during the transition from low to high current mode.",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q12",
+   "name": "response_time",
+   "value": 1.07,
+   "unit": "ns",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a low measured response time of 1.07ns",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q13",
+   "name": "current_efficiency",
+   "value": 99.98,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.001,
+   "evidence_quote": "with a maximum current efficiency of 99.98%",
+   "note": "Maximum value."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q14",
+   "name": "fom",
+   "value": 0.21,
+   "unit": "ps",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Our design achieved a low Figure-of-Merit of 0.21ps",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q15",
+   "name": "area",
+   "value": 0.165,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The active chip area is 0.165mm2",
+   "note": "Includes on-chip Cc and CLOAD."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q16",
+   "name": "compensation_capacitance",
+   "value": 40,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "on-chip compensation(CC = 40pF)",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q17",
+   "name": "load_capacitance",
+   "value": 160,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the load capacitors (CLOAD = 160pF)",
+   "note": "On-chip MIM load capacitor."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q18",
+   "name": "unity_gain_bandwidth",
+   "value": 4.5,
+   "unit": "MHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "low current mode|no load"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "unity-gain bandwidths of 4.5MHz and 165MHz for the low and high current modes",
+   "note": "Simulated loop UGB, low current mode."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q19",
+   "name": "unity_gain_bandwidth",
+   "value": 165,
+   "unit": "MHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "high current mode|15\\s*ma"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "unity-gain bandwidths of 4.5MHz and 165MHz",
+   "note": "High current mode."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q20",
+   "name": "psrr",
+   "value": 40,
+   "unit": "dB",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*khz"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the LDO can effectively attenuate supply noise by 40dB up to 10kHz",
+   "note": "Conclusion phrases it as 'less than 40dB up to 10kHz' (likely meaning -40 dB)."
+  },
+  {
+   "gold_id": "ldo_2310_18998_q21",
+   "name": "psrr",
+   "value": 32,
+   "unit": "dB",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*mhz"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The regulator achieves over 32dB of suppression up to 10MHz in both low and high current modes",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_q22",
+   "name": "load_step_edge_time",
+   "value": 80,
+   "unit": "ns",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "with the rising and falling edge times of 80ns",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2310_18998_qa23",
+   "name": "dropout_voltage",
+   "value": 300,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Dropout (mV) 300",
+   "note": "Table I (image), This Work column."
+  },
+  {
+   "gold_id": "ldo_2310_18998_qa24",
+   "name": "psrr",
+   "value": -43,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*khz"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "PSR @(frequency) -43dB @(10kHz)",
+   "note": "Table I (image) This Work; printed as -43dB."
+  },
+  {
+   "gold_id": "ldo_2310_18998_qa25",
+   "name": "psrr",
+   "value": -38,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*mhz"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "PSR @(frequency) -38dB @(1MHz)",
+   "note": "Table I (image) This Work; printed as -38dB."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ldo_2310_18998_t01",
+   "value": "measured load transient with on-chip load stepping 0 to 15 mA (80 ns edges) during mode switching, VIN = 1.5 V, VOUT = 1.2 V",
+   "keywords": [
+    "transient",
+    "15 ma",
+    "mode"
+   ],
+   "acceptable_pages": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "gold_id": "ldo_2310_18998_t02",
+   "value": "measured PSR from 1 kHz to 10 MHz at different load currents",
+   "keywords": [
+    "psr",
+    "1 khz",
+    "10 mhz"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "ldo_2310_18998_t03",
+   "value": "simulated loop gain/phase of Loop 1 and Loop 2 at no load and 15 mA load",
+   "keywords": [
+    "loop",
+    "no load",
+    "15 ma"
+   ],
+   "acceptable_pages": [
+    2,
+    3
+   ]
+  },
+  {
+   "gold_id": "ldo_2310_18998_t04",
+   "value": "measured quiescent current versus load for dual-range vs conventional architecture",
+   "keywords": [
+    "quiescent",
+    "dual-range"
+   ],
+   "acceptable_pages": [
+    4
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ldo_2310_18998_v01",
+   "value": "compensation capacitor Cc",
+   "keywords": [
+    "compensation",
+    "cc"
+   ]
+  },
+  {
+   "gold_id": "ldo_2310_18998_v02",
+   "value": "on-chip load capacitor CLOAD",
+   "keywords": [
+    "cload",
+    "load capacitor"
+   ]
+  },
+  {
+   "gold_id": "ldo_2310_18998_v03",
+   "value": "buffer current ratio I1:I2 (1:4)",
+   "keywords": [
+    "i1",
+    "i2",
+    "ratio"
+   ]
+  },
+  {
+   "gold_id": "ldo_2310_18998_v04",
+   "value": "bias voltage VB / reference current IREF and mode-enable VEN",
+   "keywords": [
+    "bias",
+    "iref"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ldo_2310_18998_o01",
+   "value": "Reduce quiescent power for biomedical systems with dual low/high load-current ranges while enabling rapid switching between the modes.",
+   "keywords": [
+    "power",
+    "dual",
+    "switch"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "input_voltage": "stated",
+  "output_voltage": "stated",
+  "dropout_voltage": "stated",
+  "load_current": "stated",
+  "quiescent_current": "stated",
+  "psrr": "stated",
+  "load_capacitance": "stated",
+  "undershoot": "stated",
+  "settling_time": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "Table I is an image and was checked directly: it explicitly gives 300-mV dropout and -43/-38-dB PSR at 10 kHz/1 MHz. These already-existing image-derived quantities are retained. Two modes give separate quiescent-current/load-range entries; the abstract gives 50 uA for high mode while the body gives 50-110 uA. PSR wording is inconsistent ('attenuate by 40dB' vs 'less than 40dB'). UGBs are simulation; all other performance values are measured. The 42 uA figure on page 4 is a conventional-architecture comparison and is excluded. design_assets marked stated only because the foundry process (TSMC 65 nm LP) is named; no PDK files are provided. No explicit numeric targets.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 51
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

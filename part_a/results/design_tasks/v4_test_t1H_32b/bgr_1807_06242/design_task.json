@@ -1,0 +1,367 @@
+{
+  "schema_version": "2.0",
+  "task_id": "bgr_1807_06242",
+  "source": {
+    "paper_id": "bgr_1807_06242",
+    "title": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ °C over -260~125 °C Temperature Range and -50 dB PSRR",
+    "pdf_sha256": "7421deb6f2a28154cd913f6364ba6f7057f3e9b4e9376b176691a4b8fc4ec62d",
+    "pages_processed": 5
+  },
+  "circuit_type": {
+    "family": "bandgap",
+    "value": "Op-amp-less Bandgap Reference",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_0",
+        "page": 1,
+        "section": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR",
+        "ref_label": null,
+        "quote": "A High-Order Compensated Op-amp-less Bandgap Reference"
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "High-Order Compensated Op-amp-less Bandgap Reference with improved temperature stability and PSRR",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_0",
+        "page": 1,
+        "section": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR",
+        "ref_label": null,
+        "quote": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR"
+      }
+    ]
+  },
+  "topology_ref": null,
+  "objectives": [],
+  "constraints": [
+    {
+      "id": "q3",
+      "name": "process_node",
+      "operator": "=",
+      "value": 0.18,
+      "unit": "μm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_106",
+          "page": 2,
+          "section": "III. TEMPERATURE DEPENDENCE OF BETA",
+          "ref_label": null,
+          "quote": "To demonstrate BJT and HBT's β temperature  dependence characteristics,  two  types  of  BGRs,  Si  based  BJT  and  SiGe based HBT, were built, simulated and tested on a 0.18 μ m SiGe BiCMOS process"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "Measured output and TC results over -260~125°C",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_1",
+          "page": 1,
+          "section": "II. LIMITATION OF FIRST ORDER COMPENSATION",
+          "ref_label": "Fig. 2",
+          "quote": "Fig. 2. Measured output and TC results of the first order BJT BGR."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "Simulated mobility vs. temperature for different doping levels",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_2",
+          "page": 2,
+          "section": "II. LIMITATION OF FIRST ORDER COMPENSATION",
+          "ref_label": "Fig. 3",
+          "quote": "Fig. 3. Simulated mobility vs. temperature for different doping levels."
+        }
+      ]
+    },
+    {
+      "id": "tc3",
+      "field": "test_condition",
+      "value": "Si BJT current gain β versus 1/temperature",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_3",
+          "page": 3,
+          "section": "III. TEMPERATURE DEPENDENCE OF BETA",
+          "ref_label": "Fig. 4",
+          "quote": "Fig. 4. Si BJT current gain β versus 1/temperature."
+        }
+      ]
+    },
+    {
+      "id": "tc4",
+      "field": "test_condition",
+      "value": "SiGe HBT current gain β versus 1/temperature",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_4",
+          "page": 3,
+          "section": "III. TEMPERATURE DEPENDENCE OF BETA",
+          "ref_label": "Fig. 5",
+          "quote": "Fig. 5. SiGe HBT current gain β versus 1/temperature."
+        }
+      ]
+    },
+    {
+      "id": "tc5",
+      "field": "test_condition",
+      "value": "Measured SiGe HBT based BGR output and TC curves",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_9",
+          "page": 4,
+          "section": "VI. MEASUREMENT RESULTS",
+          "ref_label": "Fig. 10",
+          "quote": "Fig. 10. Measured SiGe HBT based BGR output and TC curves."
+        }
+      ]
+    },
+    {
+      "id": "tc6",
+      "field": "test_condition",
+      "value": "Measured SiGe HBT based BGR output PSRR",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_10",
+          "page": 4,
+          "section": "VI. MEASUREMENT RESULTS",
+          "ref_label": "Fig. 11",
+          "quote": "Fig. 11 Measured SiGe HBT based BGR output PSRR."
+        }
+      ]
+    },
+    {
+      "id": "tc7",
+      "field": "test_condition",
+      "value": "Die photo of three different BGR circuits",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_11",
+          "page": 5,
+          "section": "VI. MEASUREMENT RESULTS",
+          "ref_label": "Fig. 12",
+          "quote": "Fig. 12. Die photo of three different BGR circuits implemented for comparison."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "Transistor sizes (e.g., Q1, Q2, etc.)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_56",
+          "page": 1,
+          "section": "II. LIMITATION OF FIRST ORDER COMPENSATION",
+          "ref_label": null,
+          "quote": "The two transistor sizes in the circuit have a ratio of c, which leads to a slight difference Δ V BE."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "Scaling factor λ",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_11",
+          "page": 1,
+          "section": "II. LIMITATION OF FIRST ORDER COMPENSATION",
+          "ref_label": null,
+          "quote": "λ is a scaling factor for optimizing the compensation."
+        }
+      ]
+    }
+  ],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q1",
+        "name": "psrr",
+        "operator": "=",
+        "value": -50,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_2",
+            "page": 1,
+            "section": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR",
+            "ref_label": null,
+            "quote": "With the proposed PSRR improvement technique, the BGR reaches PSRR of -50dB at 1MHz, and -38dB at 1GHz, respectively."
+          }
+        ],
+        "source_name": "psrr_at_1mhz",
+        "normalization": [
+          "name psrr_at_1mhz normalised to psrr"
+        ]
+      },
+      {
+        "id": "q2",
+        "name": "psrr",
+        "operator": "=",
+        "value": -38,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_2",
+            "page": 1,
+            "section": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR",
+            "ref_label": null,
+            "quote": "With the proposed PSRR improvement technique, the BGR reaches PSRR of -50dB at 1MHz, and -38dB at 1GHz, respectively."
+          }
+        ],
+        "source_name": "psrr_at_1ghz",
+        "normalization": [
+          "name psrr_at_1ghz normalised to psrr"
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "psrr",
+        "operator": "=",
+        "value": -64,
+        "unit": "dB",
+        "conditions": "3.0 volt supply voltage at 1 MHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_269",
+            "page": 4,
+            "section": "VI. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "the power supply rejection ratios are -64 dB under 3.0 volt supply voltage at 1 MHz"
+          }
+        ],
+        "source_name": "psrr_at_1_mhz",
+        "normalization": [
+          "name psrr_at_1_mhz normalised to psrr"
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "phase_noise",
+        "operator": "=",
+        "value": -64,
+        "unit": "dB",
+        "conditions": "at 1 MHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_297",
+            "page": 5,
+            "section": "VI. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "PSRR are -64 dB under 3.0 volt supply voltage."
+          }
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": [
+      {
+        "id": "q5",
+        "name": "psrr",
+        "operator": ">",
+        "value": 15,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_269",
+            "page": 4,
+            "section": "VI. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "This work also adds a very simple circuit to 2 nd order HBT BGR that improves the performance of PSRR by more than 15 dB compared with the other two BGRs"
+          }
+        ],
+        "source_name": "psrr_improvement",
+        "normalization": [
+          "name psrr_improvement normalised to psrr"
+        ]
+      }
+    ]
+  },
+  "missing_information": [
+    {
+      "item": "supply_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of supply_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "output_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of output_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "temperature_coefficient",
+      "status": "not_stated",
+      "note": "No supported statement of temperature_coefficient was extracted from the processed pages."
+    },
+    {
+      "item": "power_consumption",
+      "status": "not_stated",
+      "note": "No supported statement of power_consumption was extracted from the processed pages."
+    },
+    {
+      "item": "topology_ref",
+      "status": "not_stated",
+      "note": "No topology statement with evidence."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "66fa52423909e283d4f888377cdd45253aa1884b77472d1dac660fe695c13a75",
+    "generated_at": "2026-12-16T03:07:55+00:00",
+    "stage_c": "v2"
+  }
+}

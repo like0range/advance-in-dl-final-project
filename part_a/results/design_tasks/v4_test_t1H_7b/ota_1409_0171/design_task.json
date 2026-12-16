@@ -1,0 +1,410 @@
+{
+  "schema_version": "2.0",
+  "task_id": "ota_1409_0171",
+  "source": {
+    "paper_id": "ota_1409_0171",
+    "title": "OTA based 200 GΩ resistance on 700 μm2 in 180 nm CMOS for neuromorphic applications",
+    "pdf_sha256": "9bc2879897b4c251d847a06a40027dc38011c9484aee9fe39af21257e57360d8",
+    "pages_processed": 8
+  },
+  "circuit_type": {
+    "family": "ota",
+    "value": "Operational Transconductance Amplifier (OTA)",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_162",
+        "page": 6,
+        "section": "5. Conclusion",
+        "ref_label": null,
+        "quote": "This paper presents an OTA with a very low transconductance and small footprint for use in highly-integrated neuromorphic circuits."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "Low-power four-stage OTA for a wide load-capacitance range",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_26",
+        "page": 2,
+        "section": "2. Circuit",
+        "ref_label": null,
+        "quote": "The design target for the low transconductance OTA can be summarized as follows: the OTA has to exhibit a wide voltage swing at input and output, thus allowing a large voltage range for the neuron state variables and memristor drive waveforms."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "Folded-cascode input stage with single Miller capacitor and feed-forward stage",
+    "figure": "Fig. 1",
+    "figure_source_id": "d_pictures_0",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_27",
+        "page": 2,
+        "section": "2. Circuit",
+        "ref_label": null,
+        "quote": "A combination of three techniques is used to achieve very low transconductance in a compact area: current splitting, source degeneration and current downscaling via extremely sized current mirrors. Figure 1 shows the resulting OTA."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q3",
+      "name": "bias_current",
+      "operator": "=",
+      "value": 10,
+      "unit": "µA",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_31",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "the circuit was designed to operate from I bias = 1 µA to I bias = 10 µA"
+        }
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "High PSRR at high frequency",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_64",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "The presented OTA circuit was fabricated in a 180 nm CMOS process using 1.8 V supply voltage and 1.8 V core (i.e. digital) transistors."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "transconductance",
+      "operator": "=",
+      "value": 5,
+      "unit": "pS",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "Abstract",
+          "ref_label": null,
+          "quote": "We present a silicon verified operational transconductance amplifier that achieves a g m of 5 pS in only 700 µm 2"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "circuit_area",
+      "operator": "=",
+      "value": 700,
+      "unit": "µm^2",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "Abstract",
+          "ref_label": null,
+          "quote": "We present a silicon verified operational transconductance amplifier that achieves a g m of 5 pS in only 700 µm 2"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q4",
+      "name": "transconductance_range",
+      "operator": "=",
+      "value": [
+        5,
+        50
+      ],
+      "unit": "pS",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_31",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "The combination of this I bias -range plus the selectable current mirror allows a range of (nominal) 5 to 50 pS for the overall transconductance g m,total"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ],
+      "review_flags": [
+        "interval_operator_needs_review"
+      ]
+    },
+    {
+      "id": "q5",
+      "name": "area",
+      "operator": "=",
+      "value": 700,
+      "unit": "µm^2",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_34",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "A layout was carried out with 0 5 . × 0 5 . µm 2 unity transistors, resulting in an overall chip area of 700 µm 2"
+        }
+      ],
+      "source_name": "chip_area",
+      "normalization": [
+        "name chip_area normalised to area"
+      ]
+    },
+    {
+      "id": "q7",
+      "name": "gm_total",
+      "operator": "=",
+      "value": 5,
+      "unit": "pS",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_64",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "All measurements in this paper have been carried out at an I bias setting of 1 µ A and N CScale = 1 900 , i.e. for a nominal g m,total of 5 pS."
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "name": "load_capacitance",
+      "operator": "=",
+      "value": 250,
+      "unit": "fF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_116",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "In this case the load capacitance is about 250 fF. With a gm of 5 pS as mentioned before time constants on the order of 50 ms can be achieved."
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "name": "area_additional",
+      "operator": "=",
+      "value": 130,
+      "unit": "µm^2",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_154",
+          "page": 5,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "OTA discussed here, adding it would result in additional area of ca. 130 µm 2"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "name": "process_node",
+      "operator": "=",
+      "value": 0.18,
+      "unit": "µm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_171",
+          "page": 7,
+          "section": "References",
+          "ref_label": null,
+          "quote": "[1] C.-J. Chou, B.-J. Kuo, L.-G. Chen, P.-Y. Hsiao, T.-H. Lin, A 1-V low-noise readout front-end for biomedical applications in 0.18-um CMOS, in: 2010 International Symposium on VLSI Design Automation and Test (VLSI-DAT), 2010, pp. 295 -298. doi:10.1109/VDAT.2010.5496747 ."
+        }
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "Load transient from 50 uA to 4 mA",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_120",
+          "page": 5,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "The measured output noise of the OTA is 950 µV RMS in a frequency band of 1 Hz to 1 kHz."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "bias current",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_31",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "The circuit was designed to operate from I bias = 1 µA to I bias = 10 µA ."
+        }
+      ]
+    }
+  ],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q6",
+        "name": "flicker_noise_rms",
+        "operator": "=",
+        "value": 950,
+        "unit": "µV",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_43",
+            "page": 3,
+            "section": "3. Noise",
+            "ref_label": null,
+            "quote": "The resulting spectrum is shown in Fig. 3, exhibiting a clear 1/f characteristic. This confirms that flicker noise is indeed the dominant noise contribution. From the spectrum, an RMS output noise amplitude of 950 µV was calculated for the OTA, which agrees well with the noise simulation at 353 K."
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "output_noise_rms",
+        "operator": "=",
+        "value": 950,
+        "unit": "µV",
+        "conditions": "frequency band of 1 Hz to 1 kHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_120",
+            "page": 5,
+            "section": "4. Results",
+            "ref_label": null,
+            "quote": "The measured output noise of the OTA is 950 µV RMS in a frequency band of 1 Hz to 1 kHz."
+          }
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": [
+      {
+        "id": "q11",
+        "name": "transconductance",
+        "operator": "=",
+        "value": 5,
+        "unit": "pS",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_162",
+            "page": 6,
+            "section": "5. Conclusion",
+            "ref_label": null,
+            "quote": "The combination of 5 pS transconductance and 700 µm 2 circuit area is unique in the literature"
+          }
+        ]
+      }
+    ]
+  },
+  "missing_information": [
+    {
+      "item": "supply_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of supply_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "dc_gain",
+      "status": "not_stated",
+      "note": "No supported statement of dc_gain was extracted from the processed pages."
+    },
+    {
+      "item": "unity_gain_bandwidth",
+      "status": "not_stated",
+      "note": "No supported statement of unity_gain_bandwidth was extracted from the processed pages."
+    },
+    {
+      "item": "phase_margin",
+      "status": "not_stated",
+      "note": "No supported statement of phase_margin was extracted from the processed pages."
+    },
+    {
+      "item": "slew_rate",
+      "status": "not_stated",
+      "note": "No supported statement of slew_rate was extracted from the processed pages."
+    },
+    {
+      "item": "power_consumption",
+      "status": "not_stated",
+      "note": "No supported statement of power_consumption was extracted from the processed pages."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "ec10c572978bfdf8ae888619a217ba938f1f23de454b5ff9a34a1978a3a6ec51",
+    "generated_at": "2026-12-16T02:56:10+00:00",
+    "stage_c": "v2"
+  }
+}

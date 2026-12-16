@@ -1,0 +1,590 @@
+{
+ "paper_id": "osc_tcsi2023_3261182",
+ "family": "oscillator",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-10; no pipeline output seen",
+ "pages_considered": 10,
+ "circuit_type": {
+  "family": "oscillator",
+  "value": "temperature-compensated on-chip RC relaxation oscillator",
+  "acceptable_pages": [
+   1,
+   2,
+   3
+  ]
+ },
+ "function": {
+  "value": "Generates an ultra-low-power, temperature-stable ~20 kHz on-chip clock for wake-up/synchronization of IoT devices, replacing a crystal oscillator.",
+  "keywords": [
+   "clock",
+   "ultra-low power",
+   "iot"
+  ]
+ },
+ "topology": {
+  "value": "Two-phase RC relaxation oscillator: PTAT current source charges two 2 pF MIM capacitors and biases a split polysilicon resistor generating VP1/VP2; always-on low-power comparators (trip at 2/3 VP1) enable offset-corrected high-power comparators (offset correction every 4 cycles via storage capacitor in negative feedback), whose PTAT-biased sub-threshold delay with an n-MOS capacitor load cancels RC temperature drift; SR latch output; negative-voltage charge pump and level shifters reduce switch leakage.",
+  "keywords": [
+   "relaxation",
+   "comparator",
+   "offset"
+  ],
+  "figure": "Fig. 2",
+  "acceptable_pages": [
+   3,
+   4
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "operating_frequency",
+  "power_consumption",
+  "temperature_coefficient",
+  "temperature_range",
+  "frequency_stability",
+  "area",
+  "line_sensitivity",
+  "jitter",
+  "frequency_variation_sigma",
+  "tuning_range",
+  "timing_capacitance",
+  "timing_resistance"
+ ],
+ "quantities": [
+  {
+   "gold_id": "osc_tcsi2023_3261182_q01",
+   "name": "process_node",
+   "value": 130,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q02",
+   "name": "supply_voltage",
+   "value": 1,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q03",
+   "name": "operating_frequency",
+   "value": 20,
+   "unit": "kHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q04",
+   "name": "power_consumption",
+   "value": 254,
+   "unit": "nW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "low"
+   ],
+   "acceptable_pages": [
+    1,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q05",
+   "name": "power_consumption",
+   "value": 345,
+   "unit": "nW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "high"
+   ],
+   "acceptable_pages": [
+    1,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q06",
+   "name": "temperature_coefficient",
+   "value": 21,
+   "unit": "ppm/°C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "min|best|low"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q07",
+   "name": "temperature_coefficient",
+   "value": 49,
+   "unit": "ppm/°C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "max|worst"
+   ],
+   "acceptable_pages": [
+    2,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q08",
+   "name": "temperature_coefficient",
+   "value": 13,
+   "unit": "ppm/°C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q09",
+   "name": "temperature_range",
+   "value": [
+    -20,
+    100
+   ],
+   "unit": "degC",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q10",
+   "name": "frequency_stability",
+   "value": 10,
+   "unit": "ppm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "high|1\\s*s"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q11",
+   "name": "frequency_stability",
+   "value": 300,
+   "unit": "ppm",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "low"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q12",
+   "name": "area",
+   "value": 0.13,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10
+   ],
+   "relative_tolerance": 0.03,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q13",
+   "name": "line_sensitivity",
+   "value": 5.5,
+   "unit": "%/V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q14",
+   "name": "supply_voltage",
+   "value": [
+    0.9,
+    1.3
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q15",
+   "name": "jitter",
+   "value": 390,
+   "unit": "ns",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "rms"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q16",
+   "name": "frequency_variation_sigma",
+   "value": 325,
+   "unit": "Hz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "σ|sigma|chip"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q17",
+   "name": "tuning_range",
+   "value": [
+    18.7,
+    21.7
+   ],
+   "unit": "kHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q18",
+   "name": "timing_capacitance",
+   "value": 2,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_q19",
+   "name": "timing_resistance",
+   "value": 12.1,
+   "unit": "Mohm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "osc_tcsi2023_3261182_t01",
+   "value": "Frequency measured vs temperature from -20 C to 100 C on 4 chips, each calibrated once (high-power comparator bias) before the sweep.",
+   "keywords": [
+    "4 chips",
+    "-20",
+    "100"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_t02",
+   "value": "Supply swept 0.9 V to 1.3 V at the lowest power setting; chip-to-chip variation on 9 chips at room temperature with R = 12.1 MOhm.",
+   "keywords": [
+    "0.9 v",
+    "1.3 v",
+    "9 chips"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_t03",
+   "value": "Allan deviation measured at nominal frequency in low and high power modes; jitter from eye diagram; output via 1.6 V I/O buffers.",
+   "keywords": [
+    "allan",
+    "jitter"
+   ],
+   "acceptable_pages": [
+    9,
+    10
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "osc_tcsi2023_3261182_v01",
+   "value": "Timing capacitors C1, C2 = 2 pF and split resistor R (R/3, 2R/3; 3-bit trimmable)",
+   "keywords": [
+    "capacitor",
+    "resistor"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_v02",
+   "value": "PTAT current source with K = 8 and 5-bit programmable RCS (6.8 MOhm; 12 MOhm in low power mode)",
+   "keywords": [
+    "rcs",
+    "programmable"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_v03",
+   "value": "n-MOS temperature compensation capacitor CD loading the high-power comparator",
+   "keywords": [
+    "cd",
+    "n-mos capacitor"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_v04",
+   "value": "Trip-point ratio VP2 = 2/3 VP1 and offset-correction interval of 4 cycles",
+   "keywords": [
+    "2/3",
+    "4 cycles"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_v05",
+   "value": "Configurable bias current of the high-power comparators",
+   "keywords": [
+    "bias current"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "osc_tcsi2023_3261182_o01",
+   "value": "High temperature stability with ultra-low power for IoT clocks",
+   "keywords": [
+    "temperature stability",
+    "low power"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_o02",
+   "value": "Low supply sensitivity and high long-term (Allan) stability",
+   "keywords": [
+    "supply",
+    "long term"
+   ]
+  },
+  {
+   "gold_id": "osc_tcsi2023_3261182_o03",
+   "value": "Low design cost using nominal-Vth transistors and a single polysilicon resistor",
+   "keywords": [
+    "nominal",
+    "cost"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "temperature_coefficient": "stated",
+  "power_consumption": "stated",
+  "area": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 43
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

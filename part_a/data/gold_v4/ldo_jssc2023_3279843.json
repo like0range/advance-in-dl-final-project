@@ -1,0 +1,613 @@
+{
+ "paper_id": "ldo_jssc2023_3279843",
+ "family": "ldo",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-12; no pipeline output seen",
+ "pages_considered": 12,
+ "circuit_type": {
+  "family": "ldo",
+  "value": "output capacitor-less NMOS low-dropout regulator",
+  "acceptable_pages": [
+   1,
+   2,
+   9,
+   11,
+   12
+  ]
+ },
+ "function": {
+  "value": "Fully integrated output-capacitor-less NMOS LDO that regulates a 1 V supply from a 1.2 V input over a wide 0.1-300 mA load range with fast load-transient response, for SoC/IoT/mobile power management.",
+  "keywords": [
+   "regulat",
+   "capacitor-less",
+   "transient"
+  ]
+ },
+ "topology": {
+  "value": "Dual-loop (high-gain main loop through error amplifier and Amp2, wide-BW subloop bypassing the EA) NMOS LDO with wide-range adaptive-gain nested Miller compensation (variable-gain Amp3 driven by a load-current sensor, null resistor RZ1) and a supersource follower driving the NMOS pass transistor with pre-emphasis inverse (PI) biasing; gate driven from a higher VDD (external or on-chip charge pump).",
+  "keywords": [
+   "nested miller",
+   "dual-loop",
+   "supersource follower"
+  ],
+  "figure": "Fig. 13",
+  "acceptable_pages": [
+   3,
+   4,
+   7,
+   8
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "output_voltage",
+  "load_current",
+  "phase_margin",
+  "unity_gain_bandwidth",
+  "load_capacitance",
+  "compensation_capacitance",
+  "area",
+  "quiescent_current",
+  "psrr",
+  "undershoot",
+  "overshoot",
+  "load_step",
+  "edge_time",
+  "settling_time",
+  "load_regulation",
+  "fom",
+  "dc_gain"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ldo_jssc2023_3279843_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q02",
+   "name": "supply_voltage",
+   "value": 1.2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q03",
+   "name": "output_voltage",
+   "value": 1.0,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q04",
+   "name": "load_current",
+   "value": [
+    0.1,
+    300
+   ],
+   "unit": "mA",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q05",
+   "name": "phase_margin",
+   "value": 60,
+   "unit": "deg",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">=",
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q06",
+   "name": "unity_gain_bandwidth",
+   "value": 17.5,
+   "unit": "MHz",
+   "operator": "<=",
+   "accepted_operators": [
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q07",
+   "name": "load_capacitance",
+   "value": 100,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q08",
+   "name": "compensation_capacitance",
+   "value": 6.3,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q09",
+   "name": "area",
+   "value": 0.185,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q10",
+   "name": "quiescent_current",
+   "value": 87,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q11",
+   "name": "psrr",
+   "value": -52,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*k"
+   ],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q12",
+   "name": "undershoot",
+   "value": 48,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "(299|300)"
+   ],
+   "acceptable_pages": [
+    1,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q13",
+   "name": "overshoot",
+   "value": 59,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "(299|300)"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q14",
+   "name": "load_step",
+   "value": 299,
+   "unit": "mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q15",
+   "name": "edge_time",
+   "value": 100,
+   "unit": "ns",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q16",
+   "name": "settling_time",
+   "value": 0.48,
+   "unit": "us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q17",
+   "name": "load_regulation",
+   "value": 0.01,
+   "unit": "mV/mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q18",
+   "name": "fom",
+   "value": 1.72,
+   "unit": "ps",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_q19",
+   "name": "dc_gain",
+   "value": [
+    75,
+    86
+   ],
+   "unit": "dB",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ldo_jssc2023_3279843_t01",
+   "value": "Load transient measured with ILOAD stepping between 1 and 300 mA (and between 0.1 and 100 mA) with 100 ns edge time at VIN = 1.2 V, VOUT = 1 V.",
+   "keywords": [
+    "load transient",
+    "100 ns",
+    "300 ma"
+   ],
+   "acceptable_pages": [
+    9,
+    10
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_t02",
+   "value": "Line transient with VIN stepping between 1.2 and 1.4 V (1 us edge) at ILOAD = 100 mA.",
+   "keywords": [
+    "line transient",
+    "1.4 v"
+   ],
+   "acceptable_pages": [
+    10
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_t03",
+   "value": "PSR measured by injecting ac ripple onto VIN through a bias tee at ILOAD of 1, 10 and 100 mA.",
+   "keywords": [
+    "bias tee",
+    "psr",
+    "ripple"
+   ],
+   "acceptable_pages": [
+    10,
+    11
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_t04",
+   "value": "Stability simulated across TT/SS/FF corners and 20-80 C temperature (PVT).",
+   "keywords": [
+    "corner",
+    "temperature"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ldo_jssc2023_3279843_v01",
+   "value": "Compensation capacitors CO1 = 4 pF, CC1 = 0.3 pF, CC2 = 2 pF (total 6.3 pF)",
+   "keywords": [
+    "cc1",
+    "compensation"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_v02",
+   "value": "Null resistor RZ1 set equal to 1/gm3 to remove the RHP zero; CC3 and RZ2 in the SSF inner loop",
+   "keywords": [
+    "null resistor",
+    "rz1"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_v03",
+   "value": "Variable gain AV3 of Amp3 set by the gm6/gm9 ratio (W/L and drain currents of M6, M9), driven by the current sensor MS",
+   "keywords": [
+    "av3",
+    "gm9"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_v04",
+   "value": "On-chip load capacitor CL = 100 pF chosen as tradeoff between transient response and area",
+   "keywords": [
+    "load capacitor",
+    "cl"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_v05",
+   "value": "Low-pass filters R1/C1 (Amp3 common-mode) and R2/C2 (PI current source)",
+   "keywords": [
+    "low-pass",
+    "r2"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ldo_jssc2023_3279843_o01",
+   "value": "Improve load-transient response by extending loop bandwidth and increasing slew rate at the NMOS pass-transistor gate",
+   "keywords": [
+    "transient",
+    "bandwidth",
+    "slew"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_o02",
+   "value": "Provide a wide load-current range while keeping sufficient phase margin at all load conditions",
+   "keywords": [
+    "wide",
+    "phase margin",
+    "load"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2023_3279843_o03",
+   "value": "Use only small on-chip compensation capacitors (output-capacitor-less, fully integrated)",
+   "keywords": [
+    "small",
+    "capacitor"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "input_voltage": "stated",
+  "output_voltage": "stated",
+  "dropout_voltage": "not_stated",
+  "load_current": "stated",
+  "quiescent_current": "stated",
+  "psrr": "stated",
+  "load_capacitance": "stated",
+  "undershoot": "stated",
+  "settling_time": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 48
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

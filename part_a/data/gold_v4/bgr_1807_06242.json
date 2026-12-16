@@ -1,0 +1,454 @@
+{
+ "paper_id": "bgr_1807_06242",
+ "family": "bandgap",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 5,
+ "circuit_type": {
+  "family": "bandgap",
+  "value": "op-amp-less high-order (beta) curvature-compensated SiGe HBT bandgap reference",
+  "acceptable_pages": [
+   1,
+   3,
+   4,
+   5
+  ]
+ },
+ "function": {
+  "value": "wide-temperature-range (-260 to 125 C) bandgap voltage reference with improved PSRR",
+  "keywords": [
+   "bandgap",
+   "reference",
+   "temperature"
+  ]
+ },
+ "topology": {
+  "value": "op-amp-less BJT/HBT bandgap with two PTAT current sources (Q3-Q6 pairs) exploiting the temperature dependence of current gain beta for curvature compensation, plus a supply-independent VBE/R6-based initial-current source replacing the start-up resistor for PSRR improvement",
+  "keywords": [
+   "op-amp-less",
+   "curvature compensation",
+   "current gain",
+   "ptat"
+  ],
+  "figure": "Fig. 8",
+  "acceptable_pages": [
+   3,
+   4
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "output_voltage",
+  "temperature_coefficient",
+  "temperature_range",
+  "psrr",
+  "psrr_improvement",
+  "power_consumption",
+  "quiescent_current",
+  "area"
+ ],
+ "quantities": [
+  {
+   "gold_id": "bgr_1807_06242_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "were built, simulated and tested on a 0.18um SiGe BiCMOS process",
+   "note": "Conflict: comparison Table II lists '0.13 um SiGe' for this work (p5)."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q02",
+   "name": "supply_voltage",
+   "value": 3.0,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "power supply rejection ratios are -64 dB under 3.0 volt supply voltage at 1 MHz",
+   "note": "Table I VCC = 3.0 V for all three BGRs."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q03",
+   "name": "supply_voltage",
+   "value": [
+    2.2,
+    5.0
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Supply voltage (V) ... 2.2~5.0",
+   "note": "Supply range from comparison Table II only."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q04",
+   "name": "output_voltage",
+   "value": 1.93,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Output voltage (V) ... 1.93",
+   "note": "Table II; Fig. 10 axis ~1.92-1.945 V."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q05",
+   "name": "temperature_coefficient",
+   "value": 23,
+   "unit": "ppm/C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\s*(~|-|to|–)\\s*70|commercial"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The average TC of the SiGe HBT BGR is measured as 23 and 39 ppm/ºC over the commercial (0 ~ 70 °C) and space (-260 ~ 125 °C) temperature ranges",
+   "note": "Average TC, untrimmed."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q06",
+   "name": "temperature_coefficient",
+   "value": 39,
+   "unit": "ppm/C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "-?260\\s*(~|-|to|–)\\s*125|space"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "39 ppm/ºC over -260~125 ºC",
+   "note": "Average TC, untrimmed."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q07",
+   "name": "temperature_range",
+   "value": [
+    -260,
+    125
+   ],
+   "unit": "C",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "space (-260~125°C) temperature ranges",
+   "note": ""
+  },
+  {
+   "gold_id": "bgr_1807_06242_q08",
+   "name": "psrr",
+   "value": -64,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*mhz"
+   ],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "2nd order HBT BGR measurement results show that the power supply rejection ratios are -64 dB under 3.0 volt supply voltage at 1 MHz",
+   "note": "Main second-order HBT BGR at 3.0 V; text on p4 and Table I on p5 give -64 dB at 1 MHz. The conflicting abstract value belongs to the first-order BJT variant and is excluded from v4."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q09",
+   "name": "psrr",
+   "value": -42,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*ghz"
+   ],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "and -42 dB at 1 GHz, respectively",
+   "note": "Main second-order HBT BGR: text on p4 and Table I on p5 give -42 dB at 1 GHz. The conflicting abstract value belongs to the first-order BJT variant and is excluded from v4."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q12",
+   "name": "psrr_improvement",
+   "value": 15,
+   "unit": "dB",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "improves the performance of PSRR by more than 15 dB compared with the other two BGRs",
+   "note": "Conclusion claims >30 dB (theoretical/simulated current-level improvement, p4-5)."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q13",
+   "name": "power_consumption",
+   "value": 0.3,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "2nd HBT 3.0 ... 0.3 70x80",
+   "note": "Table I / Table II."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q14",
+   "name": "quiescent_current",
+   "value": 94,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "average"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Each of them consumes 70x65 um2 on-chip area and 94 uA average current",
+   "note": "Stated for each of the three BGRs."
+  },
+  {
+   "gold_id": "bgr_1807_06242_q15",
+   "name": "area",
+   "value": 0.006,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Area (mm2) ... 0.006",
+   "note": "Table II. Inconsistent with text '70x65 um2' (p4, 0.00455 mm2) and Table I '70x80' um2 (0.0056 mm2) for the HBT BGR."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "bgr_1807_06242_t01",
+   "value": "measured VREF and TC versus temperature from about 13 K to 398 K (-260 to 125 C), averaged over 0-70 C and -260-125 C",
+   "keywords": [
+    "temperature",
+    "-260",
+    "125"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "gold_id": "bgr_1807_06242_t02",
+   "value": "measured PSRR versus frequency (10 kHz to 10 GHz) at 3.0 V supply, reported at 1 MHz and 1 GHz",
+   "keywords": [
+    "psrr",
+    "1 mhz",
+    "1 ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "gold_id": "bgr_1807_06242_t03",
+   "value": "simulated BGR currents I1, I2, Iini versus supply voltage (0-5 V)",
+   "keywords": [
+    "supply",
+    "currents"
+   ],
+   "acceptable_pages": [
+    4
+   ]
+  },
+  {
+   "gold_id": "bgr_1807_06242_t04",
+   "value": "measurements without trimming",
+   "keywords": [
+    "without trimming"
+   ],
+   "acceptable_pages": [
+    5
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "bgr_1807_06242_v01",
+   "value": "ratio of PTAT current sources I1 and I2 (lambda1, lambda2)",
+   "keywords": [
+    "current",
+    "ratio"
+   ]
+  },
+  {
+   "gold_id": "bgr_1807_06242_v02",
+   "value": "ratio of transistors M1 and M2 (tunes beta influence / inflection points)",
+   "keywords": [
+    "m1",
+    "m2",
+    "ratio"
+   ]
+  },
+  {
+   "gold_id": "bgr_1807_06242_v03",
+   "value": "BJT size ratio c",
+   "keywords": [
+    "ratio of c",
+    "sizes"
+   ]
+  },
+  {
+   "gold_id": "bgr_1807_06242_v04",
+   "value": "resistor R6 and mirror ratio M3:M4 of supply-independent initial current source",
+   "keywords": [
+    "r6",
+    "m3",
+    "m4"
+   ]
+  },
+  {
+   "gold_id": "bgr_1807_06242_v05",
+   "value": "device type (Si BJT vs SiGe HBT, different delta-Eg and beta)",
+   "keywords": [
+    "hbt",
+    "bjt"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "bgr_1807_06242_o01",
+   "value": "Improve temperature stability over a wide operating range and improve PSRR without using op-amps.",
+   "keywords": [
+    "temperature",
+    "psrr"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "output_voltage": "stated",
+  "temperature_coefficient": "stated",
+  "psrr": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "Paper implements three BGRs (1st-order BJT, 2nd-order Si BJT, 2nd-order SiGe HBT); the main proposed circuit is taken as the 2nd-order SiGe HBT BGR with PSRR improvement (Fig. 8), whose values are recorded. Si BJT 2nd-order results (63/133 ppm/C, -52/-43 dB) are not entered. Major internal inconsistencies: abstract/title PSRR -50 dB @1 MHz and -38 dB @1 GHz match the 1st-order BJT row of Table I, whereas text and Table I give -64/-42 dB for the HBT BGR (the HBT values are retained; the conflicting first-order BJT values are excluded from v4); process 0.18 um (text) vs 0.13 um (Table II); area 70x65 um2 (text) vs 70x80 um2 (Table I) vs 0.006 mm2 (Table II). Table I text layer is badly scrambled. Foundry data mentioned but no PDK named; design_assets not_stated. No explicit numeric design requirements; qualitative wide-temperature and improved-PSRR objectives are stated and recorded in v4.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 36
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

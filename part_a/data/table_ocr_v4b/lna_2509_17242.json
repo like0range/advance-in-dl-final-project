@@ -1,0 +1,219 @@
+{
+  "paper_id": "lna_2509_17242",
+  "version": "table_ocr_v4.3",
+  "pdf": "data/papers_v2/lna_2509_17242.pdf",
+  "pdf_sha256": "5b6e1aa1547a082f5337161015a32718d315359a41346c8df2086f2a17f26697",
+  "evidence": "data/prepared_v2/lna_2509_17242/structured.json",
+  "evidence_sha256": "250a955c87fbb0b55068312823404e06bd6dbef874beaa1192e7eef93be09f8f",
+  "ocr": {
+    "engine": "easyocr",
+    "lang": "en",
+    "min_conf": 0.2,
+    "zoom": 3.0
+  },
+  "seconds": 1.7,
+  "prepared_at": "2026-12-13T02:22:37+00:00",
+  "tables": [
+    {
+      "source_id": "pdf_p3_t0",
+      "page": 3,
+      "ref_label": "TABLE I",
+      "section": null,
+      "caption": "TABLE I SUMMARY AND COMPARISON WITH OTHER ROOM-TEMPERATURE PHEMT LNAS FOR RADIO ASTRONOMY. LNA",
+      "image_path": "data/table_ocr_v4b/crops/lna_2509_17242/pdf_p3_t0.png",
+      "ocr_rows": [
+        [
+          {
+            "x0": 266.0,
+            "x1": 370.0,
+            "text": "Measured Rn"
+          },
+          {
+            "x0": 860.0,
+            "x1": 1620.0,
+            "text": "SUMMARY AND COMPARISON WITH OTHER ROOM-TEMPERATURE PHEMT"
+          }
+        ],
+        [
+          {
+            "x0": 267.0,
+            "x1": 367.0,
+            "text": "Simulated Rn"
+          },
+          {
+            "x0": 1074.0,
+            "x1": 1402.0,
+            "text": "LNAs FOR RADIO ASTRONOMY"
+          }
+        ],
+        [
+          {
+            "x0": 488.0,
+            "x1": 524.0,
+            "text": "105"
+          }
+        ],
+        [
+          {
+            "x0": 115.0,
+            "x1": 131.0,
+            "text": "8"
+          },
+          {
+            "x0": 632.0,
+            "x1": 670.0,
+            "text": "ZopA"
+          },
+          {
+            "x0": 635.0,
+            "x1": 749.0,
+            "text": "ZLNA measured"
+          },
+          {
+            "x0": 671.0,
+            "x1": 747.0,
+            "text": "simulated"
+          },
+          {
+            "x0": 1074.0,
+            "x1": 1186.0,
+            "text": "This work"
+          },
+          {
+            "x0": 1272.0,
+            "x1": 1318.0,
+            "text": "[24]"
+          },
+          {
+            "x0": 1396.0,
+            "x1": 1432.0,
+            "text": "[9]"
+          },
+          {
+            "x0": 1520.0,
+            "x1": 1569.0,
+            "text": "[25]"
+          }
+        ]
+      ],
+      "ocr_repairs": [],
+      "status": "rejected",
+      "reason": "This-work column has no data cells",
+      "mode": "this_work",
+      "header_row": 3,
+      "column": [
+        910.5,
+        1229.0
+      ],
+      "rows": [],
+      "crop_pt": [
+        24.5,
+        201.5,
+        587.5,
+        241.9
+      ]
+    },
+    {
+      "source_id": "d_pictures_5",
+      "page": 3,
+      "ref_label": "Fig. 6",
+      "section": "III. MEASUREMENT RESULTS",
+      "caption": "Fig. 6. (a) T sys noise budget based on our LNA and CHORD T sys specifications [19]. (b) Measured T sys (preliminary results). Local RFI has been greyed out for readability.",
+      "image_path": "data/prepared_v2/lna_2509_17242/docling/d_pictures_5.png",
+      "ocr_rows": [
+        [
+          {
+            "x0": 329.0,
+            "x1": 389.0,
+            "text": "Limited by"
+          }
+        ],
+        [
+          {
+            "x0": 45.0,
+            "x1": 167.0,
+            "text": "Telescope Tys specification"
+          },
+          {
+            "x0": 329.0,
+            "x1": 379.0,
+            "text": "backend"
+          }
+        ],
+        [
+          {
+            "x0": 114.0,
+            "x1": 188.0,
+            "text": "Recever backeno"
+          },
+          {
+            "x0": 329.0,
+            "x1": 389.0,
+            "text": "bandwidth"
+          }
+        ],
+        [
+          {
+            "x0": 101.0,
+            "x1": 163.0,
+            "text": "Antenna feed"
+          }
+        ],
+        [
+          {
+            "x0": 82.0,
+            "x1": 140.0,
+            "text": "Gromnd noise"
+          },
+          {
+            "x0": 215.0,
+            "x1": 241.0,
+            "text": "540"
+          }
+        ],
+        [
+          {
+            "x0": 86.0,
+            "x1": 177.0,
+            "text": "LNA noise mismaich"
+          }
+        ],
+        [
+          {
+            "x0": 32.0,
+            "x1": 76.0,
+            "text": "Stknoise"
+          }
+        ],
+        [
+          {
+            "x0": 75.0,
+            "x1": 171.0,
+            "text": "Frequency (GHz)"
+          },
+          {
+            "x0": 275.0,
+            "x1": 359.0,
+            "text": "0 Frequengy _"
+          },
+          {
+            "x0": 355.0,
+            "x1": 391.0,
+            "text": "(GHz)"
+          }
+        ]
+      ],
+      "ocr_repairs": [],
+      "mode": "own_summary",
+      "rows": [
+        {
+          "row": 4,
+          "label": "Gromnd noise",
+          "cell": "540"
+        }
+      ],
+      "text_layer_share": 0.0,
+      "status": "accepted"
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+ "paper_id": "pa_2306_14668",
+ "family": "pa",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 10,
+ "circuit_type": {
+  "family": "pa",
+  "value": "dual-band 28/38-GHz mm-wave CMOS power amplifier",
+  "acceptable_pages": [
+   1,
+   5,
+   6
+  ]
+ },
+ "function": {
+  "value": "dual-band 28/38 GHz power amplifier with inter-band suppression for mm-wave 5G",
+  "keywords": [
+   "dual-band",
+   "power amplifier",
+   "28/38"
+  ]
+ },
+ "topology": {
+  "value": "four differential double-stacked class-AB power cells with neutralization, combined via four-path parallel-series transformer combiner using center-tapped transformers with a resonator for dual-band matching and inter-band suppression",
+  "keywords": [
+   "stacked",
+   "transformer",
+   "power combining"
+  ],
+  "figure": "Fig. 7",
+  "acceptable_pages": [
+   1,
+   5,
+   6
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "operating_frequency",
+  "saturated_output_power",
+  "p1db",
+  "power_added_efficiency",
+  "gain",
+  "inter_band_suppression",
+  "area",
+  "quiescent_current",
+  "gate_bias_voltage",
+  "stack_bias_voltage",
+  "s11",
+  "s22"
+ ],
+ "quantities": [
+  {
+   "gold_id": "pa_2306_14668_q01",
+   "name": "process_node",
+   "value": 22,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "fd-?soi"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    5,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The PA is designed using a 22-nm fully-depleted silicon-on-insulator (FD-SOI) CMOS process",
+   "note": "GlobalFoundries 22FDX."
+  },
+  {
+   "gold_id": "pa_2306_14668_q02",
+   "name": "supply_voltage",
+   "value": 1.6,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5,
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The PA is biased at the supply voltage of VDD = 1.6 V",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2306_14668_q03",
+   "name": "operating_frequency",
+   "value": 28,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [
+    "low(er)?\\s*(band|frequency)|28"
+   ],
+   "acceptable_pages": [
+    1,
+    3,
+    5,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The network is designed for the lower frequency of 28 GHz",
+   "note": "Lower band."
+  },
+  {
+   "gold_id": "pa_2306_14668_q04",
+   "name": "operating_frequency",
+   "value": 38,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [
+    "upper|high(er)?\\s*(band|frequency)|38"
+   ],
+   "acceptable_pages": [
+    1,
+    3,
+    5,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the upper frequency of 38 GHz",
+   "note": "Upper band."
+  },
+  {
+   "gold_id": "pa_2306_14668_q05",
+   "name": "saturated_output_power",
+   "value": 22.6,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "28\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The saturated output power Psat is 22.6 dBm at 28 GHz",
+   "note": "Post-layout simulation."
+  },
+  {
+   "gold_id": "pa_2306_14668_q06",
+   "name": "saturated_output_power",
+   "value": 22.0,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "38\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "and 22.0 dBm at 38 GHz",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2306_14668_q07",
+   "name": "p1db",
+   "value": 19.8,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "28\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "P1dB is 19.8/20.0 dBm at 28/38 GHz",
+   "note": "Output-referred P1dB."
+  },
+  {
+   "gold_id": "pa_2306_14668_q08",
+   "name": "p1db",
+   "value": 20.0,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "38\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "P1dB is 19.8/20.0 dBm at 28/38 GHz",
+   "note": "Output-referred P1dB."
+  },
+  {
+   "gold_id": "pa_2306_14668_q09",
+   "name": "power_added_efficiency",
+   "value": 33,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "28\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the maximum PAE reads 33/32% at 28/38 GHz",
+   "note": "Maximum PAE."
+  },
+  {
+   "gold_id": "pa_2306_14668_q10",
+   "name": "power_added_efficiency",
+   "value": 32,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "38\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the maximum PAE reads 33/32% at 28/38 GHz",
+   "note": "Maximum PAE."
+  },
+  {
+   "gold_id": "pa_2306_14668_q11",
+   "name": "gain",
+   "value": 16.0,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "28\\s*ghz"
+   ],
+   "acceptable_pages": [
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The small-signal gain is 16.0 dB at 28 GHz",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2306_14668_q12",
+   "name": "gain",
+   "value": 15.5,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "38\\s*ghz"
+   ],
+   "acceptable_pages": [
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "and 15.5 dB at 38 GHz",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2306_14668_q13",
+   "name": "inter_band_suppression",
+   "value": 6,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "33\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The inter-band suppression is 6 dB at 33 GHz",
+   "note": "Same 6 dB also reported for the stand-alone transformer network (p.7)."
+  },
+  {
+   "gold_id": "pa_2306_14668_q14",
+   "name": "area",
+   "value": 0.45,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the chip measures 0.5 mm × 0.9 mm",
+   "note": "Table I: 0.45 mm2 (layout, not fabricated)."
+  },
+  {
+   "gold_id": "pa_2306_14668_q15",
+   "name": "quiescent_current",
+   "value": 80,
+   "unit": "mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "quiescent|drain"
+   ],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The PA consumes 80 mA drain current in the quiescent condition",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2306_14668_q16",
+   "name": "gate_bias_voltage",
+   "value": 0.35,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the gate bias voltage of VG = 0.35 V for the input transistors",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2306_14668_q17",
+   "name": "stack_bias_voltage",
+   "value": 1.2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Vstack = 1.2 V for the stack devices",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2306_14668_q18",
+   "name": "s11",
+   "value": -10,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<="
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "both\\s*bands|input\\s*return"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The input return loss is higher than 10 dB is both bands",
+   "note": "Encoded from input return loss > 10 dB."
+  },
+  {
+   "gold_id": "pa_2306_14668_q19",
+   "name": "s22",
+   "value": -13,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "low(er)?\\s*band|28"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The output return loss is 13 dB at the lower and 8 dB at the higher band",
+   "note": "Output return loss 13 dB (lower band); 8 dB at higher band."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "pa_2306_14668_t01",
+   "value": "post-layout simulation using 22FDX PDK for active devices with full EM (EMX) simulation of passives",
+   "keywords": [
+    "post-layout",
+    "em",
+    "simulation"
+   ],
+   "acceptable_pages": [
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "gold_id": "pa_2306_14668_t02",
+   "value": "large-signal simulation sweeping input power at 28 GHz and 38 GHz (Psat, P1dB, PAE)",
+   "keywords": [
+    "large-signal",
+    "input power"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ]
+  },
+  {
+   "gold_id": "pa_2306_14668_t03",
+   "value": "small-signal S-parameter and stability K-factor simulation",
+   "keywords": [
+    "s-parameter",
+    "stability"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ]
+  },
+  {
+   "gold_id": "pa_2306_14668_t04",
+   "value": "load-pull and source-pull simulations of the power cell at 28 and 38 GHz",
+   "keywords": [
+    "load-pull"
+   ],
+   "acceptable_pages": [
+    5,
+    6
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "pa_2306_14668_v01",
+   "value": "center-tap resonator elements (Lts, Cts, Cts1) setting the notch / short-circuit frequency",
+   "keywords": [
+    "resonator",
+    "cts"
+   ]
+  },
+  {
+   "gold_id": "pa_2306_14668_v02",
+   "value": "transformer turns ratio and primary/secondary inductances",
+   "keywords": [
+    "transformer",
+    "turns ratio"
+   ]
+  },
+  {
+   "gold_id": "pa_2306_14668_v03",
+   "value": "transistor width of power cells (gate length fixed at 20 nm)",
+   "keywords": [
+    "width",
+    "transistor"
+   ]
+  },
+  {
+   "gold_id": "pa_2306_14668_v04",
+   "value": "stack gate capacitor C1 and bias resistor R1; neutralization capacitors Cneut; common-mode inductor Ls",
+   "keywords": [
+    "c1",
+    "neutralization"
+   ]
+  },
+  {
+   "gold_id": "pa_2306_14668_v05",
+   "value": "bias voltages VG and Vstack",
+   "keywords": [
+    "bias voltage"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "pa_2306_14668_o01",
+   "value": "dual-band operation at 28 GHz and 38 GHz with inter-band short-circuit (suppression) near 33 GHz",
+   "keywords": [
+    "28",
+    "38",
+    "33 ghz"
+   ]
+  },
+  {
+   "gold_id": "pa_2306_14668_o02",
+   "value": "power cell sized for 14 dBm output P1dB and optimum load resistance close to 50 ohm",
+   "keywords": [
+    "14 dbm",
+    "50"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "saturated_output_power": "stated",
+  "p1db": "stated",
+  "power_added_efficiency": "stated",
+  "gain": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "All PA results are post-layout simulation (Table I marks 'This Work*' = simulation). Two bands -> separate entries per frequency. design_assets: GlobalFoundries 22FDX PDK and EMX simulator named. Power-cell requirement (14 dBm P1dB, ~50 ohm Ropt) is a per-cell sizing target; load-pull optimum 14.8/14.4 dBm (per cell) not included. Transformer-only network results (IL ~1 dB, RL > 15 dB, inductance ~200 pH, Q 22-25) and input network IL < 1.2 dB not included as main quantities. S22 at upper band (8 dB return loss) mentioned only in note.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 44
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

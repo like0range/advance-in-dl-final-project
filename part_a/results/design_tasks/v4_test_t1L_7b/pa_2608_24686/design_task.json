@@ -1,0 +1,326 @@
+{
+  "schema_version": "2.0",
+  "task_id": "pa_2608_24686",
+  "source": {
+    "paper_id": "pa_2608_24686",
+    "title": "An Ultra-Compact Differential V-Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+    "pdf_sha256": "bddccdbcedcc4a6d3d3dcdc964cd291a53832b708cfd8c07faa1eb3aad9abdcc",
+    "pages_processed": 4
+  },
+  "circuit_type": {
+    "family": "pa",
+    "value": "two-stage fully differential cascode PA",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_7",
+        "page": 1,
+        "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+        "ref_label": null,
+        "quote": "This paper presents a compact, fully differential, two-stage millimeter-wave (mm-wave) cascode power amplifier (PA) designed and implemented in a 22nm FD-SOI CMOS process (22FDX+)."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "high output power and efficiency",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_193",
+        "page": 4,
+        "section": "V. CONCLUSION",
+        "ref_label": null,
+        "quote": "The fabricated prototype occupies only 0.028 mm² and achieves a small-signal gain of 16.2 dB at 50 GHz, with a 3-dB bandwidth from 47.1 to 53.8 GHz."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "fully differential cascode PA with EDMOS transistors and transformer-balun co-design",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_193",
+        "page": 4,
+        "section": "V. CONCLUSION",
+        "ref_label": null,
+        "quote": "The design employs EDMOS transistors, a carefully engineered device core, and transformer-balun co-design with device and pad parasitics to achieve high output power and efficiency within a compact core area."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q3",
+      "name": "optimal_load_impedance",
+      "operator": "=",
+      "value": 50,
+      "unit": "Ω",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_76",
+          "page": 2,
+          "section": "B. Transformer and Balun Design",
+          "ref_label": null,
+          "quote": "R opt and C par are used as simulation targets. In this design, they are 50 Ω and 90 fF , respectively"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "neutralization_capacitor_value",
+      "operator": "=",
+      "value": 58,
+      "unit": "fF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_74",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "C n = 58 fF is selected to optimize gain and stability"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "compensating_inductor_value",
+      "operator": "=",
+      "value": 8,
+      "unit": "nH",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_74",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "L s = 8 nH is chosen to improve AM-PM performance"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q4",
+      "name": "gate_finger_width",
+      "operator": "=",
+      "value": 1,
+      "unit": "µm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_57",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "unit EDMOS transistors with a gate finger width of 1 µ m"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "name": "gate_length",
+      "operator": "=",
+      "value": 24,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_57",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "a gate length of 24 nm"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "name": "process_node",
+      "operator": "=",
+      "value": 22,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "A. Small-Siganl S-Parameter Measurements",
+          "ref_label": "Table 1",
+          "quote": "Technology                                        | 22-nm FD-SOI CMOS"
+        }
+      ],
+      "source_name": "technology",
+      "normalization": [
+        "name technology normalised to process_node"
+      ]
+    },
+    {
+      "id": "q7",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": [
+        1.2,
+        2.4
+      ],
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "A. Small-Siganl S-Parameter Measurements",
+          "ref_label": "Table 1",
+          "quote": "Supply Voltage (V)                                | 1.2 / 2.4"
+        }
+      ],
+      "review_flags": [
+        "interval_operator_needs_review"
+      ]
+    },
+    {
+      "id": "q8",
+      "name": "operating_frequency",
+      "operator": "=",
+      "value": 50,
+      "unit": "GHz",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "A. Small-Siganl S-Parameter Measurements",
+          "ref_label": "Table 1",
+          "quote": "Frequency (GHz)                                   | 50"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "small-signal S-parameter measurements, CW large-signal measurements",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_117",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The fabricated prototype is mounted on a copper plate for characterization. DC and RF probes are used on a probe station to bias and characterize the PA. Small-signal measurements are performed using a Keysight PNA-X, while continuous-wave (CW) large-signal measurements are conducted using an external signal generator and power meter."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "neutralization capacitor Cn and compensating inductor Ls",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_74",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "Based on the sweep results, Cn = 58 fF is selected to optimize gain and stability, while Ls = 8 nH is chosen to improve AM-PM performance."
+        }
+      ]
+    }
+  ],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q9",
+        "name": "power_added_efficiency",
+        "operator": "=",
+        "value": 21,
+        "unit": "%",
+        "conditions": "50 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_191",
+            "page": 4,
+            "section": "B. Large-Signal CW Measurements",
+            "ref_label": null,
+            "quote": "The PA achieves 18 8 . dBm saturated output power ( P sat ), 18 1 dBm . 1-dB compression output power ( P 1dB ), and 21% PAE at P 1dB ."
+          }
+        ],
+        "source_name": "pae_1db",
+        "normalization": [
+          "name pae_1db normalised to power_added_efficiency"
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "saturated_output_power",
+      "status": "not_stated",
+      "note": "No supported statement of saturated_output_power was extracted from the processed pages."
+    },
+    {
+      "item": "p1db",
+      "status": "not_stated",
+      "note": "No supported statement of p1db was extracted from the processed pages."
+    },
+    {
+      "item": "gain",
+      "status": "not_stated",
+      "note": "No supported statement of gain was extracted from the processed pages."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "c0c746a83913b7c87e430e9679d489511e04d8ec8d8fc5c7d5b44b0c8b68bacb",
+    "generated_at": "2026-12-13T20:28:49+00:00",
+    "stage_c": "v2"
+  }
+}

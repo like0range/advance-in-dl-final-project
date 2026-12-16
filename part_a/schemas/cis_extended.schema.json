@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cis_extended.schema.json",
+  "title": "Extended Circuit Information Sheet (team integration record)",
+  "description": "One record per paper/circuit combining RoCktNet's original CIS metadata, the Part A design task, Part B block graphs linked by figure, and optional netlist + ngspice spec checks.",
+  "type": "object",
+  "required": ["schema_version", "paper_id", "design_task", "block_graphs", "simulation"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "paper_id": {"type": "string"},
+    "rocktnet_metadata": {"type": ["object", "null"], "description": "paper_circuit_context from the original RoCktNet analysis.json, unchanged"},
+    "design_task": {"$ref": "design_task.v2.schema.json"},
+    "block_graphs": {"type": "array", "items": {"$ref": "block_graph.schema.json"}},
+    "simulation": {
+      "type": "object",
+      "properties": {
+        "netlist_path": {"type": ["string", "null"]},
+        "ngspice_status": {"enum": ["not_run", "ok", "failed", "insufficient_information"]},
+        "missing_for_simulation": {"type": "array", "items": {"type": "string"}},
+        "spec_checks": {"type": "array"}
+      }
+    }
+  }
+}

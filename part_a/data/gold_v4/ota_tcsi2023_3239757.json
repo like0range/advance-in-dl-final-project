@@ -1,0 +1,599 @@
+{
+ "paper_id": "ota_tcsi2023_3239757",
+ "family": "ota",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-14; no pipeline output seen",
+ "pages_considered": 14,
+ "circuit_type": {
+  "family": "ota",
+  "value": "single-stage class-AB operational transconductance amplifier",
+  "acceptable_pages": [
+   1,
+   2,
+   9,
+   12,
+   13
+  ]
+ },
+ "function": {
+  "value": "Low-power, area-efficient rail-to-rail-output single-stage class-AB OTA for driving large capacitive loads, e.g. LCD drivers, multichannel switched-capacitor circuits, sigma-delta modulators and LDOs.",
+  "keywords": [
+   "class-ab",
+   "capacitive load",
+   "low-power"
+  ]
+ },
+ "topology": {
+  "value": "Single-stage OTA with a splitted differential input pair biased in weak inversion and a non-linear nested current mirror (NL-NCM) active load: stacked transistors M11A,B/M12A,B set VDS7 at the saturation/triode edge so that the output mirror M5-M7 boosts output current non-linearly (class-AB) directly in the output branch; load-compensated, no frequency compensation.",
+  "keywords": [
+   "nested current mirror",
+   "non-linear",
+   "single-stage"
+  ],
+  "figure": "Fig. 2",
+  "acceptable_pages": [
+   2,
+   3
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "load_capacitance",
+  "power_consumption",
+  "area",
+  "slew_rate",
+  "settling_time",
+  "unity_gain_bandwidth",
+  "phase_margin",
+  "dc_gain",
+  "cmrr",
+  "psrr",
+  "offset_voltage",
+  "input_noise",
+  "thd",
+  "bias_current",
+  "fom"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ota_tcsi2023_3239757_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q02",
+   "name": "supply_voltage",
+   "value": 0.5,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q03",
+   "name": "load_capacitance",
+   "value": 160,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q04",
+   "name": "power_consumption",
+   "value": 2.9,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q05",
+   "name": "area",
+   "value": 0.001,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q06",
+   "name": "slew_rate",
+   "value": 0.11,
+   "unit": "V/us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "pos|\\+|ris"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q07",
+   "name": "slew_rate",
+   "value": -0.058,
+   "unit": "V/us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "neg|-|fall"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q08",
+   "name": "settling_time",
+   "value": 17.3,
+   "unit": "us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "pos"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q09",
+   "name": "unity_gain_bandwidth",
+   "value": 136,
+   "unit": "kHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q10",
+   "name": "phase_margin",
+   "value": 90,
+   "unit": "deg",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q11",
+   "name": "dc_gain",
+   "value": 56.1,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q12",
+   "name": "cmrr",
+   "value": 103.1,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q13",
+   "name": "psrr",
+   "value": 56.7,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "\\+|pos|vdd"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q14",
+   "name": "psrr",
+   "value": 90.1,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "-|neg|vss"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q15",
+   "name": "offset_voltage",
+   "value": 5.3,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q16",
+   "name": "input_noise",
+   "value": 86.3,
+   "unit": "nV/Hz**0.5",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [
+    "100\\s*khz"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q17",
+   "name": "thd",
+   "value": -48.0,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*khz"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q18",
+   "name": "bias_current",
+   "value": 500,
+   "unit": "nA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_q19",
+   "name": "fom",
+   "value": 4.63,
+   "unit": "(V/us)*pF/uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "fom\\s*_?l\\b|large"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ota_tcsi2023_3239757_t01",
+   "value": "Slew rate measured in unity-gain configuration with a 540 mV, 10 kHz square input and 160 pF load.",
+   "keywords": [
+    "unity-gain",
+    "square",
+    "540 mv"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_t02",
+   "value": "DC output current vs differential input measured with Agilent 33522A generator, transimpedance amplifier and Tektronix MSO44 oscilloscope.",
+   "keywords": [
+    "transimpedance",
+    "oscilloscope"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_t03",
+   "value": "THD measured with a 10 kHz sinusoid, 100-500 mVpp, in unity-gain closed loop.",
+   "keywords": [
+    "thd",
+    "10 khz"
+   ],
+   "acceptable_pages": [
+    11
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_t04",
+   "value": "Monte-Carlo (1000 runs), corner simulations at -40, 27 and 120 C, and 5 die samples with ±10% supply variation.",
+   "keywords": [
+    "monte-carlo",
+    "corner",
+    "supply"
+   ],
+   "acceptable_pages": [
+    11
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ota_tcsi2023_3239757_v01",
+   "value": "VDS7 set to 26 mV (saturation/triode edge) via aspect ratio x = (W/L)11A,11B/(W/L)7,9A = 2",
+   "keywords": [
+    "vds7",
+    "26 mv"
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_v02",
+   "value": "Current mirror ratios K1 = 2 and K2 = 1",
+   "keywords": [
+    "k1",
+    "mirror ratio"
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_v03",
+   "value": "Input pair splitting factor alpha = 2/3 (beta = 2)",
+   "keywords": [
+    "splitting factor"
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_v04",
+   "value": "Bias current Ib = 500 nA (weak inversion)",
+   "keywords": [
+    "bias current",
+    "500 na"
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_v05",
+   "value": "Optional floating source VPR (not implemented, VPR = 0 V) and transistor aspect ratios of Table II",
+   "keywords": [
+    "vpr",
+    "aspect ratio"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ota_tcsi2023_3239757_o01",
+   "value": "Improve slew rate, DC gain, GBW, settling time and noise without extra circuit elements or power",
+   "keywords": [
+    "slew",
+    "power",
+    "gbw"
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_o02",
+   "value": "Low power and low area for driving large capacitive loads",
+   "keywords": [
+    "area",
+    "capacitive load"
+   ]
+  },
+  {
+   "gold_id": "ota_tcsi2023_3239757_o03",
+   "value": "Target phase margin of 70 deg (pA = 3 GBW) defining minimum load capacitance",
+   "keywords": [
+    "phase margin",
+    "70"
+   ]
+  }
+ ],
+ "checklist": {
+  "supply_voltage": "stated",
+  "process_node": "stated",
+  "load_capacitance": "stated",
+  "dc_gain": "stated",
+  "unity_gain_bandwidth": "stated",
+  "phase_margin": "stated",
+  "slew_rate": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 46
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}
