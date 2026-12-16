@@ -1,12 +1,25 @@
 \documentclass[conference]{IEEEtran}
 % Template: IEEE conference template (version 6/27/2024), IEEEtran.cls.
 \usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{url}
+\usepackage{array}
+\usepackage{pifont}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+\definecolor{ourblue}{HTML}{1F5FA8}
+\definecolor{ournavy}{HTML}{1B2A4A}
+\definecolor{ourorange}{HTML}{E8710A}
+\definecolor{ourteal}{HTML}{12806F}
+\definecolor{ourred}{HTML}{C0392B}
+\definecolor{ourgreen}{HTML}{2E8B57}
 \usepackage[hidelinks]{hyperref}
 
 \begin{document}
@@ -33,7 +46,7 @@ Boston, MA, USA}
 \begin{abstract}
 RoCktNet builds simulation-verified analog-circuit datasets from schematic images, but it keeps no machine-readable
 design specification and does not parse functional block diagrams. We extend it in two parts. \emph{Part A} turns
-analog-circuit papers into evidence-grounded design tasks---objectives, constraints, test conditions, design variables,
+analog-circuit papers into evidence-grounded design tasks that list objectives, constraints, test conditions, design variables,
 reported results and explicitly missing information, each linked to a page and a verbatim quote. We built a corpus of
 38 papers with 1{,}657 manually verified reference items. The pipeline combines Docling layout parsing, Qwen2.5-VL
 claim proposals, deterministic grounding checks and a new table-OCR stage. With all settings frozen on 11 dev papers,
@@ -53,18 +66,28 @@ analog circuits, document understanding, vision-language models, information ext
 % ======================================================================
 \section{Introduction}
 \label{sec:intro}
-\emph{Why.} Learning-based analog design needs data that pairs circuits with what they must achieve. Papers in JSSC
-and TCAS-I contain exactly this---topologies, block diagrams, operating conditions and measured performance---but only
+Learning-based analog design needs data that pairs circuits with what they must achieve. Papers in JSSC
+and TCAS-I contain exactly this (topologies, block diagrams, operating conditions and measured performance), but only
 as PDF text, figures and image tables. RoCktNet~\cite{rocktnet} showed that schematics can be turned into verified
 netlists at scale; the specification and the system-level structure of each design are still missing.
 
-\emph{What.} We extend RoCktNet with two components that share one interface. Part A (Sec.~\ref{sec:parta}) extracts
-an evidence-grounded design task from each paper. Part B (Sec.~\ref{sec:partb})
+We extend RoCktNet with two components that share one interface. Part A (Sec.~\ref{sec:parta}) extracts
+an evidence-grounded design task from each paper (Fig.~\ref{fig:teaser}). Part B (Sec.~\ref{sec:partb})
 parses the paper's functional block diagrams into blocks, labels, ports and directed edges, choosing block proposals by
 their effect on port quality rather than by detection AP.
 The design task refers to the paper's topology figure, which Part B parses into a block graph; together with
 RoCktNet's netlists this yields an extended Circuit Information Sheet whose objectives can be checked in simulation
 (Sec.~\ref{sec:integration}).
+
+\begin{figure}[t]
+\centering
+\input{figures/tikz_teaser.tex}
+\caption{What Part A does: an analog-circuit paper goes in; a design task comes out, with objectives, constraints,
+test conditions and results separated, each item linked to its page and quote, and missing information listed
+explicitly instead of guessed. (Excerpt of the output for the worked example of Sec.~\ref{sec:a-zhang}.)}
+\label{fig:teaser}
+\end{figure}
+
 
 \input{partA}
 
@@ -85,17 +108,17 @@ The linker and spec check are unit-tested on fixtures; running the loop on all p
 \section{Team members and division of work}
 \label{sec:team}
 \begin{itemize}
-\item \textbf{Vikram Verma} --- all of Part A (sole contributor): corpus selection and manifest, the reference
+\item \textbf{Vikram Verma}: all of Part A (sole contributor): corpus selection and manifest, the reference
 set (drafting workflow and manual verification of every item), the extraction pipeline (parsing, numeric and
 descriptive probes, table OCR, grounding checks, assembly), the evaluation and frozen protocol, all Part A experiments
 on the cluster and the laptop, the Part A code in the repository, and Section~\ref{sec:parta} of this report.
-\item \textbf{Nicholas Tetteh Ofoe} --- Part B blocks, labels and ports: the block-diagram corpus (collection,
+\item \textbf{Nicholas Tetteh Ofoe}: Part B blocks, labels and ports: the block-diagram corpus (collection,
 annotation of blocks, ports, labels, terminals and groups, and the fixed split); fine-tuning and evaluation of
 YOLOv6-N, YOLO11-S and Faster R-CNN and the OpenCV baseline; the geometric port search, OCR and hybrid OCR; the
 false-port audit and score filtering; the learned and DINOv2 port heads; Vote4 and Combined consensus; the five-fold
 and historical-split evaluations; the direction-recovery rules (G2, H, I) and the edge audit; the graph handoff; the
 Part B code in \texttt{part\_b/blocks\_and\_ports}; and Section~\ref{sec:partb} of this report.
-\item \textbf{Yichang Wu} --- Part B connectivity and signal direction: wire extraction with HAWPv3 and residual
+\item \textbf{Yichang Wu}: Part B connectivity and signal direction: wire extraction with HAWPv3 and residual
 recovery, text masking, crossing classification, net construction, port attachment and baseline direction inference;
 the wire, net, port and directed-edge evaluation; the code in \texttt{part\_b/wyc-circuit-connectivity}; and
 Section~\ref{sec:b-wu} of this report.

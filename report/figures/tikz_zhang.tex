@@ -1,0 +1,58 @@
+% Fig. 8 (worked example): Tong, Lee, Zhang, Brooks, Wei, JSSC 2016 (held-out). Full text width (7.16in).
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=3.6pt]},
+    ttl/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=0pt}]
+  % ---------------- row 1: titles on one baseline
+  \node[ttl] at (0,0)      {(a) Text on p.\,7 (green: extracted values)};
+  \node[ttl] at (2.40in,0) {(b) Extracted design task (32B)};
+  \node[ttl] at (5.22in,0) {(c) Reference values found (of 18)};
+  % (a) highlighted text
+  \node[anchor=north west, inner sep=0pt, draw=black!30] (exc) at (0,-0.07in)
+       {\includegraphics[width=2.22in]{figures/zhang_p7_excerpt.png}};
+  % (b) extracted design task
+  \node[anchor=north west, draw=ourblue, line width=0.7pt, rounded corners=2pt, fill=ourblue!4,
+        inner sep=3pt] (card) at (2.40in,-0.07in) {%
+    \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.06}%
+    \begin{tabular}{@{}>{\leavevmode\color{ourblue}\bfseries}p{0.56in}p{1.64in}>{\raggedleft\arraybackslash\leavevmode\color{black!55}}p{0.38in}@{}}
+      circuit     & 4:1 symmetric-ladder SC DC-DC \textcolor{ourgreen}{\ding{51}} & p.\,1\\
+      topology    & reconfig.\ flying caps, hybrid feedback \textcolor{ourgreen}{\ding{51}} & p.\,1\\
+      objective   & every layer $\geq$\,800\,mV & p.\,7\\
+      constraints & 3.6\,V in, 40\,nm, 4.5\,nF, 250\,MHz & p.\,1--5\\
+      test cond.  & load steps; unbalanced load & Fig.\,14\\
+      measured    & ripple 25\,mV (hybrid off) & p.\,7\\
+                  & ripple 18\,mV (hybrid on) & p.\,7\\
+                  & efficiency 87\% & p.\,2\\
+      \color{ourorange}\bfseries evidence & \multicolumn{2}{@{}l}{\color{ourorange}section + verbatim quote per line (JSON)}
+    \end{tabular}};
+  % (c) accuracy bars
+  \begin{scope}[shift={(5.22in,-0.22in)}]
+    \def\bw{0.056in}
+    \foreach \y/\lab/\n/\c in {0/{RoCktNet}/6/ourorange, 1/{Ours, 7B}/9/ourteal, 2/{Ours, 32B}/12/ourblue,
+                               3/{32B + crop fix$^{\dagger}$}/15/ourblue!50} {
+      \node[anchor=east, inner sep=1pt] at (0.80in,-\y*0.19in) {\lab};
+      \fill[\c] (0.83in,-\y*0.19in-0.055in) rectangle ++(\n*\bw,0.11in);
+      \node[anchor=west, inner sep=1pt] at (0.85in+\n*\bw,-\y*0.19in) {\n};
+    }
+    \draw[black!40, line width=0.4pt] (0.83in,0.1in) -- (0.83in,-0.67in);
+    \node[anchor=north west, align=left, text width=1.86in, inner sep=0pt, text=black!75] at (0,-0.78in)
+      {type, function, topology: all correct\\stated objectives: 3 of 3\\strict match (name too): 2 of 18\\raw claims rejected by checks: 23 of 60};
+  \end{scope}
+  % ---------------- row 2
+  \coordinate (r1) at (current bounding box.south);
+  \path (r1) ++(0,-0.16in) coordinate (dt);
+  \node[ttl] at (0,0 |- dt) {(d) Fig.~18 on p.\,9: the paper's comparison table is an image};
+  \node[anchor=north west, inner sep=0pt, draw=black!30] (tab) at ($(0,0 |- dt)+(0,-0.07in)$)
+       {\includegraphics[width=3.70in]{figures/zhang_p9_table.png}};
+  \begin{scope}[shift={(tab.south west)}, x=3.70in, y=1.4627in]
+    \draw[ourred, dashed, line width=1pt] (0.004,0.008) rectangle (0.501,0.992);
+    \draw[ourorange, line width=1.3pt, rounded corners=1pt] (0.874,0.121) rectangle (0.993,0.992);
+  \end{scope}
+  \node[anchor=north west, align=left, text width=3.18in, inner sep=0pt] at ($(tab.north east)+(0.16in,0)$) {%
+    Four of the six values missed in the frozen run (65\%, 4:1, 17.5\,mW, 21.1\,mW/mm$^2$) are printed only in
+    this image.\\[4pt]
+    \textcolor{ourred}{\textbf{Dashed red: frozen crop.}} It followed the left-aligned caption and stopped at the
+    left half, so OCR saw only prior-work columns and the table was rejected by design. No competitor value
+    entered the task.\\[4pt]
+    \textcolor{ourorange}{\textbf{Orange: ``This Work'' column.}} With the post-hoc crop fix$^{\dagger}$ OCR reads
+    it, recovering the 0.8--1\,V range, 65\% and 17.5\,mW (15 of 18).\\[4pt]
+    \textcolor{black!60}{$^{\dagger}$Designed after the frozen run; reported separately (Sec.~\ref{sec:a-neg}).}};
+\end{tikzpicture}

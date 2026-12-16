@@ -1,0 +1,20 @@
+% Fig. 1 (teaser): paper -> evidence-grounded design task. Column width (3.5in).
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=4pt]}]
+  \node[inner sep=0pt, draw=black!35] (pdf) at (0,0) {\includegraphics[width=0.74in]{figures/zhang_p1_thumb.png}};
+  \node[below=2pt of pdf, align=center, font=\tiny, text=black!70, inner sep=0pt] {analog-circuit\\paper (PDF)};
+  \node[anchor=west, draw=ourblue, line width=0.7pt, rounded corners=2pt, fill=ourblue!4,
+        inner sep=3pt] (task) at ([xshift=0.40in]pdf.east) {%
+    \setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.08}%
+    \begin{tabular}{@{}>{\leavevmode\color{ourblue}\bfseries}p{0.50in}p{1.33in}>{\raggedleft\arraybackslash\leavevmode\color{black!55}}p{0.30in}@{}}
+      \multicolumn{3}{@{}l}{\bfseries\ttfamily design\_task.json}\\[1pt]
+      circuit     & 4:1 switched-cap.\ DC-DC & p.\,1\\
+      objective   & every layer $\geq$\,800\,mV & p.\,7\\
+      constraints & 3.6\,V in, 40\,nm, 4.5\,nF & p.\,1--4\\
+      test cond.  & unbalanced load, Layer 1 & Fig.\,14\\
+      result      & ripple 18\,mV (hybrid on) & p.\,7\\
+      evidence    & quote + section per item & \\
+      \color{ourorange}\bfseries missing & \multicolumn{2}{@{}l}{\color{ourorange}listed as ``not stated''}
+    \end{tabular}};
+  \draw[->, line width=0.9pt, black!75] (pdf.east) -- node[above=1pt, font=\scriptsize\bfseries, inner sep=0pt]{Part A}
+        node[below=1pt, font=\tiny, text=black!60, align=center, inner sep=0pt]{VLM\\+ code} (task.west);
+\end{tikzpicture}
