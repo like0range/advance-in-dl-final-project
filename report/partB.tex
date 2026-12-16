@@ -105,7 +105,7 @@ binarize it (Otsu~\cite{otsu}), and open it with $1\times7$ and $7\times1$ kerne
 maps $H$ and $V$. For each point $p(t)$ on a box edge with outward normal $n$, we sample the matching stroke map $S$
 ($H$ on left/right edges, $V$ on top/bottom) along a short ray (Fig.~\ref{fig:b-ports}):
 \begin{equation}
-r(t) = \frac{1}{|D|}\sum_{d\in D}\mathbb{1}\left[S\big(p(t)+d\,n\big)>0\right],\quad D=\{2,\dots,R\}.
+r(t) = \frac{1}{|D|}\sum_{d\in D}\mathbf{1}\left[S\big(p(t)+d\,n\big)>0\right],\quad D=\{2,\dots,R\}.
 \end{equation}
 A position is a hit if $r(t)\geq\tau$ and ink appears in the first three samples. Neighbouring hits are grouped, groups
 wider than 12~px are rejected, and each group returns one port on the box edge. On manual validation
