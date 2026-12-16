@@ -73,6 +73,6 @@ Held-out inference and scoring check the frozen protocol hashes first. A changed
 
 ## Notes
 
-- **Reference set.** For each paper, an AI assistant drafted candidate items from the PDF only, without seeing any pipeline output. A team member then verified every item against the source paper by hand.
+- **Reference set.** For each paper, an AI assistant drafted candidate items from the PDF only, without seeing any pipeline output. Vikram Verma then verified every item against the source paper by hand.
 - **Laptop Stage T.** The frozen held-out Stage T (`t1L`) ran on a laptop with quantised GGUF weights via llama.cpp, because the cluster was down. `t1H` repeats it with bf16 weights on the cluster.
 - **RoCktNet baseline.** The baseline uses the upstream RoCktNet code (https://github.com/xz-group/RoCktNet). It is not included here; `parta/run_original_v2.py` runs it.
