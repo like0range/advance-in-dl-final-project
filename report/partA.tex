@@ -41,12 +41,11 @@ but assume that the specification is given. Part A supplies that specification f
 extends RoCktNet's CIS and can be checked against Part B's block graphs and an ngspice~\cite{ngspice} simulation.
 
 % ----------------------------------------------------------------------
-\subsection{Dataset generation}
+\subsection{How the dataset was created}
 \label{sec:a-data}
 No public dataset pairs analog-circuit papers with design-task annotations, so we built one
 (Table~\ref{tab:a-data}, Fig.~\ref{fig:a-data}).
-
-\emph{How the dataset was created.} The dataset was built in two steps: AI drafting, then manual curation. First, an
+The dataset was built in two steps: AI drafting, then manual curation. First, an
 AI assistant drafted an initial set: candidate papers for each circuit family (open-access arXiv papers fetched by a
 script that pins the arXiv version and SHA-256 of every PDF) and, for every paper, candidate reference items read from
 the PDF pages only. Second, Vikram Verma manually filtered and curated this draft into an analog-circuit-focused
@@ -90,19 +89,20 @@ reference items per type. (c) Role of each numeric value: papers report far more
 \label{fig:a-data}
 \end{figure*}
 
-\emph{Reference schema.} Each paper has one JSON reference file with the same field families as the design task:
-(i) descriptive fields---circuit type, function and topology (with the figure that shows it), each with keywords and
-acceptable pages; (ii) numeric values---name, value or range, unit, operator ($=,\geq,\leq,\sim$), \emph{role}
+\subsection{Reference schema}
+Each paper has one JSON reference file with the same field families as the design task:
+(i) descriptive fields: circuit type, function and topology (with the figure that shows it), each with keywords and
+acceptable pages; (ii) numeric values with name, value or range, unit, operator ($=,\geq,\leq,\sim$), \emph{role}
 (implementation constraint, design requirement, test definition, or measured / simulated / unspecified result),
 condition patterns (e.g., ``at 20\,mA load''), acceptable pages, a 1\% relative tolerance and the evidence quote;
-(iii) text items---test conditions, design variables and stated objectives, each with keywords; and (iv) a
+(iii) text items: test conditions, design variables and stated objectives, each with keywords; and (iv) a
 \emph{family checklist} of what a designer needs for that circuit family (for an LDO: input range, output voltage,
 dropout, load range, quiescent current, PSRR, transient response, \dots), each marked stated or not stated. The
 checklist is how ``missing information'' is scored. Roles matter because the same voltage can be a requirement, a
 fixed condition or a measured result. Only 15 of the 701 values are explicit design requirements
 (Fig.~\ref{fig:a-data}c), which is why the pipeline never promotes a measured result to an objective.
 
-\emph{Safeguards.} The drafts never saw pipeline output, so the reference cannot inherit pipeline errors; each
+The drafts never saw pipeline output, so the reference cannot inherit pipeline errors; each
 verified file records reviewer, method and date and is marked \texttt{human\_verified}; and the SHA-256 of every
 reference file is part of the frozen protocol, so scoring refuses to run if any file changes. All results in this
 report are scored against this human-verified reference set.
@@ -166,7 +166,7 @@ Qwen2.5-VL-7B-Instruct (the proposal's main model) and Qwen2.5-VL-32B-Instruct, 
 decoding. Plain and structured differ only in the evidence, which isolates the effect of layout parsing.
 
 \emph{Metrics.} \emph{Value recall}: a reference value is found if any output value has the same SI value (1\%) and a
-compatible unit, ignoring names and roles---the only measure RoCktNet's unlabelled strings allow; it was fixed before
+compatible unit, ignoring names and roles, which is the only measure RoCktNet's unlabelled strings allow; it was fixed before
 any held-out run. \emph{Strict numeric P/R/F1}: predictions and references are paired one-to-one by maximum bipartite
 matching, and a pair counts only if name, role, operator, SI value and conditions all match. \emph{Text fields}: F1
 with normalised keyword matching. \emph{Missing information}: F1 of the ``not stated'' list against the checklist.
@@ -372,7 +372,7 @@ misses are the area 0.829\,mm$^2$ (extracted but rejected because the PDF splits
 \subsection{Negative and unexpected results: causes and fixes}
 \label{sec:a-neg}
 \emph{Most remaining errors are labelling errors, not reading errors} (Fig.~\ref{fig:a-fields}b). Of the 499 held-out
-values, 27\% (135) match exactly; 43\% (215) are found but differ in one detail---name (93), role (51), conditions (39),
+values, 27\% (135) match exactly; 43\% (215) are found but differ in one detail: name (93), role (51), conditions (39),
 value or range bounds (18) or operator (14); and 30\% (149) are never extracted (values only in plots, tables that were
 not cropped, quotes that failed the check). This explains the gap between 70\% value recall and 0.31 strict F1.
 \emph{Hypothesis:} the model has no shared vocabulary for specification names and infers roles from local wording.
@@ -412,7 +412,7 @@ because the new table facts rarely carry the reference names.
 worded item (Zhang's test conditions); about 36\% of the final numeric items match a reference strictly, and the rest
 include values with a wrong name or role and grounded values the reference does not list (it covers key specs, not
 every number). The corpus has 38 papers and one verifier; a second annotator would let us measure agreement. The
-closed loop---checking extracted objectives with ngspice on Part B's netlists---is specified and unit-tested on
+closed loop (checking extracted objectives with ngspice on Part B's netlists) is specified and unit-tested on
 fixtures but has not been run end to end.
 
 \emph{Further improvements not run.} With more GPU time we would (1) apply the canonical-name and role fix above
