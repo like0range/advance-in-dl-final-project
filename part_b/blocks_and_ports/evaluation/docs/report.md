@@ -13,7 +13,7 @@ All values are percentages. AP averages precision over the ranked block predicti
 | OpenCV | 53.04 | 36.12 | 38.00 | 42.22 | 40.00 |
 | YOLOv6-N | 46.22 | 35.80 | 34.40 | 31.85 | 33.08 |
 | YOLO11-S | 52.40 | 38.53 | 42.86 | 28.89 | 34.51 |
-| Faster R-CNN | **57.49** | 39.48 | 29.27 | 20.74 | 24.24 |
+| Faster R-CNN | **57.49** | 39.48 | 20.51 | 29.63 | 24.24 |
 | Vote4 | 54.95 | 36.57 | **47.06** | 41.48 | **44.09** |
 | Combined | 53.52 | **43.53** | 38.17 | 37.04 | 37.59 |
 
