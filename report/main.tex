@@ -40,7 +40,11 @@ reported results and explicitly missing information, each linked to a page and a
 claim proposals, deterministic grounding checks and a new table-OCR stage. With all settings frozen on 11 dev papers,
 the final system finds 70.1\% of the reference values on 27 held-out papers, against 24.8\% for RoCktNet's spec
 extraction (paired difference $+0.45$, 95\% CI [0.38, 0.52]), and is ahead on all 27 papers.
-\emph{Part B} % TODO(Part B): one or two sentences with the headline Part B result.
+\emph{Part B} parses functional block diagrams into blocks, labels and ports. On a new corpus of 35 manually
+annotated diagrams (276 blocks, 903 ports), more than 90\% of false ports came from boxes that matched no real block.
+Choosing box cutoffs by downstream port F1 and keeping only boxes that two detectors agree on (Vote4) raises pooled port
+F1 over YOLO11-S, the best single detector on development, from 54.3\% to 65.0\% on five paper-level folds and from 34.5\% to 44.1\% on a fixed
+test split, closing 40--44\% of the gap to manual boxes.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -56,7 +60,9 @@ as PDF text, figures and image tables. RoCktNet~\cite{rocktnet} showed that sche
 netlists at scale; the specification and the system-level structure of each design are still missing.
 
 \emph{What.} We extend RoCktNet with two components that share one interface. Part A (Sec.~\ref{sec:parta}) extracts
-an evidence-grounded design task from each paper. Part B (Sec.~\ref{sec:partb}) % TODO(Part B): one-sentence strategy.
+an evidence-grounded design task from each paper. Part B (Sec.~\ref{sec:partb})
+parses the paper's functional block diagrams into blocks, labels, ports and directed edges, choosing block proposals by
+their effect on port quality rather than by detection AP.
 The design task refers to the paper's topology figure, which Part B parses into a block graph; together with
 RoCktNet's netlists this yields an extended Circuit Information Sheet whose objectives can be checked in simulation
 (Sec.~\ref{sec:integration}).
@@ -84,7 +90,12 @@ The linker and spec check are unit-tested on fixtures; running the loop on all p
 set (drafting workflow and manual verification of every item), the extraction pipeline (parsing, numeric and
 descriptive probes, table OCR, grounding checks, assembly), the evaluation and frozen protocol, all Part A experiments
 on the cluster and the laptop, the Part A code in the repository, and Section~\ref{sec:parta} of this report.
-\item \textbf{Nicholas Ofoe} --- Part B: % TODO(Part B): contribution to be provided.
+\item \textbf{Nicholas Tetteh Ofoe} --- Part B blocks, labels and ports: the block-diagram corpus (collection,
+annotation of blocks, ports, labels, terminals and groups, and the fixed split); fine-tuning and evaluation of
+YOLOv6-N, YOLO11-S and Faster R-CNN and the OpenCV baseline; the geometric port search, OCR and hybrid OCR; the
+false-port audit and score filtering; the learned and DINOv2 port heads; Vote4 and Combined consensus; the five-fold
+and historical-split evaluations; the direction-recovery rules (G2, H, I) and the edge audit; the graph handoff; the
+Part B code in \texttt{part\_b/blocks\_and\_ports}; and Section~\ref{sec:partb} of this report.
 \item \textbf{Yichang Wu} --- Part B: % TODO(Part B): contribution to be provided.
 \end{itemize}
 
@@ -93,7 +104,10 @@ on the cluster and the laptop, the Part A code in the repository, and Section~\r
 Part A shows that papers can be turned into design tasks that an agent can use and a reviewer can check: every item
 has a role, a unit, a page and a quote, and missing information is stated explicitly. Layout-aware evidence and
 reading image tables made the difference; the next gains are canonical names and roles.
-% TODO(Part B): add the Part B conclusion.
+Part B shows that, for block diagrams, the quality of block proposals decides the quality of ports: extra boxes caused
+more than 90\% of false ports, and choosing boxes by detector agreement recovers about 40\% of the gap to manual boxes
+on both development and test data. Learned port heads did not beat a geometric rule, and directed edges remain the
+weakest link; complete port-to-port reference graphs on new diagrams are the next step.
 
 % ======================================================================
 \begin{thebibliography}{00}
@@ -116,7 +130,20 @@ switched-capacitor DC-DC converter with four stacked output channels for voltage
 \emph{IEEE J. Solid-State Circuits}, vol. 51, no. 9, pp. 2142--2152, Sep. 2016.
 \bibitem{easyocr} JaidedAI, ``EasyOCR.'' [Online]. Available: \url{https://github.com/JaidedAI/EasyOCR}
 \bibitem{llamacpp} G. Gerganov \emph{et al.}, ``llama.cpp.'' [Online]. Available: \url{https://github.com/ggml-org/llama.cpp}
-% TODO(Part B): add Part B references here.
+\bibitem{yolov6} C. Li \emph{et al.}, ``YOLOv6 v3.0: A full-scale reloading,'' arXiv:2301.05586, 2023.
+\bibitem{yolo11} G. Jocher and J. Qiu, ``Ultralytics YOLO11,'' 2024. [Online]. Available:
+\url{https://github.com/ultralytics/ultralytics}
+\bibitem{frcnn} S. Ren, K. He, R. Girshick, and J. Sun, ``Faster R-CNN: Towards real-time object detection with
+region proposal networks,'' in \emph{Proc. NeurIPS}, 2015.
+\bibitem{opencv} G. Bradski, ``The OpenCV library,'' \emph{Dr. Dobb's J. Software Tools}, 2000.
+\bibitem{otsu} N. Otsu, ``A threshold selection method from gray-level histograms,'' \emph{IEEE Trans. Syst., Man,
+Cybern.}, vol. 9, no. 1, pp. 62--66, 1979.
+\bibitem{tesseract} R. Smith, ``An overview of the Tesseract OCR engine,'' in \emph{Proc. ICDAR}, 2007.
+\bibitem{dinov2} M. Oquab \emph{et al.}, ``DINOv2: Learning robust visual features without supervision,''
+\emph{Trans. Mach. Learn. Res.}, 2024.
+\bibitem{hawp} N. Xue \emph{et al.}, ``Holistically-attracted wireframe parsing: From supervised to self-supervised
+learning,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, 2023.
+\bibitem{coco} T.-Y. Lin \emph{et al.}, ``Microsoft COCO: Common objects in context,'' in \emph{Proc. ECCV}, 2014.
 \end{thebibliography}
 
 % ======================================================================
@@ -127,6 +154,9 @@ Part A is in \texttt{part\_a/}: the \texttt{parta} package, JSON schemas, the co
 of every paper), the human-verified reference set (evidence quotes removed for IEEE papers), the frozen protocol
 file, Slurm scripts, unit tests, evaluation outputs and the change log (\texttt{IMPROVEMENT\_LOG.md}). IEEE PDFs are not
 redistributed; the manifest identifies each one by title, venue and hash. Part B is in \texttt{part\_b/}.
-% TODO(Part B): add Part B notes.
+Part B blocks, ports and OCR are in \texttt{part\_b/blocks\_and\_ports}: detector training and evaluation scripts,
+the fixed split (\texttt{configs/}), Slurm jobs, the consensus and replay code (\texttt{evaluation/}) and the result
+tables (\texttt{evaluation/results/}). The replay reuses saved predictions and needs no GPU. Diagram images,
+annotations and checkpoints are supplied separately because the figures come from published papers.
 
 \end{document}
