@@ -1,7 +1,7 @@
 % ======================================================================
 % PART B  (target: 6-7 pages in the IEEE two-column conference format)
 % Author of Part B blocks, ports, OCR, consensus and direction rules: Nicholas Tetteh Ofoe.
-% The net tracer (HAWPv3 wires, port attachment) is Yichang Wu's component.
+% The net tracer and Sec. \ref{sec:b-wu} (connectivity and direction) are Yichang Wu's component and text.
 % ======================================================================
 \section{Part B: Functional Block Diagrams}
 \label{sec:partb}
@@ -17,8 +17,9 @@ and hierarchy.
 Given a raster diagram $I\in\mathbb{R}^{H\times W\times 3}$, our component returns a set of candidate blocks
 $\widehat{\mathcal B}=\{(\hat b_i, s_i, \hat\ell_i, \widehat{\mathcal P}_i)\}_{i=1}^{M}$, where $\hat b_i$ is a box,
 $s_i$ a score, $\hat\ell_i$ an OCR label and $\widehat{\mathcal P}_i$ the points where wires touch the block. Every port
-belongs to a block, so a port counts as correct only if its block is correct. Yichang Wu's tracer then follows the
-wires between these ports; we add rules that recover signal direction on top of it.
+belongs to a block, so a port counts as correct only if its block is correct. Yichang Wu's component then follows the
+wires between these ports, builds nets and infers directed edges (Sec.~\ref{sec:b-wu}); we add rules that recover
+more directions on top of it (Sec.~\ref{sec:b-dir}).
 
 Our strategy is to treat box proposals as the main lever. Early experiments showed that more than 90\% of false ports
 came from boxes that matched no real block, so the pipeline is built around choosing boxes for downstream port
@@ -29,7 +30,7 @@ across three fine-tuned detectors and a contour baseline (Sec.~\ref{sec:b-method
 (3) an error attribution and downstream-driven score filtering, followed by detector consensus (Vote4, Combined)
 evaluated with five paper-level folds and on a fixed historical split (Sec.~\ref{sec:b-results});
 (4) learned and DINOv2-assisted port heads, hybrid OCR and direction-recovery rules, with an endpoint-level audit of
-every predicted directed edge; and (5) negative results with causes and fixes (Sec.~\ref{sec:b-neg}).
+every predicted directed edge (Sec.~\ref{sec:b-dir}); and (5) negative results with causes and fixes (Sec.~\ref{sec:b-neg}).
 The detection architectures, Tesseract and DINOv2 are existing methods; our work is their adaptation to functional
 diagrams, the port and consensus logic, and the evaluation.
 
@@ -145,12 +146,6 @@ in page-segmentation mode 6 (chosen over modes 7 and 11 on validation crops). Th
 border-connected marks, long strokes and large components, falls back to a 6\% inset crop when the result is empty,
 applies a one-edit correction against a vocabulary built from training labels only, and detects summing symbols
 geometrically.
-
-\emph{Direction recovery.} Wu's tracer uses HAWPv3 line proposals~\cite{hawp} and residual wire segments to group
-ports into nets and keeps only directions with evidence. We add three cumulative rules: \textbf{G2} propagates a
-known role along a straight, unobstructed wire with $\geq90\%$ ink support; \textbf{H} matches filled or open
-arrowhead templates (score $\geq0.8$) near attached segments; and \textbf{I} (experimental) proposes fanout edges
-from a unique driver. All rules abstain on conflicts.
 
 % ----------------------------------------------------------------------
 \subsection{Evaluation protocol}
@@ -352,10 +347,188 @@ Combined & Hybrid & 21 & \textbf{12} & \textbf{35.3\%}\\
 \end{tabular}
 \end{table}
 
-\emph{Directed edges.} Table~\ref{tab:b-graph} gives cumulative directed block edges on the test split. The tracer
-attaches 68\% of Combined ports and 86\% of YOLO11-S ports to nets, but only 8--9\% end up in a directed edge.
-G2 adds one edge per method, arrowheads add one for YOLO11-S, and fanout adds none. Only the IWPT and asynchronous ADC
-diagrams yield any edge.
+% ----------------------------------------------------------------------
+% Subsection by Yichang Wu, converted from his report "Automatic Recovery of Circuit Connectivity and Signal
+% Direction". His text, figures and numbers are unchanged; edits are limited to LaTeX conversion, cross-references,
+% citations, and "The test" -> "This component" in the opening sentence. His repository link is covered by the
+% team appendix. The table note below Table~\ref{tab:w-results} is a team note, not part of his text.
+% ----------------------------------------------------------------------
+\subsection{Connectivity and signal direction (Y.~Wu)}
+\label{sec:b-wu}
+This component reconstructs electrical nets from circuit diagrams and upstream component and port predictions, then
+infers directed signal edges between modules from visual and semantic evidence. The four test diagrams use the same
+pipeline and parameters. Prediction does not consume manually annotated wires, junctions or directions; human
+references are used for evaluation. On the pooled four-image evaluation, wire, port, net and directed-edge F1 are
+73.3\%, 24.2\%, 16.6\% and 22.2\%, respectively. The directed-edge result is 4 true positives, 0 false positives and
+28 false negatives: 100\% precision but only 12.5\% recall.
+
+\emph{Introduction and scope.} The goal is to turn visual line segments into a machine-readable connectivity
+structure: group electrically connected wires into nets, attach predicted ports to those nets and infer directed
+module-to-module edges. An electrical net is not itself a direction of information flow. When direction evidence is
+missing or conflicting, the system retains an unknown state rather than forcing a direction.
+
+\emph{Inputs and outputs.} The handoff contains four circuit diagrams and filtered upstream component detections and
+port predictions from a teammate's YOLOv6 model. The diagrams depict an adaptive inductive wireless power-transfer
+circuit, an asynchronous SAR ADC, a powerline energy harvester, and a split-capacitor SAR ADC. The upstream confidence
+threshold is 0.40. External ports and hierarchy are not included in the handoff.
+
+For each diagram, the pipeline writes a masked image and OCR-region records, the HAWP input image, HAWP candidate and
+filtered line segments, the combined-line image and residual-source mask, and crossing records. It then writes
+connectivity records and a visualization of predicted nets and port attachments, followed by a directed graph of
+inferred module-to-module edges. Image outputs are PNG; structured records are JSON. Fig.~\ref{fig:w-pipeline}
+summarizes these stages.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_pipeline.pdf}
+\caption{Frozen pipeline from upstream detections to predicted connectivity and signal direction.}
+\label{fig:w-pipeline}
+\end{figure}
+
+\emph{Method.} Image preparation and line extraction: the pipeline converts the image to grayscale, masks predicted
+component boxes, locates and masks text with EasyOCR~\cite{easyocr}, and locally binarizes the masked image.
+HAWPv3~\cite{hawp} proposes line segments. The presentation script specifies an OCR confidence threshold of 0.20, a
+HAWP candidate threshold of 0.05 and a minimum line length of 4 pixels. Candidates inside component or text regions and
+those mostly crossing whitespace are filtered; morphological closing and the largest connected components recover some
+remaining foreground segments.
+
+Crossing classification and nets: horizontal and vertical strokes in the binary image propose crossings. The pipeline
+tests support in four directions and uses the local solid-dot appearance, shape and broken-line geometry to distinguish
+junctions from crossovers. Segments are merged at junctions but continued in their original directions at crossovers.
+Ordinary endpoints are merged by distance, orientation and stroke continuity, and connected groups receive net IDs.
+
+Port attachment: for each predicted port, the system computes the shortest distance to the full length of candidate
+segments, not only to segment endpoints. If the closest segment is within 10 pixels, the port inherits its net ID;
+otherwise it is marked unattached. The output retains the port, module and net associations.
+
+Direction inference: the system revisits arrows near ports, explicit input/output text and the tip and base of
+triangular components. Consistent evidence determines a role; missing or conflicting evidence remains unknown. If a
+net has one output, it can connect to recognized inputs in other modules. For a two-port net, an uncontradicted port
+on another module may be inferred as the sender when the other is a clear receiver. Module-level edges are
+deduplicated by source and destination.
+
+\emph{Experimental design and evaluation.} The experiments were run in a Linux environment using the selected
+connectivity configuration and filtered YOLOv6 detections on four diagrams. Human reference annotations were used for
+alignment and scoring.
+
+Wire F1 is computed over rasterized line points with a 3-pixel bidirectional matching tolerance. Net F1 evaluates
+whether pairs of sampled reference points are correctly assigned to the same net, sampling one of every six
+non-crossing reference points. For port scoring, modules are aligned at box IoU $\geq 0.5$ and ports are matched within
+8 pixels. Port F1 measures position matching and does not by itself establish attachment to the correct net. The
+attachment rate is the fraction of predicted ports that found a line.
+
+Directed edges are scored as ordered module pairs: a hit is a true positive, an extra prediction a false positive, and
+a missed reference a false negative. Pairs whose reference direction is unknown are excluded separately. Overall
+metrics are computed from pooled counts, not a simple mean of per-image F1.
+\begin{equation}
+F_1=\frac{2TP}{2TP+FP+FN}
+\end{equation}
+
+\emph{Results.} Figs.~\ref{fig:w-iwpt}--\ref{fig:w-async} overlay predicted connectivity on the input schematics.
+Colors distinguish predicted nets with attached ports; red crosses mark predicted ports not attached to a line. The
+block and dashed outlines belong to the original drawings, not junction markers. Fig.~\ref{fig:w-iwpt} shows grouped
+paths and an unattached port near the inductive branch; the coverage is consistent with IWPT's 82.4\% wire and 78.5\%
+net F1 in Table~\ref{tab:w-results}. Fig.~\ref{fig:w-split} traces many strokes in the dense capacitor array, yet its
+77.2\% wire F1 and 13.5\% net F1 show that coverage does not ensure correct grouping. Figs.~\ref{fig:w-power}
+and~\ref{fig:w-async} show crosses near the MPPT and sensor and near the input rails and comparator; only 6/20 and
+12/36 predicted ports are linked, respectively. Incorrect grouping, unattached ports and missing direction cues can
+leave directed edges unresolved. The overlays are diagnostic predictions; F1 is computed against reference annotations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_iwpt.png}
+\caption{Predicted connectivity on the adaptive IWPT diagram.}
+\label{fig:w-iwpt}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_split_cap.png}
+\caption{Predicted connectivity on the split-cap SAR diagram (filtered YOLOv6).}
+\label{fig:w-split}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_powerline.png}
+\caption{Predicted connectivity on the powerline energy harvester diagram (filtered YOLOv6).}
+\label{fig:w-power}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_async_sar.png}
+\caption{Predicted connectivity on the asynchronous SAR ADC diagram (filtered YOLOv6).}
+\label{fig:w-async}
+\end{figure}
+
+\begin{table}[t]
+\caption{All F1 values below are percentages. Linked is the number of predicted ports attached to a line; the final
+column is directed-edge TP/FP/FN.}
+\label{tab:w-results}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Image & Wire F1 & Port F1 & Net F1 & Edge F1 & Linked & TP/FP/FN\\
+\midrule
+IWPT & 82.4 & 63.3 & 78.5 & 54.5 & 34/35 & 3/0/5\\
+Async SAR & 31.9 & 13.5 & 12.6 & 15.4 & 12/36 & 1/0/11\\
+Powerline & 74.7 & 0.0 & 42.8 & 0.0 & 6/20 & 0/0/1\\
+Split-cap SAR & 77.2 & 10.7 & 13.5 & 0.0 & 17/19 & 0/0/11\\
+\midrule
+Pooled & 73.3 & 24.2 & 16.6 & 22.2 & 69/110 & 4/0/28\\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize Team note: port F1 here uses this subsection's evaluator, which matches ports within 8
+pixels of the original image, greedily by distance, against the reference port file of this evaluation. The block-port
+metric of Sec.~\ref{sec:b-setup} uses 8 pixels at the 1024-px scale and one-to-one maximum matching; on the same YOLOv6
+predictions for these four diagrams it gives 44.6\% (43 TP, 67 FP, 40 FN). The two numbers measure different
+definitions and are not in conflict.
+\end{table}
+
+Table~\ref{tab:w-results} compares the four diagrams. IWPT performs best on all four F1 measures (82.4\% wire,
+63.3\% port, 78.5\% net, and 54.5\% edge). Although 34 of 35 predicted ports attach to a line, five reference directed
+edges are missed. Async SAR has much weaker wire, port, and net F1 (31.9\%, 13.5\%, and 12.6\%); it recovers one
+directed edge and misses eleven. Powerline and split-cap SAR have high wire F1 (74.7\% and 77.2\%) but lower net F1
+(42.8\% and 13.5\%); neither recovers a reference directed edge. Stroke coverage alone is therefore insufficient to
+establish connectivity.
+
+Across all figures, pooled wire, port, net, and edge F1 are 73.3\%, 24.2\%, 16.6\%, and 22.2\%. Directed-edge
+precision is 100\%, but recall is only 12.5\% (4 TP, 0 FP, 28 FN): the few predicted edges are correct while most
+reference edges are missed. The 69/110 linked ports measure attachment coverage, not whether every assigned net is
+correct.
+
+\emph{Limitations and recommended next steps.} The high wire recall and low net precision show that many points from
+separate reference nets were grouped together; detecting a stroke does not by itself establish electrical
+connectivity. Improving junction and crossover handling is a possible way to reduce such merges. The upstream
+predictions lack external terminals, and direction inference covers a limited set of symbols.
+
+\emph{Conclusion.} The pipeline recovers wires, nets, ports, and directed edges from upstream detections. The
+four-diagram evaluation shows useful line coverage, but net grouping and directed-edge recall remain insufficient for
+complete understanding without human review. Future work should reduce false net merges, improve port coverage, and
+validate direction rules on independent data.
+
+% ----------------------------------------------------------------------
+\subsection{Direction recovery on the consensus pipeline}
+\label{sec:b-dir}
+\emph{Relation to Sec.~\ref{sec:b-wu}.} Wu's evaluation uses the filtered YOLOv6 export on the four diagrams in his
+test scope; the CMOS diagram is outside that scope. This subsection runs his tracer on the Combined and YOLO11-S
+exports of Sec.~\ref{sec:b-results} for all five test diagrams. His references are directed \emph{module} pairs;
+no reference exists at the level of individual ports and wires, which is the level of the audit below.
+
+\emph{Rules.} Our three cumulative rules run after Wu's direction pass and act only on ports it leaves unknown; all
+abstain on conflicts. \textbf{G2} differs from his two-port rule in its evidence: it accepts only triangle-orientation
+evidence on one port and checks the connecting wire directly in the raster (length $\geq10$~px, displacement
+$\leq3$~px, no intervening box, $\geq90\%$ ink and $\geq85\%$ segment support). \textbf{H} matches filled or open
+arrowhead templates (score $\geq0.8$) along attached segments, with stroke continuity and port alignment.
+\textbf{I} (experimental) overlaps his one-output rule when the driver is known, adding only a raster route check;
+its new case is a single unknown endpoint with at least two supported sinks.
+
+\emph{Directed edges.} Table~\ref{tab:b-graph} gives cumulative directed block edges on the test split; the Tracer
+column is Wu's pass. The tracer attaches 68\% of Combined ports and 86\% of YOLO11-S ports to nets, but only 8--9\%
+end up in a directed edge. G2 adds one edge per method, arrowheads add one for YOLO11-S, and fanout adds none. Only
+the IWPT and asynchronous ADC diagrams yield any edge.
 
 \begin{table}[t]
 \caption{Directed block edges on the test split (cumulative).}
@@ -372,12 +545,14 @@ YOLO11-S & 78/91 & 2 & 3 & 4 & 4\\
 \end{tabular}
 \end{table}
 
-We audited all nine predicted edges against the diagrams by inspecting the predicted endpoints on the image. For
+One author (N.T.O.) visually audited all nine predicted edges by inspecting the predicted endpoints on the image. For
 Combined, 3 of 5 follow an explicit arrow, 1 follows a direction implied by comparator polarity, and 1 uses the wrong
 wire; for YOLO11-S, 3 of 4 follow explicit arrows and 1 uses the wrong wire. The wrong-wire case (Fig.~\ref{fig:b-wire})
 connects the right pair of blocks, phase detector to control algorithm, through the wrong input: the lower input is
-driven by the receiver. A block-level check would have counted it correct. Because no complete directed reference graph
-exists for these diagrams, these counts are proposal precision on nine edges, not graph recall or F1.
+driven by the receiver. Module-pair scoring, as in Sec.~\ref{sec:b-wu}, would count this edge as correct, which is
+how a block-level precision of 100\% and a wrong wire can both hold. These nine edges have not yet been scored
+against Wu's module-pair references, so the counts here are proposal precision at the endpoint level, not graph
+recall or F1.
 
 \begin{figure}[t]
 \centering
@@ -419,8 +594,9 @@ each box border, not the whole interior.
 
 \emph{Recovery rules and direction rules.} Rules that restored rejected OpenCV boxes from wire evidence added false
 ports and no true ones on validation, and the three direction rules together added three edges. \emph{Cause:} both
-depend on topology that the boxes and ports have already got wrong. \emph{Fix:} annotate complete port-to-port directed
-nets, junctions and terminals on new diagrams, so graph recall can be measured and the rules tuned against it.
+depend on topology that the boxes and ports have already got wrong. \emph{Fix:} score the edges against Wu's module-pair
+references now, and annotate port-to-port directed nets, junctions and terminals on new diagrams, so the rules can be
+tuned against endpoint-level recall.
 
 \emph{Limitations.} The corpus is small (35 diagrams, one annotator). The test diagrams were inspected before the
 final runs, and all comparisons reuse the same folds or split, so every result here is exploratory. No runnable

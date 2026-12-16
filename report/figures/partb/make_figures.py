@@ -53,3 +53,15 @@ ax.text(7.8,2.9,"wire: ray support\n$r(t)\\geq\\tau$ → port",fontsize=6.5,va="
 ax.text(7.8,2.0,"no stroke:\nrejected",fontsize=6.5,va="center",color="#666666")
 ax.text(5.8,3.9,"offsets $d=2\\ldots R$ along outward normal",fontsize=6.5,ha="center")
 fig.tight_layout(pad=0.1); fig.savefig("port_search.pdf")
+
+# Wu's Fig. 1 (pipeline), redrawn from the SmartArt in his report with the same four stage labels.
+from matplotlib.patches import FancyBboxPatch
+fig,ax=plt.subplots(figsize=(3.45,0.62))
+ax.set_xlim(0,10); ax.set_ylim(0,1); ax.axis("off")
+labels=["Image +\ndetections","Mask, OCR +\nline extraction","Crossings +\nnets","Ports +\ndirection"]
+for k,t in enumerate(labels):
+    x=0.1+k*2.5
+    ax.add_patch(FancyBboxPatch((x,0.12),2.0,0.76,boxstyle="round,pad=0.02,rounding_size=0.08",fc="#e6f2ef",ec="#16354a",lw=0.8))
+    ax.text(x+1.0,0.5,t,ha="center",va="center",fontsize=6.5)
+    if k<3: ax.annotate("",xy=(x+2.48,0.5),xytext=(x+2.08,0.5),arrowprops=dict(arrowstyle="->",lw=0.8,color="#16354a"))
+fig.tight_layout(pad=0.05); fig.savefig("wu_pipeline.pdf")
