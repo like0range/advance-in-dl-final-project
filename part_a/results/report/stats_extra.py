@@ -1,7 +1,7 @@
 """Extra statistics for the Part A report (no inference): paper-level bootstrap CIs, paired tests, per-family and
 per-role value recall. Reads the frozen held-out evaluation folders; writes stats_extra.json.
 
-  python stats_extra.py [--evals DIR ...]
+  python stats_extra.py [label=eval_folder ...]   (reads ../eval; set PARTA_EVAL_DIR to use another folder)
 """
 import csv
 import json
@@ -11,7 +11,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-EV = Path(r'C:/Users/vikve/DL_Final_Project/local_run/RoCktNet_PartA_Starter/results/v2_eval')
+import os
+EV = Path(os.environ.get('PARTA_EVAL_DIR', Path(__file__).resolve().parent.parent / 'eval'))  # results/eval
 SYSTEMS = {  # label: (eval folder, method)
     '7B plain': ('v2_test_f1_7b__heldout_goldv4', 'plain'),
     '7B structured': ('v2_test_f1_7b__heldout_goldv4', 'structured'),
