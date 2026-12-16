@@ -31,24 +31,43 @@ across three fine-tuned detectors and a contour baseline (Sec.~\ref{sec:b-method
 evaluated with five paper-level folds and on a fixed historical split (Sec.~\ref{sec:b-results});
 (4) learned and DINOv2-assisted port heads, hybrid OCR and direction-recovery rules, with an endpoint-level audit of
 every predicted directed edge (Sec.~\ref{sec:b-dir}); and (5) negative results with causes and fixes (Sec.~\ref{sec:b-neg}).
-The detection architectures, Tesseract and DINOv2 are existing methods; our work is their adaptation to functional
-diagrams, the port and consensus logic, and the evaluation.
+Table~\ref{tab:b-novel} separates the existing methods we build on from what is new in Part B.
 
 % ----------------------------------------------------------------------
-\subsection{Dataset generation}
+\subsection{Ground truth: collection, annotation and use}
 \label{sec:b-data}
-No course test set for block diagrams was available, so we built one. We collected 35 published raster diagrams, one
-per paper, covering RF transceivers, ADCs, PLLs, power converters, image sensors and other mixed-signal systems; each
-image keeps its paper title, figure number and URL. In a MATLAB annotation tool we drew a box around every functional
-block, typed the label shown in the figure, and clicked each visible wire contact on the block as a port. Annotation is
-at the functional level: a pixel array is one block, not hundreds of pixel cells (Fig.~\ref{fig:b-cmos}, left). Ports are
-points near the block-wire interface and need not lie on a perfect rectangle.
+\emph{Collection.} The course test set for block diagrams was not available, so we built our own. We collected 35
+published raster diagrams, one per paper, covering RF transceivers, ADCs, PLLs, power converters, image sensors and
+other mixed-signal systems. Each image keeps its paper title, figure number and URL, so every reference can be traced
+to its source.
 
-Papers were split by normalized title (seed 42) into 25 training, 5 validation and 5 test diagrams
-(Table~\ref{tab:b-data}). The exporter checks that every image appears once and that every box lies inside its image,
-and writes one-class YOLO and COCO files; block names are labels, not detector classes. For the five test diagrams we
-also annotated 31 external terminals and two parent groups (FPGA, MPPT) as metadata; these are not scored. There was
-one annotator and no agreement study, so box boundaries and granularity carry reference uncertainty.
+\emph{Annotation.} Each diagram was annotated by hand in an interactive MATLAB tool, in four steps:
+(1) draw a box around each functional block by clicking two corners; (2) type the block's label exactly as printed;
+(3) click every visible point where a wire touches that block, which records a port; (4) save one JSON file per diagram
+in zero-based original-image pixels (origin at the top left). Every block gets an ID (\texttt{b01}, \texttt{b02},
+\dots) and every port an ID bound to its block (\texttt{b01\_p01}, \dots). This binding is what lets us score a port
+only when it belongs to the right block, and what the tracer later uses to follow wires between blocks.
+Fig.~\ref{fig:b-gt} shows one annotated diagram: the bridge rectifier is block \texttt{b01} with box
+$[370,226,497,514]$ and four ports at $(380,358)$, $(382,385)$, $(489,233)$ and $(489,506)$.
+
+Annotation is at the \emph{functional} level: a pixel array is one block, not hundreds of pixel cells, and a
+schematic fragment that performs one function is one block. Ports are points near the visible block--wire interface
+and need not lie on a perfect rectangle. No segmentation masks or wire paths were annotated. For the five test
+diagrams we also annotated 31 external terminals and two parent groups (FPGA, MPPT) as metadata; these are not scored.
+There was one annotator and no agreement study, so box boundaries and granularity carry reference uncertainty.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/partb/ground_truth_example.pdf}
+\caption{Ground truth for the powerline energy harvester (Fig.~4, DOI 10.3390/app152211954). Left: published figure.
+Right: manual annotation. Green boxes are functional blocks; red dots are port points, each bound to its block ID.}
+\label{fig:b-gt}
+\end{figure*}
+
+\emph{Split.} Papers were grouped by normalized title (Unicode NFKC, case folding), shuffled with seed 42 and split
+into 25 training, 5 validation and 5 test diagrams, so no paper appears in two partitions (Table~\ref{tab:b-data}).
+The exporter checks that every image appears once and that every box has positive size inside its image, and draws
+the exported labels back onto the validation images to verify the coordinate conversion.
 
 \begin{table}[t]
 \caption{Block-diagram corpus and fixed split.}
@@ -64,6 +83,43 @@ Validation & 5 & 33 & 83 & 31\\
 Test (historical) & 5 & 37 & 135 & 34\\
 \midrule
 Total & 35 & 276 & 903 & 254\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Conversion for training.} Every reference box gets the single class \texttt{block}; block names are labels, not
+detector classes. For a box $(x_1,y_1,x_2,y_2)$ in a $W\times H$ image, the YOLO export writes class 0 and
+\begin{equation}
+\left(\frac{x_1+x_2}{2W},\ \frac{y_1+y_2}{2H},\ \frac{x_2-x_1}{W},\ \frac{y_2-y_1}{H}\right).
+\end{equation}
+The COCO export writes category 1 and $[x_1,y_1,x_2-x_1,y_2-y_1]$ in pixels; Faster R-CNN reads the same boxes as
+$(x_1,y_1,x_2,y_2)$ tensors with class 1, keeping 0 for background. All predictions are mapped back to one common
+one-class COCO format for scoring.
+
+\emph{How the ground truth is used.} Table~\ref{tab:b-gtuse} lists, for each component, which annotations train or
+tune it and which only score it. Training boxes are the only supervision for the learned detectors, and training port
+points the only supervision for the learned port heads. Validation annotations choose checkpoints, cutoffs and
+profiles. Test annotations are used only for scoring, except in the clearly labelled \emph{manual-box} controls, which
+feed the reference boxes to the OCR and port search on purpose to measure those stages alone.
+
+\begin{table}[t]
+\caption{How the reference annotations enter each component.}
+\label{tab:b-gtuse}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}p{0.37\columnwidth}>{\raggedright\arraybackslash}p{0.35\columnwidth}@{}}
+\toprule
+Component & Training / selection & Test\\
+\midrule
+Learned detectors & Training boxes supervise class and box regression; validation AP$_{50}$ picks the checkpoint. &
+Boxes score AP; nothing from test enters inference.\\
+OpenCV contours & No training; validation boxes pick the contour profile. & Boxes score AP.\\
+Geometric ports & Manual validation boxes and ports pick the search profile. & Ports score port F1; manual-box run gives the ceiling.\\
+Score cutoffs & Validation port F1 picks one cutoff per detector. & Applied once.\\
+Learned port heads & Training ports supervise heatmaps or side logits and offsets; validation picks thresholds. &
+Ports scored against manual points.\\
+OCR & Manual validation crops pick the Tesseract mode; training labels build the vocabulary. & Labels score exact
+recovery; manual crops isolate reading errors.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -84,32 +140,82 @@ edges.}
 \label{fig:b-pipeline}
 \end{figure*}
 
-\emph{Block detectors.} All learned detectors start from pretrained weights (COCO for YOLO11-S and Faster R-CNN), are fine-tuned as one-class detectors on the 25 training
-diagrams, and are rescored with the same COCO evaluator. \textbf{YOLOv6-N}~\cite{yolov6} (640~px, batch 8, 120 epochs)
-uses the epoch-100 checkpoint. \textbf{YOLO11-S}~\cite{yolo11} (640~px, batch 8, 120 epochs, mosaic off for the last
-15) uses epoch 60. \textbf{Faster R-CNN}~\cite{frcnn} with a ResNet-50~\cite{resnet} FPN~\cite{fpn} v2 backbone (640~px, batch 2,
-40 epochs, AdamW~\cite{adamw} $10^{-4}$, cosine schedule) uses epoch 2. Checkpoints maximize validation AP$_{50}$, then AP$_{50:95}$. Inference
-keeps up to 100 boxes per image at score $\geq 0.001$.
+\emph{Common detector interface.} Every box source takes the whole diagram and returns boxes with scores in original
+pixels, sorted by score, at most 100 per image. The same OCR and the same port search then run on every source, so
+differences in ports come only from the boxes. Table~\ref{tab:b-detectors} summarizes the four pipelines.
 
-\emph{Contour baseline.} An \textbf{OpenCV}~\cite{opencv} detector needs no training. It thresholds the grayscale image
-(adaptive Gaussian, $41\times41$, offset 9), closes gaps with a $3\times3$ kernel, takes contour bounding boxes, rejects
-implausible sizes, aspect ratios and fill, and ranks the rest by
+\begin{table}[t]
+\caption{The four box-source pipelines. All learned detectors are fine-tuned on the 25 training diagrams as one-class
+detectors.}
+\label{tab:b-detectors}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\columnwidth}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}>{\raggedright\arraybackslash}p{0.17\columnwidth}@{}}
+\toprule
+Source & Model / start & Training & Picked / cut\\
+\midrule
+YOLOv6-N & One-stage; pretrained nano & 640 px, batch 8, 120 epochs & Epoch 100 / 0.40\\
+YOLO11-S & One-stage; official \texttt{yolo11s.pt} (COCO) & 640 px, batch 8, 120 epochs, mosaic off last 15 & Epoch 60 / 0.75\\
+Faster R-CNN & Two-stage; ResNet-50 FPN v2 (COCO), new 2-class head & 640 px, batch 2, 40 epochs, AdamW $10^{-4}$,
+cosine & Epoch 2 / 0.75\\
+OpenCV & Contours; no learning & Profile chosen from 6 on validation AP & -- / 0.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{YOLOv6-N}~\cite{yolov6}. A convolutional backbone extracts multi-scale features, a neck aggregates them, and a
+dense head predicts a class score and box at every location. We keep its architecture and loss, export our boxes as
+class-0 YOLO labels, and fine-tune the pretrained nano model. The checkpoint with the best validation AP$_{50}$
+(epoch 100) is kept. At inference the upstream evaluator keeps candidates with confidence $\geq0.001$; we convert its
+records from image names to the common COCO IDs.
+
+\emph{YOLO11-S}~\cite{yolo11}. The same one-stage design with a newer backbone and neck. We start from the official
+COCO weights, set one class, and fine-tune with seed 42. Checkpoints are saved every ten epochs and rescored with
+\emph{our} COCO evaluator, not the Ultralytics one, so all detectors are judged the same way; the rule is best
+validation AP$_{50}$, then AP$_{50:95}$, then earliest epoch (epoch 60). Inference uses confidence $0.001$, NMS IoU
+0.65 and 100 boxes. Two neck feature maps entering the detection head are also kept, frozen, for the learned port
+heads.
+
+\emph{Faster R-CNN}~\cite{frcnn}. A two-stage detector: a ResNet-50~\cite{resnet} backbone with a feature pyramid
+network~\cite{fpn} extracts features, a region proposal network suggests candidate regions, and a second head
+classifies each region and refines its box. We load TorchVision's COCO-pretrained model and replace the final box
+predictor with a two-class one (background, block). The loss is the sum of the proposal and region classification and
+regression losses, optimized with AdamW~\cite{adamw}. Validation AP$_{50}$ peaked at epoch 2 (85.20\%), which we keep;
+a later epoch had higher AP$_{50:95}$ but lower AP$_{50}$.
+
+\emph{OpenCV contour baseline}~\cite{opencv}. A training-free detector that finds closed rectangular outlines:
+(1) convert to grayscale and downsample if the long side exceeds 1024~px;
+(2) threshold with adaptive Gaussian thresholding ($41\times41$ window, offset 9) and close small gaps with a
+$3\times3$ kernel;
+(3) take the bounding rectangle of each contour and reject sides under 10~px, aspect ratios over 14, area fractions
+outside $[0.0015, 0.85]$, contour fill under 0.35, and polygons with fewer than 3 or more than 10 vertices;
+(4) score each candidate with our rule
 \begin{equation}
 s_{\mathrm{cv}} = 0.65f + 0.25q + 0.10\min(1, a/0.015),
 \end{equation}
-with fill $f$, shape factor $q$ (1 for quadrilaterals, else 0.8) and area fraction $a$. The profile was chosen from
-six on validation AP.
+where $f$ is the contour fill, $q$ is 1 for quadrilaterals and 0.8 otherwise, and $a$ is the area fraction; then
+remove near-duplicates at IoU $\geq0.85$ and keep the top 100. The score rewards filled, rectangular regions of
+reasonable size; it is a ranking, not a probability.
 
-\emph{Geometric port search.} Ports are where wires leave a block. We resize the image to a long side of 1024~px,
-binarize it (Otsu~\cite{otsu}), and open it with $1\times7$ and $7\times1$ kernels to get horizontal and vertical stroke
-maps $H$ and $V$. For each point $p(t)$ on a box edge with outward normal $n$, we sample the matching stroke map $S$
-($H$ on left/right edges, $V$ on top/bottom) along a short ray (Fig.~\ref{fig:b-ports}):
+\emph{Geometric port localization.} Ports are where wires leave a block, so we look for straight strokes that start at
+the box edge and run outward (Fig.~\ref{fig:b-ports}). The same five steps run on boxes from every source:
+(1) resize the image to a long side of 1024~px, keeping the scale factors;
+(2) binarize it with Otsu's threshold~\cite{otsu} and open it with $1\times7$ and $7\times1$ kernels, giving
+horizontal and vertical stroke maps $H$ and $V$ that keep straight wires and drop text and short marks;
+(3) for each point $p(t)$ on a box edge with outward normal $n$, sample the matching stroke map $S$ ($H$ on left and
+right edges, $V$ on top and bottom) along a short ray,
 \begin{equation}
-r(t) = \frac{1}{|D|}\sum_{d\in D}\mathbf{1}\left[S\big(p(t)+d\,n\big)>0\right],\quad D=\{2,\dots,R\}.
+r(t) = \frac{1}{|D|}\sum_{d\in D}\mathbf{1}\left[S\big(p(t)+d\,n\big)>0\right],\quad D=\{2,\dots,R\},
 \end{equation}
-A position is a hit if $r(t)\geq\tau$ and ink appears in the first three samples. Neighbouring hits are grouped, groups
-wider than 12~px are rejected, and each group returns one port on the box edge. On manual validation
-boxes we chose $R=10$, $\tau=0.8$ from four profiles; the setting is frozen for every box source.
+and accept $t$ if the ray has at least five samples inside the image, ink in one of its first three samples, and
+$r(t)\geq\tau$;
+(4) group accepted positions that are at most 2~px apart, reject groups wider than 12~px (a box outline or text, not a
+wire), and return each group's median position on the box edge as one port;
+(5) drop ports within 5~px of a kept port on the same box, map coordinates back to the original image, and give each
+port an ID bound to its box. The offset starts at 2~px so the box outline itself is not counted. On manual validation
+boxes we compared four profiles, $(R,\tau)\in\{(10,0.8),(16,0.7)\}$ with and without hollow terminal markers, and
+chose $R=10$, $\tau=0.8$ without markers; the setting is frozen for every box source. The search finds where wires
+meet a block but not which way the signal flows.
 
 \begin{figure}[t]
 \centering
@@ -146,6 +252,40 @@ in page-segmentation mode 6 (chosen over modes 7 and 11 on validation crops). Th
 border-connected marks, long strokes and large components, falls back to a 6\% inset crop when the result is empty,
 applies a one-edit correction against a vocabulary built from training labels only, and detects summing symbols
 geometrically.
+
+\emph{What is new.} Table~\ref{tab:b-novel} separates the methods we reuse from what we built. The detection
+architectures, thresholding, morphology, Tesseract, DINOv2, focal loss and box averaging all exist. What Part B adds
+is the functional-level ground truth with block-bound ports, the port localizer and the block-associated port metric,
+the finding that extra boxes cause most false ports, and the box-selection methods built on that finding: cutoffs
+chosen by downstream port F1, and consensus with a fixed detector priority and a wire-contact gate.
+
+\begin{table*}[t]
+\caption{Existing methods we build on versus the contributions of Part B (blocks, ports, labels and direction rules).}
+\label{tab:b-novel}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+Stage & Existing methods used & New in Part B\\
+\midrule
+Ground truth & -- & 35-diagram functional-level corpus; ports as points bound to block IDs; terminals and groups
+on the test split; paper-level split\\
+Block detection & YOLOv6~\cite{yolov6}, YOLO11~\cite{yolo11}, Faster R-CNN~\cite{frcnn}; contours and adaptive
+thresholding~\cite{opencv} & One-class fine-tuning of three detectors under one COCO rescoring; contour candidate
+filters and scoring rule $s_{\mathrm{cv}}$\\
+Port localization & Otsu thresholding~\cite{otsu}, morphological opening & Boundary-ray port search tied to each box;
+port metric that credits a port only on a matched block\\
+Box selection & Score thresholds; voting and weighted box fusion~\cite{wbf} & False-port attribution by box; per-detector
+cutoffs chosen by downstream port F1; Vote4 detector priority and corroboration; Combined wire-contact gate\\
+Learned ports & Heatmap focal loss~\cite{focal,cornernet}; DINOv2~\cite{dinov2} & Side-conditioned boundary head with
+tangential and normal offsets; zero-initialized DINOv2 fusion on frozen detector features\\
+Labels & Tesseract~\cite{tesseract} & Mark cleaning, inset fallback, training-only vocabulary correction,
+summing-symbol test\\
+Direction & Wu's tracer (Sec.~\ref{sec:b-wu}), HAWPv3~\cite{hawp} & Rules G2, H, I on ports the tracer leaves unknown;
+endpoint-level audit of every predicted edge\\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 % ----------------------------------------------------------------------
 \subsection{Evaluation protocol}
