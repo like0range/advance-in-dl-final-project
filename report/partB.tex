@@ -1,10 +1,604 @@
 % ======================================================================
-% PART B  (placeholder: ~7 pages, to be merged by the team)
+% PART B  (target: 6-7 pages in the IEEE two-column conference format)
+% Author of Part B blocks, ports, OCR, consensus and direction rules: Nicholas Tetteh Ofoe.
+% The net tracer and Sec. \ref{sec:b-wu} (connectivity and direction) are Yichang Wu's component and text.
 % ======================================================================
 \section{Part B: Functional Block Diagrams}
 \label{sec:partb}
-% TODO(Part B): paste Part B here. Required contents (course instructions):
-%   motivation (why) and strategy (what); methodology in detail (how) with block diagrams/charts;
-%   comprehensive, comparative, quantitative results (tables and figures);
-%   negative or unexpected results with hypotheses and fixes.
-\emph{[Part B to be inserted.]}
+
+\subsection{Motivation and strategy}
+RoCktNet~\cite{rocktnet} parses component-level schematics: symbols, wires and orientation for 18 analog component
+classes. The system-level structure of a design is drawn differently. A functional block diagram shows modules such as
+a phase detector, a SAR logic block or a pixel array, labels them with text, and connects them with wires, buses and
+arrows. Recognizing transistors does not tell us which region is one functional module or where a signal crosses a
+module boundary. Part B (Option~1 of the course brief) therefore asks for blocks, labels, ports, directed connections
+and hierarchy.
+
+Given a raster diagram $I\in\mathbb{R}^{H\times W\times 3}$, our component returns a set of candidate blocks
+$\widehat{\mathcal B}=\{(\hat b_i, s_i, \hat\ell_i, \widehat{\mathcal P}_i)\}_{i=1}^{M}$, where $\hat b_i$ is a box,
+$s_i$ a score, $\hat\ell_i$ an OCR label and $\widehat{\mathcal P}_i$ the points where wires touch the block. Every port
+belongs to a block, so a port counts as correct only if its block is correct. Yichang Wu's component then follows the
+wires between these ports, builds nets and infers directed edges (Sec.~\ref{sec:b-wu}); we add rules that recover
+more directions on top of it (Sec.~\ref{sec:b-dir}).
+
+Our strategy is to treat box proposals as the main lever. Early experiments showed that more than 90\% of false ports
+came from boxes that matched no real block, so the pipeline is built around choosing boxes for downstream port
+quality rather than for detection AP. The contributions of Part B are:
+(1) a manually annotated corpus of 35 diagrams with blocks, ports and labels (Sec.~\ref{sec:b-data});
+(2) a shared geometric port localizer, OCR and block-associated port metric that work with any box source, compared
+across three fine-tuned detectors and a contour baseline (Sec.~\ref{sec:b-method});
+(3) an error attribution and downstream-driven score filtering, followed by detector consensus (Vote4, Combined)
+evaluated with five paper-level folds and on a fixed historical split (Sec.~\ref{sec:b-results});
+(4) learned and DINOv2-assisted port heads, hybrid OCR and direction-recovery rules, with an endpoint-level audit of
+every predicted directed edge (Sec.~\ref{sec:b-dir}); and (5) negative results with causes and fixes (Sec.~\ref{sec:b-neg}).
+The detection architectures, Tesseract and DINOv2 are existing methods; our work is their adaptation to functional
+diagrams, the port and consensus logic, and the evaluation.
+
+% ----------------------------------------------------------------------
+\subsection{Dataset generation}
+\label{sec:b-data}
+No course test set for block diagrams was available, so we built one. We collected 35 published raster diagrams, one
+per paper, covering RF transceivers, ADCs, PLLs, power converters, image sensors and other mixed-signal systems; each
+image keeps its paper title, figure number and URL. In a MATLAB annotation tool we drew a box around every functional
+block, typed the label shown in the figure, and clicked each visible wire contact on the block as a port. Annotation is
+at the functional level: a pixel array is one block, not hundreds of pixel cells (Fig.~\ref{fig:b-cmos}, left). Ports are
+points near the block-wire interface and need not lie on a perfect rectangle.
+
+Papers were split by normalized title (seed 42) into 25 training, 5 validation and 5 test diagrams
+(Table~\ref{tab:b-data}). The exporter checks that every image appears once and that every box lies inside its image,
+and writes one-class YOLO and COCO files; block names are labels, not detector classes. For the five test diagrams we
+also annotated 31 external terminals and two parent groups (FPGA, MPPT) as metadata; these are not scored. There was
+one annotator and no agreement study, so box boundaries and granularity carry reference uncertainty.
+
+\begin{table}[t]
+\caption{Block-diagram corpus and fixed split.}
+\label{tab:b-data}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Partition & Diagrams & Blocks & Ports & Labels\\
+\midrule
+Training & 25 & 206 & 685 & 189\\
+Validation & 5 & 33 & 83 & 31\\
+Test (historical) & 5 & 37 & 135 & 34\\
+\midrule
+Total & 35 & 276 & 903 & 254\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------
+\subsection{Methodology}
+\label{sec:b-method}
+Fig.~\ref{fig:b-pipeline} shows the final pipeline. Four box sources propose blocks; each is cut at a score chosen on
+validation; consensus keeps corroborated boxes; ports and labels are extracted from the kept boxes; and the export is
+handed to the tracer with stable image, block and port IDs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/partb/consensus_pipeline.pdf}
+\caption{Part B pipeline. Four box sources are filtered at validation-selected cutoffs and combined by consensus;
+shared OCR and the boundary port search run on the kept boxes; Wu's tracer and our direction rules build directed
+edges.}
+\label{fig:b-pipeline}
+\end{figure*}
+
+\emph{Block detectors.} All learned detectors start from pretrained weights (COCO for YOLO11-S and Faster R-CNN), are fine-tuned as one-class detectors on the 25 training
+diagrams, and are rescored with the same COCO evaluator. \textbf{YOLOv6-N}~\cite{yolov6} (640~px, batch 8, 120 epochs)
+uses the epoch-100 checkpoint. \textbf{YOLO11-S}~\cite{yolo11} (640~px, batch 8, 120 epochs, mosaic off for the last
+15) uses epoch 60. \textbf{Faster R-CNN}~\cite{frcnn} with a ResNet-50~\cite{resnet} FPN~\cite{fpn} v2 backbone (640~px, batch 2,
+40 epochs, AdamW~\cite{adamw} $10^{-4}$, cosine schedule) uses epoch 2. Checkpoints maximize validation AP$_{50}$, then AP$_{50:95}$. Inference
+keeps up to 100 boxes per image at score $\geq 0.001$.
+
+\emph{Contour baseline.} An \textbf{OpenCV}~\cite{opencv} detector needs no training. It thresholds the grayscale image
+(adaptive Gaussian, $41\times41$, offset 9), closes gaps with a $3\times3$ kernel, takes contour bounding boxes, rejects
+implausible sizes, aspect ratios and fill, and ranks the rest by
+\begin{equation}
+s_{\mathrm{cv}} = 0.65f + 0.25q + 0.10\min(1, a/0.015),
+\end{equation}
+with fill $f$, shape factor $q$ (1 for quadrilaterals, else 0.8) and area fraction $a$. The profile was chosen from
+six on validation AP.
+
+\emph{Geometric port search.} Ports are where wires leave a block. We resize the image to a long side of 1024~px,
+binarize it (Otsu~\cite{otsu}), and open it with $1\times7$ and $7\times1$ kernels to get horizontal and vertical stroke
+maps $H$ and $V$. For each point $p(t)$ on a box edge with outward normal $n$, we sample the matching stroke map $S$
+($H$ on left/right edges, $V$ on top/bottom) along a short ray (Fig.~\ref{fig:b-ports}):
+\begin{equation}
+r(t) = \frac{1}{|D|}\sum_{d\in D}\mathbb{1}\left[S\big(p(t)+d\,n\big)>0\right],\quad D=\{2,\dots,R\}.
+\end{equation}
+A position is a hit if $r(t)\geq\tau$ and ink appears in the first three samples. Neighbouring hits are grouped, groups
+wider than 12~px are rejected, and each group returns one port on the box edge. On manual validation
+boxes we chose $R=10$, $\tau=0.8$ from four profiles; the setting is frozen for every box source.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/port_search.pdf}
+\caption{Geometric port search. Rays along the outward normal that stay on a straight stroke yield a port on the box
+edge; rays without stroke support are rejected.}
+\label{fig:b-ports}
+\end{figure}
+
+\emph{Score filtering.} Each detector has its own score scale, so for each we swept 23 cutoffs and chose the one with
+the highest pooled port F1 on validation (ties: higher recall, then lower cutoff). The cutoffs are 0.85 (OpenCV), 0.75
+(YOLO11-S, Faster R-CNN) and 0.40 (YOLOv6-N).
+
+\emph{Detector consensus.} \textbf{Vote4} visits the filtered boxes of OpenCV, YOLO11-S, Faster R-CNN and YOLOv6-N in that
+priority order. A box is kept if at least one other detector has a box with IoU $\geq 0.5$, and is dropped if it
+duplicates a kept box; kept boxes keep their original coordinates. \textbf{Combined} adds a gate (when the only support
+is YOLOv6-N plus one detector, it requires IoU $\geq 0.7$ and at least two port contacts) and replaces each accepted
+group $G$ by a score-weighted average box, a simplified form of weighted box fusion~\cite{wbf},
+\begin{equation}
+\bar b = \frac{\sum_{j\in G} \max(s_j,10^{-6})\, b_j}{\sum_{j\in G}\max(s_j,10^{-6})}.
+\end{equation}
+Fused boxes get ordinal scores $1-i/M$ in selection order. Ports and labels are recomputed on the kept boxes.
+
+\emph{Learned port heads.} To test whether learning beats the geometric rule, we trained two heads on frozen
+features, with the boxes held fixed. The \emph{heatmap head} projects two YOLO11-S neck features to 32 channels each,
+fuses them and predicts a $192\times192$ port heatmap trained with a Gaussian-target focal loss~\cite{focal,cornernet} ($\sigma=1.5$). The
+\emph{boundary head} samples features at 48 points per box side and three normal offsets and predicts a port logit plus
+tangential and normal offsets (focal plus smooth-L1~\cite{fastrcnn} loss), with box jitter during training. Each head also has a
+variant that adds frozen DINOv2 ViT-S/14 patch features~\cite{dinov2}, with a zero-initialized projection so it starts
+identical to the YOLO-only head. Peak confidence and assignment radius are chosen on validation.
+
+\emph{OCR.} Each kept box is cropped, contrast-stretched, enlarged $3\times$ and read by Tesseract~5.5.4~\cite{tesseract}
+in page-segmentation mode 6 (chosen over modes 7 and 11 on validation crops). The \emph{hybrid} reader first removes
+border-connected marks, long strokes and large components, falls back to a 6\% inset crop when the result is empty,
+applies a one-edit correction against a vocabulary built from training labels only, and detects summing symbols
+geometrically.
+
+% ----------------------------------------------------------------------
+\subsection{Evaluation protocol}
+\label{sec:b-setup}
+\emph{Metrics.} Box quality is COCO AP$_{50}$ and AP$_{50:95}$~\cite{coco}. For ports, each predicted box is matched
+greedily to at most one reference block at IoU $\geq0.5$. Inside a matched block, predicted and reference ports are
+matched one-to-one (maximum bipartite matching) within 8~px at the 1024-px scale. Every port on an unmatched box is a
+false positive and every port of a missed block is a false negative, so a wrong box gets no credit for touching a real
+wire. We report pooled precision, recall and F1 over all diagrams; \textbf{pooled port F1 is the primary endpoint}.
+OCR counts exact matches (NFKC, case and whitespace normalized) over the 34 labelled test blocks.
+
+\emph{Two evaluation settings.} (i) \emph{Historical split}: all cutoffs and profiles are chosen on the 5 validation
+diagrams and applied once to the 5 test diagrams. These test diagrams were inspected during earlier rounds, and
+the filtering and ablations were motivated by test failures, so this split is not a clean held-out test. (ii)
+\emph{Five-fold development}: to reduce dependence on five images, we excluded the test diagrams and split the other
+30 papers into five outer folds of six; each fold trains on 19 papers and selects checkpoints and cutoffs on 5 inner
+validation papers. Each paper is predicted once. Recipe comparisons reused these folds, so they are also exploratory.
+
+% ----------------------------------------------------------------------
+\subsection{Results}
+\label{sec:b-results}
+\emph{Block detection.} Table~\ref{tab:b-det} gives box AP. Faster R-CNN leads test AP$_{50}$ (57.49\%) and
+AP$_{50:95}$ (39.48\%). All learned detectors drop by 27--34 points from validation to test, while OpenCV stays near
+53--56\%. AP alone does not predict port quality: Faster R-CNN has the best AP but, below, the worst port F1.
+
+\begin{table}[t]
+\caption{Block detection AP (\%) on the historical split.}
+\label{tab:b-det}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Validation} & \multicolumn{2}{c}{Test}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Method & AP$_{50}$ & AP$_{50:95}$ & AP$_{50}$ & AP$_{50:95}$\\
+\midrule
+YOLOv6-N & 80.48 & 63.39 & 46.22 & 35.80\\
+YOLO11-S & 79.89 & -- & 52.40 & 38.53\\
+Faster R-CNN & \textbf{85.20} & \textbf{68.88} & \textbf{57.49} & \textbf{39.48}\\
+OpenCV & 56.18 & 36.50 & 53.04 & 36.12\\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize YOLO11-S validation AP$_{50:95}$ at the selected epoch was not logged.
+\end{table}
+
+\emph{Where false ports come from.} With the default top-100 boxes, every learned detector produced over 2{,}000 false
+ports on five diagrams (precision 1.7--2.7\%; Table~\ref{tab:b-filter}). Attributing each false port to its box shows
+that 91.6\% (YOLOv6-N), 96.0\% (YOLO11-S), 92.5\% (Faster R-CNN) and 98.9\% (OpenCV) sit on boxes that match no
+reference block. The port search itself is not the main problem; extra boxes are. With \emph{manual} boxes the same
+port search reaches 92.12\% F1 on validation and 56.48\% on test (85 TP, 81 FP, 50 FN), which is the ceiling for
+any box source on this split.
+
+\begin{table}[t]
+\caption{Test ports before and after validation-selected score filtering.}
+\label{tab:b-filter}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Top-100} & \multicolumn{4}{c}{Filtered}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+Method & Cut & FP & F1 & TP & FP & FN & F1\\
+\midrule
+YOLOv6-N & 0.40 & 2{,}197 & 5.0 & 43 & 82 & 92 & 33.1\\
+YOLO11-S & 0.75 & 2{,}427 & 4.6 & 39 & 52 & 96 & 34.5\\
+Faster R-CNN & 0.75 & 2{,}895 & 3.3 & 40 & 155 & 95 & 24.2\\
+OpenCV & 0.85 & 369 & 25.0 & 57 & 93 & 78 & \textbf{40.0}\\
+\midrule
+Manual boxes & -- & 81 & 56.5 & 85 & 81 & 50 & 56.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Score filtering.} Filtering raised test F1 for every source while lowering recall. YOLO11-S cut false ports by
+97.9\% (2{,}427 to 52) and kept 39 of its 60 true ports. Filtered OpenCV gives the best single-source test F1 (40.0\%),
+although its AP$_{50}$ ranks second. Per-diagram F1 varies widely (Fig.~\ref{fig:b-perimage}): the learned detectors
+reach 70--85\% on the wireless-power (IWPT) diagram but score zero on the CMOS sensor. A diagram bootstrap~\cite{bootstrap} over all
+$5^5$ resamples gives exploratory 95\% intervals of 34.4--48.2\% for OpenCV and 7.7--66.1\% for YOLO11-S; every paired
+OpenCV-minus-detector interval includes zero, so five diagrams cannot rank the single detectors.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/per_image_f1.pdf}
+\caption{Filtered test port F1 per diagram. The learned detectors fail on the CMOS sensor, where only OpenCV proposes
+the macro blocks; Vote4 loses them too.}
+\label{fig:b-perimage}
+\end{figure}
+
+\emph{Granularity.} Fig.~\ref{fig:b-cmos} shows why the CMOS diagram fails. The reference treats the pixel array, CDS
+row and latches as macro blocks. YOLO11-S, trained on only 25 diagrams, boxes the individual pixel cells instead and
+recovers none of the 52 reference ports. OpenCV finds several macro regions (17 of 52 ports) but also
+keeps small cells.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/partb/cmos_overlay.pdf}
+\caption{CMOS image-sensor diagram (DOI 10.3390/s140711825). Left: 12 manual functional-level blocks. Middle: filtered
+YOLO11-S boxes on pixel cells. Right: filtered OpenCV boxes, including several macro blocks and some cells.}
+\label{fig:b-cmos}
+\end{figure*}
+
+\emph{Detector consensus.} Table~\ref{tab:b-fusion} compares consensus with YOLO11-S, the best single detector in the
+five-fold development setting (54.30\% vs.\ 53.18\% for Faster R-CNN and 49.66\% for OpenCV). On development, Vote4
+adds 100 true ports and removes 23 false ones, raising F1 by 10.74 points (paired diagram bootstrap 95\% CI
+[5.19, 17.83]). Combined adds 1.54 points over Vote4, but its interval [$-1.26$, 4.15] includes zero. On the
+historical test split, Vote4 is best (44.09\%) and Combined falls to 37.59\%, although Combined was the pre-specified
+primary method.
+
+\begin{table}[t]
+\caption{Pooled port results for consensus (\%). Dev.\ = five outer folds over 30 papers (768 ports); test = historical
+split (135 ports).}
+\label{tab:b-fusion}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Development} & \multicolumn{3}{c}{Historical test}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & TP/FP/FN & F1 & Macro & TP/FP/FN & F1 & Gap\\
+\midrule
+YOLO11-S & 379/249/389 & 54.3 & 51.8 & 39/52/96 & 34.5 & 0\%\\
+OpenCV & -- & 49.7 & -- & 57/93/78 & 40.0 & --\\
+Vote4 & 479/226/289 & 65.0 & 64.1 & 56/63/79 & \textbf{44.1} & 44\%\\
+Combined & 487/208/281 & \textbf{66.6} & \textbf{64.3} & 50/81/85 & 37.6 & 14\%\\
+\midrule
+Manual boxes & 634/163/134 & 81.0 & -- & 85/81/50 & 56.5 & 100\%\\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize Gap = share of the YOLO11-S-to-manual-box F1 gap that is closed. Vote4 closes 40\% of
+it on development. Fused boxes have ordinal scores, so their AP is not comparable and is omitted.
+\end{table}
+
+The absolute numbers move a lot between settings, but one quantity is stable: the share of the gap between YOLO11-S
+and manual boxes that consensus recovers. Vote4 closes 40\% of that gap on development
+($10.74/26.72$) and 44\% on test ($9.58/21.97$) (Fig.~\ref{fig:b-gap}). This is the most robust result of Part~B:
+choosing boxes by agreement recovers a bit less than half of what perfect boxes would give.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/gap_closure.pdf}
+\caption{Pooled port F1 for YOLO11-S, consensus and the manual-box ceiling. Development and test differ in training
+sets and populations; the share of the gap closed by Vote4 (40\% and 44\%) is the comparable quantity.}
+\label{fig:b-gap}
+\end{figure}
+
+How consensus helps also differs by setting. Against the best test detector, filtered OpenCV, Vote4 finds the same
+number of true ports (56 vs.\ 57) and removes 30 false ones (63 vs.\ 93): on test, consensus acts as a false-positive
+filter. Per diagram (Fig.~\ref{fig:b-perimage}), Vote4 gains on the split-capacitor ADC (14 TP vs.\ 10 for OpenCV) and
+the asynchronous ADC (15 vs.\ 10) but drops the CMOS macro blocks that only OpenCV proposed (1 TP vs.\ 17). The CMOS
+sensor accounts for 51 of Combined's 85 missed ports and the asynchronous ADC for 45 of its 81 false ports.
+
+\emph{Learned port heads.} With YOLO11-S boxes fixed, no learned head beat the geometric search on validation
+(Table~\ref{tab:b-heads}), so none passed our selection rule. The DINOv2 heatmap scored best on test (38.68\%) but
+6.92 points worse on validation, so choosing it would have meant choosing on test. Adding DINOv2 helped the boundary
+head on both splits (+6.8 and +2.2 points). DINOv2 verification of OpenCV ports helped on validation and hurt on test.
+
+\begin{table}[t]
+\caption{Port F1 (\%) with fixed boxes: geometric search vs.\ learned heads.}
+\label{tab:b-heads}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Boxes & Port method & Val. & Test\\
+\midrule
+YOLO11-S & Geometric & \textbf{68.57} & 34.51\\
+ & Heatmap & 61.07 & 34.38\\
+ & Heatmap + DINOv2 & 61.65 & 38.68\\
+ & Boundary head & 60.87 & 34.23\\
+ & Boundary head + DINOv2 & 67.63 & 36.45\\
+\midrule
+OpenCV & Geometric & 62.07 & \textbf{40.00}\\
+ & DINOv2 verification & 64.29 & 36.51\\
+ & DINOv2 verif.\ + recovery & 64.79 & 37.25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Labels.} With top-100 boxes, plain OCR read 8--10 of 34 test labels, and only 11 with manual boxes, so
+recognition, not localization, limits labels. The hybrid reader adds two exact labels for YOLO11-S (9 to 11) and three
+for Combined (9 to 12, 35.3\% recovery; Table~\ref{tab:b-ocr}). Combined matches six more labelled blocks than YOLO11-S
+but reads only one more correctly. On development, hybrid OCR recovered 92 of 220 labels and none of the 57 labels that
+depend on context, even with manual boxes.
+
+\begin{table}[t]
+\caption{Test label recovery (34 labelled blocks).}
+\label{tab:b-ocr}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Boxes & Reader & Matched & Exact & Recovery\\
+\midrule
+YOLO11-S & Inset & 15 & 9 & 26.5\%\\
+YOLO11-S & Hybrid & 15 & 11 & 32.4\%\\
+Combined & Inset & 21 & 9 & 26.5\%\\
+Combined & Hybrid & 21 & \textbf{12} & \textbf{35.3\%}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------
+% Subsection by Yichang Wu, converted from his report "Automatic Recovery of Circuit Connectivity and Signal
+% Direction". His text, figures and numbers are unchanged; edits are limited to LaTeX conversion, cross-references,
+% citations, and "The test" -> "This component" in the opening sentence. His repository link is covered by the
+% team appendix. The table note below Table~\ref{tab:w-results} is a team note, not part of his text.
+% ----------------------------------------------------------------------
+\subsection{Connectivity and signal direction (Y.~Wu)}
+\label{sec:b-wu}
+This component reconstructs electrical nets from circuit diagrams and upstream component and port predictions, then
+infers directed signal edges between modules from visual and semantic evidence. The four test diagrams use the same
+pipeline and parameters. Prediction does not consume manually annotated wires, junctions or directions; human
+references are used for evaluation. On the pooled four-image evaluation, wire, port, net and directed-edge F1 are
+73.3\%, 24.2\%, 16.6\% and 22.2\%, respectively. The directed-edge result is 4 true positives, 0 false positives and
+28 false negatives: 100\% precision but only 12.5\% recall.
+
+\emph{Introduction and scope.} The goal is to turn visual line segments into a machine-readable connectivity
+structure: group electrically connected wires into nets, attach predicted ports to those nets and infer directed
+module-to-module edges. An electrical net is not itself a direction of information flow. When direction evidence is
+missing or conflicting, the system retains an unknown state rather than forcing a direction.
+
+\emph{Inputs and outputs.} The handoff contains four circuit diagrams and filtered upstream component detections and
+port predictions from a teammate's YOLOv6 model. The diagrams depict an adaptive inductive wireless power-transfer
+circuit, an asynchronous SAR ADC, a powerline energy harvester, and a split-capacitor SAR ADC. The upstream confidence
+threshold is 0.40. External ports and hierarchy are not included in the handoff.
+
+For each diagram, the pipeline writes a masked image and OCR-region records, the HAWP input image, HAWP candidate and
+filtered line segments, the combined-line image and residual-source mask, and crossing records. It then writes
+connectivity records and a visualization of predicted nets and port attachments, followed by a directed graph of
+inferred module-to-module edges. Image outputs are PNG; structured records are JSON. Fig.~\ref{fig:w-pipeline}
+summarizes these stages.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_pipeline.pdf}
+\caption{Frozen pipeline from upstream detections to predicted connectivity and signal direction.}
+\label{fig:w-pipeline}
+\end{figure}
+
+\emph{Method.} Image preparation and line extraction: the pipeline converts the image to grayscale, masks predicted
+component boxes, locates and masks text with EasyOCR~\cite{easyocr}, and locally binarizes the masked image.
+HAWPv3~\cite{hawp} proposes line segments. The presentation script specifies an OCR confidence threshold of 0.20, a
+HAWP candidate threshold of 0.05 and a minimum line length of 4 pixels. Candidates inside component or text regions and
+those mostly crossing whitespace are filtered; morphological closing and the largest connected components recover some
+remaining foreground segments.
+
+Crossing classification and nets: horizontal and vertical strokes in the binary image propose crossings. The pipeline
+tests support in four directions and uses the local solid-dot appearance, shape and broken-line geometry to distinguish
+junctions from crossovers. Segments are merged at junctions but continued in their original directions at crossovers.
+Ordinary endpoints are merged by distance, orientation and stroke continuity, and connected groups receive net IDs.
+
+Port attachment: for each predicted port, the system computes the shortest distance to the full length of candidate
+segments, not only to segment endpoints. If the closest segment is within 10 pixels, the port inherits its net ID;
+otherwise it is marked unattached. The output retains the port, module and net associations.
+
+Direction inference: the system revisits arrows near ports, explicit input/output text and the tip and base of
+triangular components. Consistent evidence determines a role; missing or conflicting evidence remains unknown. If a
+net has one output, it can connect to recognized inputs in other modules. For a two-port net, an uncontradicted port
+on another module may be inferred as the sender when the other is a clear receiver. Module-level edges are
+deduplicated by source and destination.
+
+\emph{Experimental design and evaluation.} The experiments were run in a Linux environment using the selected
+connectivity configuration and filtered YOLOv6 detections on four diagrams. Human reference annotations were used for
+alignment and scoring.
+
+Wire F1 is computed over rasterized line points with a 3-pixel bidirectional matching tolerance. Net F1 evaluates
+whether pairs of sampled reference points are correctly assigned to the same net, sampling one of every six
+non-crossing reference points. For port scoring, modules are aligned at box IoU $\geq 0.5$ and ports are matched within
+8 pixels. Port F1 measures position matching and does not by itself establish attachment to the correct net. The
+attachment rate is the fraction of predicted ports that found a line.
+
+Directed edges are scored as ordered module pairs: a hit is a true positive, an extra prediction a false positive, and
+a missed reference a false negative. Pairs whose reference direction is unknown are excluded separately. Overall
+metrics are computed from pooled counts, not a simple mean of per-image F1.
+\begin{equation}
+F_1=\frac{2TP}{2TP+FP+FN}
+\end{equation}
+
+\emph{Results.} Figs.~\ref{fig:w-iwpt}--\ref{fig:w-async} overlay predicted connectivity on the input schematics.
+Colors distinguish predicted nets with attached ports; red crosses mark predicted ports not attached to a line. The
+block and dashed outlines belong to the original drawings, not junction markers. Fig.~\ref{fig:w-iwpt} shows grouped
+paths and an unattached port near the inductive branch; the coverage is consistent with IWPT's 82.4\% wire and 78.5\%
+net F1 in Table~\ref{tab:w-results}. Fig.~\ref{fig:w-split} traces many strokes in the dense capacitor array, yet its
+77.2\% wire F1 and 13.5\% net F1 show that coverage does not ensure correct grouping. Figs.~\ref{fig:w-power}
+and~\ref{fig:w-async} show crosses near the MPPT and sensor and near the input rails and comparator; only 6/20 and
+12/36 predicted ports are linked, respectively. Incorrect grouping, unattached ports and missing direction cues can
+leave directed edges unresolved. The overlays are diagnostic predictions; F1 is computed against reference annotations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_iwpt.png}
+\caption{Predicted connectivity on the adaptive IWPT diagram.}
+\label{fig:w-iwpt}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_split_cap.png}
+\caption{Predicted connectivity on the split-cap SAR diagram (filtered YOLOv6).}
+\label{fig:w-split}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_powerline.png}
+\caption{Predicted connectivity on the powerline energy harvester diagram (filtered YOLOv6).}
+\label{fig:w-power}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/partb/wu_async_sar.png}
+\caption{Predicted connectivity on the asynchronous SAR ADC diagram (filtered YOLOv6).}
+\label{fig:w-async}
+\end{figure}
+
+\begin{table}[t]
+\caption{All F1 values below are percentages. Linked is the number of predicted ports attached to a line; the final
+column is directed-edge TP/FP/FN.}
+\label{tab:w-results}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Image & Wire F1 & Port F1 & Net F1 & Edge F1 & Linked & TP/FP/FN\\
+\midrule
+IWPT & 82.4 & 63.3 & 78.5 & 54.5 & 34/35 & 3/0/5\\
+Async SAR & 31.9 & 13.5 & 12.6 & 15.4 & 12/36 & 1/0/11\\
+Powerline & 74.7 & 0.0 & 42.8 & 0.0 & 6/20 & 0/0/1\\
+Split-cap SAR & 77.2 & 10.7 & 13.5 & 0.0 & 17/19 & 0/0/11\\
+\midrule
+Pooled & 73.3 & 24.2 & 16.6 & 22.2 & 69/110 & 4/0/28\\
+\bottomrule
+\end{tabular}
+\\[2pt]\raggedright\scriptsize Team note: port F1 here uses this subsection's evaluator, which matches ports within 8
+pixels of the original image, greedily by distance, against the reference port file of this evaluation. The block-port
+metric of Sec.~\ref{sec:b-setup} uses 8 pixels at the 1024-px scale and one-to-one maximum matching; on the same YOLOv6
+predictions for these four diagrams it gives 44.6\% (43 TP, 67 FP, 40 FN). The two numbers measure different
+definitions and are not in conflict.
+\end{table}
+
+Table~\ref{tab:w-results} compares the four diagrams. IWPT performs best on all four F1 measures (82.4\% wire,
+63.3\% port, 78.5\% net, and 54.5\% edge). Although 34 of 35 predicted ports attach to a line, five reference directed
+edges are missed. Async SAR has much weaker wire, port, and net F1 (31.9\%, 13.5\%, and 12.6\%); it recovers one
+directed edge and misses eleven. Powerline and split-cap SAR have high wire F1 (74.7\% and 77.2\%) but lower net F1
+(42.8\% and 13.5\%); neither recovers a reference directed edge. Stroke coverage alone is therefore insufficient to
+establish connectivity.
+
+Across all figures, pooled wire, port, net, and edge F1 are 73.3\%, 24.2\%, 16.6\%, and 22.2\%. Directed-edge
+precision is 100\%, but recall is only 12.5\% (4 TP, 0 FP, 28 FN): the few predicted edges are correct while most
+reference edges are missed. The 69/110 linked ports measure attachment coverage, not whether every assigned net is
+correct.
+
+\emph{Limitations and recommended next steps.} The high wire recall and low net precision show that many points from
+separate reference nets were grouped together; detecting a stroke does not by itself establish electrical
+connectivity. Improving junction and crossover handling is a possible way to reduce such merges. The upstream
+predictions lack external terminals, and direction inference covers a limited set of symbols.
+
+\emph{Conclusion.} The pipeline recovers wires, nets, ports, and directed edges from upstream detections. The
+four-diagram evaluation shows useful line coverage, but net grouping and directed-edge recall remain insufficient for
+complete understanding without human review. Future work should reduce false net merges, improve port coverage, and
+validate direction rules on independent data.
+
+% ----------------------------------------------------------------------
+\subsection{Direction recovery on the consensus pipeline}
+\label{sec:b-dir}
+\emph{Relation to Sec.~\ref{sec:b-wu}.} Wu's evaluation uses the filtered YOLOv6 export on the four diagrams in his
+test scope; the CMOS diagram is outside that scope. This subsection runs his tracer on the Combined and YOLO11-S
+exports of Sec.~\ref{sec:b-results} for all five test diagrams. His references are directed \emph{module} pairs;
+no reference exists at the level of individual ports and wires, which is the level of the audit below.
+
+\emph{Rules.} Our three cumulative rules run after Wu's direction pass and act only on ports it leaves unknown; all
+abstain on conflicts. \textbf{G2} differs from his two-port rule in its evidence: it accepts only triangle-orientation
+evidence on one port and checks the connecting wire directly in the raster (length $\geq10$~px, displacement
+$\leq3$~px, no intervening box, $\geq90\%$ ink and $\geq85\%$ segment support). \textbf{H} matches filled or open
+arrowhead templates (score $\geq0.8$) along attached segments, with stroke continuity and port alignment.
+\textbf{I} (experimental) overlaps his one-output rule when the driver is known, adding only a raster route check;
+its new case is a single unknown endpoint with at least two supported sinks.
+
+\emph{Directed edges.} Table~\ref{tab:b-graph} gives cumulative directed block edges on the test split; the Tracer
+column is Wu's pass. The tracer attaches 68\% of Combined ports and 86\% of YOLO11-S ports to nets, but only 8--9\%
+end up in a directed edge. G2 adds one edge per method, arrowheads add one for YOLO11-S, and fanout adds none. Only
+the IWPT and asynchronous ADC diagrams yield any edge.
+
+\begin{table}[t]
+\caption{Directed block edges on the test split (cumulative).}
+\label{tab:b-graph}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Attached & Tracer & +G2 & +H & +I\\
+\midrule
+Combined & 89/131 & 4 & 5 & 5 & 5\\
+YOLO11-S & 78/91 & 2 & 3 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We visually audited all nine predicted edges by inspecting the predicted endpoints on the image. For
+Combined, 3 of 5 follow an explicit arrow, 1 follows a direction implied by comparator polarity, and 1 uses the wrong
+wire; for YOLO11-S, 3 of 4 follow explicit arrows and 1 uses the wrong wire. The wrong-wire case (Fig.~\ref{fig:b-wire})
+connects the right pair of blocks, phase detector to control algorithm, through the wrong input: the lower input is
+driven by the receiver. Module-pair scoring, as in Sec.~\ref{sec:b-wu}, would count this edge as correct, which is
+how a block-level precision of 100\% and a wrong wire can both hold. These nine edges have not yet been scored
+against Wu's module-pair references, so the counts here are proposal precision at the endpoint level, not graph
+recall or F1.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/partb/graph_audit.pdf}
+\caption{Wrong-wire edge on the IWPT diagram. The predicted source (blue) and destination (orange) sit on the lower
+control input, which the receiver drives; the phase detector output enters the upper input.}
+\label{fig:b-wire}
+\end{figure}
+
+% ----------------------------------------------------------------------
+\subsection{Negative and unexpected results: causes and fixes}
+\label{sec:b-neg}
+\emph{Best AP, worst ports.} Faster R-CNN leads test AP$_{50}$ but has the lowest filtered port F1 (24.2\%,
+155 false ports), and its checkpoint is from epoch 2. \emph{Likely cause:} AP$_{50}$ rewards a ranked list; ports need a clean
+set at one cutoff, and a five-image validation set made an early, noisy checkpoint win. \emph{Fix:} select checkpoints
+and cutoffs jointly on downstream port F1, as we did for the cutoffs, over the five development folds.
+
+\emph{Learned heads did not beat geometry.} \emph{Likely cause:} 685 training ports are few for a dense head, and frozen
+features trained for boxes carry little information about where a thin wire meets an edge. \emph{Fix:} train the
+heads across the five folds, unfreeze the last neck stage, and add synthetic diagrams with exact port labels.
+
+\emph{Synthetic data hurt.} Adding 55 synthetic diagrams to YOLOv6-N training lowered validation AP$_{50}$ from 80.48\%
+to 71.86\%. \emph{Cause:} the mixed run had 48 epochs instead of 120 and fewer passes over real images, so the effect
+of synthetic data is not isolated. \emph{Fix:} rerun with equal real-image exposure, then pretrain on synthetic and
+fine-tune on real.
+
+\emph{Combined lost to Vote4 on test.} Combined finds 6 fewer true ports and 18 more false ones. \emph{Hypothesis:}
+averaging coordinates moves box edges off the real wire contacts, so the port search misses them. \emph{Fix and test:}
+run Combined's selection with Vote4's original coordinates on the cached outputs; if F1 returns to about 44\%, the
+averaging is the cause.
+
+\emph{Consensus erases correct singletons.} On the CMOS sensor, Vote4 drops OpenCV's macro blocks because no learned
+detector proposes them. \emph{Fix:} admit uncorroborated OpenCV boxes above a high score when they contain several
+smaller detections, a direct signal of a granularity mismatch.
+
+\emph{Boxes can hide wires.} On IWPT, the unfiltered OpenCV boxes covered 70.5\% of the image (manual: 11.8\%); masking
+them erased wiring in Wu's tracer, and filtering dropped the phase detector. \emph{Fix:} mask only a thin band inside
+each box border, not the whole interior.
+
+\emph{Recovery rules and direction rules.} Rules that restored rejected OpenCV boxes from wire evidence added false
+ports and no true ones on validation, and the three direction rules together added three edges. \emph{Cause:} both
+depend on topology that the boxes and ports have already got wrong. \emph{Fix:} score the edges against Wu's module-pair
+references now, and annotate port-to-port directed nets, junctions and terminals on new diagrams, so the rules can be
+tuned against endpoint-level recall.
+
+\emph{Limitations.} The corpus is small (35 diagrams, one annotator). The test diagrams were inspected before the
+final runs, and all comparisons reuse the same folds or split, so every result here is exploratory. No runnable
+RoCktNet baseline exists for block diagrams. External terminals and hierarchy are annotated for the test split but
+not yet predicted.

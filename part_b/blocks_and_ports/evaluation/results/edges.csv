@@ -1,0 +1,10 @@
+method,image,first_stage,src,dst,x,y,end_x,end_y,block_pair,wire,reason
+combined,adaptive_iwpt_fig08,wu,b02_p02,b04_p01,1103,472,1103,501,Peak detector → ADC,arrow,Vertical arrow enters the ADC from the peak detector.
+combined,adaptive_iwpt_fig08,wu,b05_p02,b07_p01,144,464,183,503,Current to PWM → Phase detector,arrow,Bent wire ends at the upper left input of the phase detector.
+combined,adaptive_iwpt_fig08,wu,b07_p04,b01_p02,277,550,307,550,Phase detector → Control algorithm,wrong_wire,The lower input is driven by the receiver along a wire at x≈280. The real phase detector output enters the upper input near y=524.
+combined,async_sar_adc_fig02,wu,b01_p06,b04_p06,948,408,686,472,SAR logic → capacitor array,arrow,The SSAM and DOUT control bus points left into the array.
+combined,async_sar_adc_fig02,g2,b04_p05,b03_p02,686,368,715,368,Capacitor array → comparator,inferred,The array top plate connects to the minus input. Comparator polarity supports direction without an explicit arrow.
+yolo11s,adaptive_iwpt_fig08,wu,b04_p02,b06_p01,144,464,183,503,Current to PWM → Phase detector,arrow,Bent wire ends at the upper left input of the phase detector.
+yolo11s,adaptive_iwpt_fig08,wu,b06_p04,b01_p02,276,550,307,550,Phase detector → Control algorithm,wrong_wire,The lower input is driven by the receiver along a wire at x≈280. The real phase detector output enters the upper input near y=524.
+yolo11s,adaptive_iwpt_fig08,g2_h,b03_p02,b07_p01,1103,472,1103,500,Peak detector → ADC,arrow,Vertical arrow enters the ADC from the peak detector.
+yolo11s,async_sar_adc_fig02,g2,b03_p03,b02_p01,867,325,896,325,Comparator → SAR logic,arrow,The comparator output arrow enters the logic block.
