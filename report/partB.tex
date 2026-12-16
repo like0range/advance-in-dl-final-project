@@ -87,8 +87,8 @@ edges.}
 \emph{Block detectors.} All learned detectors start from pretrained weights (COCO for YOLO11-S and Faster R-CNN), are fine-tuned as one-class detectors on the 25 training
 diagrams, and are rescored with the same COCO evaluator. \textbf{YOLOv6-N}~\cite{yolov6} (640~px, batch 8, 120 epochs)
 uses the epoch-100 checkpoint. \textbf{YOLO11-S}~\cite{yolo11} (640~px, batch 8, 120 epochs, mosaic off for the last
-15) uses epoch 60. \textbf{Faster R-CNN}~\cite{frcnn} with a ResNet-50-FPN-v2 backbone (640~px, batch 2, 40 epochs,
-AdamW $10^{-4}$, cosine schedule) uses epoch 2. Checkpoints maximize validation AP$_{50}$, then AP$_{50:95}$. Inference
+15) uses epoch 60. \textbf{Faster R-CNN}~\cite{frcnn} with a ResNet-50~\cite{resnet} FPN~\cite{fpn} v2 backbone (640~px, batch 2,
+40 epochs, AdamW~\cite{adamw} $10^{-4}$, cosine schedule) uses epoch 2. Checkpoints maximize validation AP$_{50}$, then AP$_{50:95}$. Inference
 keeps up to 100 boxes per image at score $\geq 0.001$.
 
 \emph{Contour baseline.} An \textbf{OpenCV}~\cite{opencv} detector needs no training. It thresholds the grayscale image
@@ -127,7 +127,7 @@ the highest pooled port F1 on validation (ties: higher recall, then lower cutoff
 priority order. A box is kept if at least one other detector has a box with IoU $\geq 0.5$, and is dropped if it
 duplicates a kept box; kept boxes keep their original coordinates. \textbf{Combined} adds a gate (when the only support
 is YOLOv6-N plus one detector, it requires IoU $\geq 0.7$ and at least two port contacts) and replaces each accepted
-group $G$ by a score-weighted average box
+group $G$ by a score-weighted average box, a simplified form of weighted box fusion~\cite{wbf},
 \begin{equation}
 \bar b = \frac{\sum_{j\in G} \max(s_j,10^{-6})\, b_j}{\sum_{j\in G}\max(s_j,10^{-6})}.
 \end{equation}
@@ -135,9 +135,9 @@ Fused boxes get ordinal scores $1-i/M$ in selection order. Ports and labels are 
 
 \emph{Learned port heads.} To test whether learning beats the geometric rule, we trained two heads on frozen
 features, with the boxes held fixed. The \emph{heatmap head} projects two YOLO11-S neck features to 32 channels each,
-fuses them and predicts a $192\times192$ port heatmap trained with a Gaussian-target focal loss ($\sigma=1.5$). The
+fuses them and predicts a $192\times192$ port heatmap trained with a Gaussian-target focal loss~\cite{focal,cornernet} ($\sigma=1.5$). The
 \emph{boundary head} samples features at 48 points per box side and three normal offsets and predicts a port logit plus
-tangential and normal offsets (focal plus smooth-L1 loss), with box jitter during training. Each head also has a
+tangential and normal offsets (focal plus smooth-L1~\cite{fastrcnn} loss), with box jitter during training. Each head also has a
 variant that adds frozen DINOv2 ViT-S/14 patch features~\cite{dinov2}, with a zero-initialized projection so it starts
 identical to the YOLO-only head. Peak confidence and assignment radius are chosen on validation.
 
@@ -222,7 +222,7 @@ Manual boxes & -- & 81 & 56.5 & 85 & 81 & 50 & 56.5\\
 \emph{Score filtering.} Filtering raised test F1 for every source while lowering recall. YOLO11-S cut false ports by
 97.9\% (2{,}427 to 52) and kept 39 of its 60 true ports. Filtered OpenCV gives the best single-source test F1 (40.0\%),
 although its AP$_{50}$ ranks second. Per-diagram F1 varies widely (Fig.~\ref{fig:b-perimage}): the learned detectors
-reach 70--85\% on the wireless-power (IWPT) diagram but score zero on the CMOS sensor. A diagram bootstrap over all
+reach 70--85\% on the wireless-power (IWPT) diagram but score zero on the CMOS sensor. A diagram bootstrap~\cite{bootstrap} over all
 $5^5$ resamples gives exploratory 95\% intervals of 34.4--48.2\% for OpenCV and 7.7--66.1\% for YOLO11-S; every paired
 OpenCV-minus-detector interval includes zero, so five diagrams cannot rank the single detectors.
 
