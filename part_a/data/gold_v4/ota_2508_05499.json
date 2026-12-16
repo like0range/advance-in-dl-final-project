@@ -1,0 +1,778 @@
+{
+ "paper_id": "ota_2508_05499",
+ "family": "ota",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 4,
+ "circuit_type": {
+  "family": "ota",
+  "value": "four-stage OTA",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "function": {
+  "value": "ultra-low-power 0.6 V four-stage OTA with wide (>100X) capacitive load range",
+  "keywords": [
+   "four-stage",
+   "ota",
+   "load range"
+  ]
+ },
+ "topology": {
+  "value": "four-stage OTA: partial folded-cascode input stage plus three common-source stages, feed-forward class-AB output (M14), single Miller capacitor Cm plus RC network (Ra, Ca) at third-stage output",
+  "keywords": [
+   "four-stage",
+   "single miller",
+   "folded-cascode"
+  ],
+  "figure": "Fig. 1",
+  "acceptable_pages": [
+   1,
+   2
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "area",
+  "load_capacitance",
+  "load_range_ratio",
+  "dc_gain",
+  "unity_gain_bandwidth",
+  "phase_margin",
+  "slew_rate",
+  "settling_time",
+  "power_consumption",
+  "input_offset",
+  "cmrr",
+  "psrr",
+  "input_noise",
+  "fom_s",
+  "fom_l",
+  "compensation_capacitance",
+  "compensation_resistance",
+  "bias_current",
+  "input_common_mode_range",
+  "thd"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ota_2508_05499_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The OTA was designed in 180 nm",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_2508_05499_q02",
+   "name": "supply_voltage",
+   "value": 0.6,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The OTA was tested at 0.6 V.",
+   "note": "Title: 0.6-V; VDD = 600 mV."
+  },
+  {
+   "gold_id": "ota_2508_05499_q03",
+   "name": "area",
+   "value": 0.024,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "its area is 0.024 mm2",
+   "note": "Active area from die micrograph."
+  },
+  {
+   "gold_id": "ota_2508_05499_q04",
+   "name": "load_capacitance",
+   "value": 1000,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    "<="
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "under a load capacitance CL of 10 pF and 1 nF",
+   "note": "CL,max = 1 nF (Table II 1,000 pF)."
+  },
+  {
+   "gold_id": "ota_2508_05499_q05",
+   "name": "load_capacitance",
+   "value": 10,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the minimum CL is pessimistically assumed to be 10 pF, which is the minimum measurable value",
+   "note": "CL,min (measured lower bound; 10 fF in simulation)."
+  },
+  {
+   "gold_id": "ota_2508_05499_q06",
+   "name": "load_range_ratio",
+   "value": 100,
+   "unit": "",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The measured load range is >100X",
+   "note": "Table II also gives 100,000 from simulation (10 fF min)."
+  },
+  {
+   "gold_id": "ota_2508_05499_q07",
+   "name": "dc_gain",
+   "value": 119.3,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the measured DC gain is 119.3 dB when averaged across the ten dice",
+   "note": "Table II rounds to 119 dB."
+  },
+  {
+   "gold_id": "ota_2508_05499_q08",
+   "name": "unity_gain_bandwidth",
+   "value": 192,
+   "unit": "kHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*-?\\s*nf|1000\\s*pf|1,000\\s*pf"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "GBW under 1-nF load is 192 kHz when averaged across the ten dice",
+   "note": "Average over 10 dice; single-die figure shows 190.6 kHz."
+  },
+  {
+   "gold_id": "ota_2508_05499_q09",
+   "name": "unity_gain_bandwidth",
+   "value": 252.3,
+   "unit": "kHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*pf"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "GBW=252.3kHz",
+   "note": "Fig. 4a label (10 pF load); mapping of figure labels to panels inferred from order."
+  },
+  {
+   "gold_id": "ota_2508_05499_q10",
+   "name": "phase_margin",
+   "value": 63.4,
+   "unit": "deg",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*pf"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "PM=63.4°",
+   "note": "Fig. 4a label (10 pF); inferred panel mapping."
+  },
+  {
+   "gold_id": "ota_2508_05499_q11",
+   "name": "phase_margin",
+   "value": 42.4,
+   "unit": "deg",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*-?\\s*nf|1000\\s*pf"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "PM=42.4°",
+   "note": "Fig. 4b label (1 nF); inferred panel mapping."
+  },
+  {
+   "gold_id": "ota_2508_05499_q12",
+   "name": "slew_rate",
+   "value": 118.5,
+   "unit": "V/ms",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*-?\\s*nf|1000\\s*pf|cl,max"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The slew rate averaged across dice is 118.5 V/ms (with CL,max=1 nF)",
+   "note": "Table II: 0.118 V/us."
+  },
+  {
+   "gold_id": "ota_2508_05499_q13",
+   "name": "slew_rate",
+   "value": 128,
+   "unit": "V/ms",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*pf"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Fig. 5a for 10 pF load with a slew rate of 128 V/ms",
+   "note": "Average SR; SR+ 125, SR- 133 V/ms in figure."
+  },
+  {
+   "gold_id": "ota_2508_05499_q14",
+   "name": "settling_time",
+   "value": 13.5,
+   "unit": "us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*%",
+    "1\\s*-?\\s*nf|1000\\s*pf"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "an average 1%-settling time (see Fig. 4d) of 13.5 µs",
+   "note": "Small-signal +/-25 mV step, unity gain, 1 nF."
+  },
+  {
+   "gold_id": "ota_2508_05499_q15",
+   "name": "settling_time",
+   "value": 5.25,
+   "unit": "us",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*%",
+    "10\\s*pf"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "ts1% ~5.25μs",
+   "note": "Fig. 4c label (10 pF)."
+  },
+  {
+   "gold_id": "ota_2508_05499_q16",
+   "name": "power_consumption",
+   "value": 1.65,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The power consumption averaged across dice is 1.65 µW",
+   "note": "Excludes biasing per Table II footnote a."
+  },
+  {
+   "gold_id": "ota_2508_05499_q17",
+   "name": "input_offset",
+   "value": 3.35,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The input-referred offset across dice is 3.35 mV",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_2508_05499_q18",
+   "name": "cmrr",
+   "value": 182,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [
+    "dc"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "CMRR [dB] 182 @ DC c",
+   "note": "Footnote c: not directly measurable; likely simulation."
+  },
+  {
+   "gold_id": "ota_2508_05499_q19",
+   "name": "psrr",
+   "value": 51,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*khz"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The PSRR measured at 1 kHz is 51 dB",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_2508_05499_q20",
+   "name": "psrr",
+   "value": 58,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "1\\s*khz",
+    "post-?layout|simulation"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "(58 dB from post-layout simulations)",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_2508_05499_q21",
+   "name": "input_noise",
+   "value": 750,
+   "unit": "nV/Hz**0.5",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [
+    "1\\s*khz"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "noise [nV/√Hz] 750 @ 1 kHz c",
+   "note": "Footnote c applies; likely simulated."
+  },
+  {
+   "gold_id": "ota_2508_05499_q22",
+   "name": "fom_s",
+   "value": 116.4,
+   "unit": "MHz*pF/uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "fom\\s*_?s|small-?signal"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "FOMS f 116.4",
+   "note": "FOMS = GBW*CL,max/P."
+  },
+  {
+   "gold_id": "ota_2508_05499_q23",
+   "name": "fom_l",
+   "value": 71.5,
+   "unit": "(V/us)*pF/uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "fom\\s*_?l|large-?signal"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "FOML g 71.5",
+   "note": "FOML = SR*CL,max/P."
+  },
+  {
+   "gold_id": "ota_2508_05499_q24",
+   "name": "compensation_capacitance",
+   "value": 10.5,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "cm|miller"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "compensation network (Cm=10.5 pF, Ca=1.2 pF, Ra=200 kΩ)",
+   "note": "Miller capacitor Cm; Ca = 1.2 pF."
+  },
+  {
+   "gold_id": "ota_2508_05499_q25",
+   "name": "compensation_resistance",
+   "value": 200,
+   "unit": "kohm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Ra=200 kΩ",
+   "note": ""
+  },
+  {
+   "gold_id": "ota_2508_05499_q26",
+   "name": "bias_current",
+   "value": 200,
+   "unit": "nA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "under the sub-threshold bias current IB=200 nA",
+   "note": "Transistors sized for gm/ID = 23.5 V^-1."
+  },
+  {
+   "gold_id": "ota_2508_05499_q27",
+   "name": "input_common_mode_range",
+   "value": 0.45,
+   "unit": "V",
+   "operator": "<=",
+   "accepted_operators": [
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the measured input common-mode range is upper bounded at 0.45 V under 0.6-V supply",
+   "note": "Upper bound."
+  },
+  {
+   "gold_id": "ota_2508_05499_q28",
+   "name": "thd",
+   "value": 3,
+   "unit": "%",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "200\\s*mv"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "worst-case value is below 3% with an input amplitude of 200 mV",
+   "note": "1.5% at 150 mV amplitude."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ota_2508_05499_t01",
+   "value": "open-loop small-signal frequency response with 10 pF and 1 nF load",
+   "keywords": [
+    "open-loop",
+    "10 pf",
+    "1 nf"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "ota_2508_05499_t02",
+   "value": "closed-loop unity-gain response to +/-25 mV small-signal step with 10 pF and 1 nF load",
+   "keywords": [
+    "unity-gain",
+    "25 mv",
+    "step"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "ota_2508_05499_t03",
+   "value": "large-signal step response in unity-gain configuration with 10 pF and 1 nF load (slew rate)",
+   "keywords": [
+    "large-signal",
+    "step",
+    "slew rate"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "ota_2508_05499_t04",
+   "value": "THD vs input sine amplitude in unity gain (100 Hz, 1 kHz, 10 kHz)",
+   "keywords": [
+    "thd",
+    "sine"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "ota_2508_05499_t05",
+   "value": "ten dice measured for mean and variability at 0.6 V supply",
+   "keywords": [
+    "ten dice",
+    "variability"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ota_2508_05499_v01",
+   "value": "Miller compensation capacitor Cm",
+   "keywords": [
+    "miller capacitor",
+    "cm"
+   ]
+  },
+  {
+   "gold_id": "ota_2508_05499_v02",
+   "value": "RC compensation network Ra and Ca at third-stage output",
+   "keywords": [
+    "ra",
+    "ca"
+   ]
+  },
+  {
+   "gold_id": "ota_2508_05499_v03",
+   "value": "stage transconductances gm1-gm4 and feed-forward gmf",
+   "keywords": [
+    "transconductance"
+   ]
+  },
+  {
+   "gold_id": "ota_2508_05499_v04",
+   "value": "transistor aspect ratios / gm/ID (23.5 V^-1) and bias current IB",
+   "keywords": [
+    "aspect ratio",
+    "gm/id"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ota_2508_05499_o01",
+   "value": "Minimize compensation component count and power while maintaining stable operation over a wide capacitive-load range.",
+   "keywords": [
+    "component",
+    "power",
+    "load"
+   ]
+  }
+ ],
+ "checklist": {
+  "supply_voltage": "stated",
+  "process_node": "stated",
+  "load_capacitance": "stated",
+  "dc_gain": "stated",
+  "unity_gain_bandwidth": "stated",
+  "phase_margin": "stated",
+  "slew_rate": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "Measured silicon (10 dice). PM and per-load GBW/settling values come only from figure annotations in the text layer; panel assignment (10 pF -> 252.3 kHz / 63.4 deg, 1 nF -> 190.6 kHz / 42.4 deg) is confirmed by the figure panels and caption on PDF p3. Qualitative objectives of minimal components, low power and a wide stable load range are stated and recorded. Numeric analysis examples ('e.g., xi=0.5', 'e.g., 45 deg' phase margin) remain examples rather than mandatory requirements. CMRR 182 dB and noise 750 nV/rtHz carry footnote c (not directly measurable) - role unspecified. Slew rate kept in paper's text units V/ms (Table II gives 0.118 V/us). Abstract FOM improvement factors (>3.7X, >11.3X) not listed as quantities.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 53
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

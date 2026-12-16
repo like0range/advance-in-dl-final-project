@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "design_task.v2.schema.json",
+  "title": "RoCktNet Part A evidence-grounded design task (v2)",
+  "description": "Keys follow the course brief's illustrative design task. Objectives hold only stated design requirements; reported results are never promoted to objectives. Every populated item cites its source; unspecified information is listed in missing_information instead of being filled in.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "source", "circuit_type", "function", "topology_ref", "objectives",
+               "constraints", "test_conditions", "design_variables", "design_assets", "ports",
+               "reported_results", "missing_information", "provenance"],
+  "properties": {
+    "schema_version": {"const": "2.0"},
+    "task_id": {"type": "string"},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["paper_id", "pdf_sha256", "pages_processed"],
+      "properties": {
+        "paper_id": {"type": "string"}, "title": {"type": ["string", "null"]},
+        "pdf_sha256": {"type": "string"}, "pages_processed": {"type": "integer", "minimum": 1}
+      }
+    },
+    "circuit_type": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/circuit_type"}]},
+    "function": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/text_item"}]},
+    "topology_ref": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/topology"}]},
+    "objectives": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/quantity"}, {"$ref": "#/$defs/text_item"}]}},
+    "constraints": {"type": "array", "items": {"$ref": "#/$defs/quantity"}},
+    "test_conditions": {"type": "array", "items": {"oneOf": [{"$ref": "#/$defs/quantity"}, {"$ref": "#/$defs/text_item"}]}},
+    "design_variables": {"type": "array", "items": {"$ref": "#/$defs/text_item"}},
+    "design_assets": {"type": "array", "items": {"$ref": "#/$defs/text_item"}},
+    "ports": {"type": "array", "items": {"$ref": "#/$defs/text_item"}},
+    "reported_results": {
+      "type": "object", "additionalProperties": false,
+      "required": ["measured", "simulated", "unspecified"],
+      "properties": {
+        "measured": {"type": "array", "items": {"$ref": "#/$defs/quantity"}},
+        "simulated": {"type": "array", "items": {"$ref": "#/$defs/quantity"}},
+        "unspecified": {"type": "array", "items": {"$ref": "#/$defs/quantity"}}
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["item", "status", "note"],
+        "properties": {
+          "item": {"type": "string"},
+          "status": {"enum": ["not_stated", "reported_only_no_target", "ambiguous"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pipeline_version", "model_id", "model_revision", "method", "config_sha256", "generated_at"],
+      "properties": {
+        "pipeline_version": {"type": "string"}, "model_id": {"type": "string"},
+        "model_revision": {"type": ["string", "null"]}, "method": {"enum": ["plain", "structured"]},
+        "config_sha256": {"type": "string"}, "generated_at": {"type": "string"},
+        "block_graphs": {"type": "array"},
+        "stage_c": {"enum": ["v1", "v2"]}, "reassembled_from": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "page", "quote"],
+      "properties": {
+        "source_id": {"type": "string"}, "page": {"type": "integer", "minimum": 1},
+        "section": {"type": ["string", "null"]}, "ref_label": {"type": ["string", "null"]},
+        "quote": {"type": "string", "minLength": 1}
+      }
+    },
+    "status": {"enum": ["supported", "ambiguous"]},
+    "quantity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "name", "operator", "value", "unit", "conditions", "role", "status", "evidence"],
+      "properties": {
+        "id": {"type": "string"}, "name": {"type": "string"},
+        "operator": {"enum": ["=", "~", ">", "<", ">=", "<=", "range"]},
+        "value": {"type": ["number", "array"]}, "unit": {"type": ["string", "null"]},
+        "conditions": {"type": "string"}, "statistics": {"type": "string"},
+        "role": {"enum": ["implementation", "design_requirement", "reported_measurement", "reported_simulation",
+                          "reported_result_unspecified", "test_definition"]},
+        "status": {"$ref": "#/$defs/status"},
+        "review_flags": {"type": "array", "items": {"type": "string"}},
+        "source_name": {"type": "string", "description": "model's own quantity name before Stage C v2 normalisation"},
+        "normalization": {"type": "array", "items": {"type": "string"}},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}}
+      }
+    },
+    "text_item": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "field", "value", "status", "evidence"],
+      "properties": {
+        "id": {"type": "string"}, "field": {"type": "string"}, "value": {"type": "string", "minLength": 1},
+        "status": {"$ref": "#/$defs/status"},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}}
+      }
+    },
+    "circuit_type": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family", "value", "status", "evidence"],
+      "properties": {
+        "family": {"enum": ["op_amp", "ota", "ldo", "lna", "pa", "bandgap", "adc", "amplifier", "oscillator", "circulator", "dc_dc", "other"]},
+        "value": {"type": "string"}, "status": {"$ref": "#/$defs/status"},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}}
+      }
+    },
+    "topology": {
+      "type": "object", "additionalProperties": false,
+      "required": ["value", "figure", "status", "evidence"],
+      "properties": {
+        "value": {"type": "string"}, "figure": {"type": ["string", "null"]},
+        "figure_source_id": {"type": ["string", "null"]},
+        "status": {"$ref": "#/$defs/status"},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+        "block_graph": {"type": ["object", "null"]}
+      }
+    }
+  }
+}

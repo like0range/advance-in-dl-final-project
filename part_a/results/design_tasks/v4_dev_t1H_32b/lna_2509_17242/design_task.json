@@ -1,0 +1,660 @@
+{
+  "schema_version": "2.0",
+  "task_id": "lna_2509_17242",
+  "source": {
+    "paper_id": "lna_2509_17242",
+    "title": "0.3-to-1.5-GHz LNA with Wideband Noise and Power Matching for Radio Astronomy",
+    "pdf_sha256": "5b6e1aa1547a082f5337161015a32718d315359a41346c8df2086f2a17f26697",
+    "pages_processed": 4
+  },
+  "circuit_type": {
+    "family": "lna",
+    "value": "low-noise amplifier (LNA)",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_3",
+        "page": 1,
+        "section": "0.3-to-1.5-GHz LNA with Wideband Noise and Power Matching for Radio Astronomy",
+        "ref_label": null,
+        "quote": "This paper presents a low-noise amplifier (LNA) that was developed for a new radio telescope"
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "wideband noise and power matching LNA for radio astronomy",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_3",
+        "page": 1,
+        "section": "0.3-to-1.5-GHz LNA with Wideband Noise and Power Matching for Radio Astronomy",
+        "ref_label": null,
+        "quote": "Additionally, a method of broadband noise and power matching that allows the input impedance to be controlled independently from the optimum signal-source impedance to achieve minimum noise is also discussed."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "two-stage LNA with series feedback, Miller effect manipulation, and input matching network",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_59",
+        "page": 1,
+        "section": "I. INTRODUCTION",
+        "ref_label": null,
+        "quote": "For the two-stage LNA, the input impedance of each stage is partially manipulated via the Miller effect. Next, an input-matching network based on [14] is employed at the input to mimic the -C behaviour of Z opt ."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "wideband noise and power matching",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_3",
+          "page": 1,
+          "section": "0.3-to-1.5-GHz LNA with Wideband Noise and Power Matching for Radio Astronomy",
+          "ref_label": null,
+          "quote": "a method of broadband noise and power matching that allows the input impedance to be controlled independently from the optimum signal-source impedance to achieve minimum noise is also discussed."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "sub-20K noise temperatures between 0.5 to 1.4 GHz",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_198",
+          "page": 3,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "The results presented herein demonstrate that an LNA design based on this method can achieve sub-20K noise temperatures between 0.5 to 1.4 GHz, with an 8-dB RL between 0.32 and 1.5 GHz."
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "field": "design_objective",
+      "value": "8-dB return loss between 0.32 and 1.5 GHz",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_198",
+          "page": 3,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "with an 8-dB RL between 0.32 and 1.5 GHz."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q5",
+      "name": "transistor_finger_count",
+      "operator": "=",
+      "value": 6,
+      "unit": "fingers",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_112",
+          "page": 2,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Diramic's low-noise (2.3 K ≤ T min ≤ 4K) 6-finger 0.4-mm wide pHEMT InP transistor for M 1"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "name": "transistor_width",
+      "operator": "=",
+      "value": 0.4,
+      "unit": "mm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_112",
+          "page": 2,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Diramic's low-noise (2.3 K ≤ T min ≤ 4K) 6-finger 0.4-mm wide pHEMT InP transistor for M 1"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "name": "minimum_noise_temperature",
+      "operator": "range",
+      "value": [
+        2.3,
+        4
+      ],
+      "unit": "K",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_112",
+          "page": 2,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Diramic's low-noise (2.3 K ≤ T min ≤ 4K) 6-finger 0.4-mm wide pHEMT InP transistor for M 1"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "S-parameters measurement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_189",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The measured S-parameters are plotted in Fig. 4(a)."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "linearity metrics (IP1dB, IIP3) measurement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_189",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The linearity metrics presented in Fig. 4(b) show the LNA has an IP1dB of at least -37 dBm and an IIP3 greater than -20 dBm."
+        }
+      ]
+    },
+    {
+      "id": "tc3",
+      "field": "test_condition",
+      "value": "noise parameters (T_LNA_min, R_n, Z_LNA_opt) measurement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_190",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The LNA exhibits T LNA min within (11 to 23) ± 6 K between 0.5 and 1.5 GHz."
+        }
+      ]
+    },
+    {
+      "id": "tc4",
+      "field": "test_condition",
+      "value": "system noise temperature (T_sys) measurement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_196",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Two LNAs were used in the CHORD demonstrator, 'D3A6,' which was band-limited to 1.2 GHz, to obtain a preliminary estimate of the system noise temperature T sys in Fig. 6(b)."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "series feedback elements (L3, L4, C3)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_59",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Series-feedback is used to close the gap between noise and power matching [11]"
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "input matching network components (C1, C2, L1, L2)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_59",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "an input-matching network based on [14] is employed at the input to mimic the -C behaviour of Z opt ."
+        }
+      ]
+    },
+    {
+      "id": "dv3",
+      "field": "design_variable",
+      "value": "transistor load (L5, R1)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_59",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Since controlling transistor load can be helpful in achieving simultaneous noise and power matching via feedback elements [12], [13], the transistor load was designed such that the transistor input impedance approximated the conjugate of the optimum source impedance (Z opt ) for minimum noise."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "Rogers 4003C PCB",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_112",
+          "page": 2,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The LNA was assembled on a Rogers 4003C PCB [Fig. 1(b)]"
+        }
+      ]
+    },
+    {
+      "id": "da2",
+      "field": "design_asset",
+      "value": "Diramic's low-noise 6-finger 0.4-mm wide pHEMT InP transistor for M1",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_112",
+          "page": 2,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Diramic's low-noise (2.3 K ≤ T min ≤ 4K) 6-finger 0.4-mm wide pHEMT InP transistor for M 1"
+        }
+      ]
+    },
+    {
+      "id": "da3",
+      "field": "design_asset",
+      "value": "MiniCircuits SAV-541+ pHEMT transistor for M2",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_112",
+          "page": 2,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "a less-expensive MiniCircuits SAV-541+ pHEMT transistor for M 2"
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "v_in",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_0",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": "Fig. 1",
+          "quote": "Fig. 1. (a) LNA circuit schematic (excluding biasing)"
+        }
+      ]
+    },
+    {
+      "id": "pt2",
+      "field": "port",
+      "value": "v_out",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_0",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": "Fig. 1",
+          "quote": "Fig. 1. (a) LNA circuit schematic (excluding biasing)"
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q1",
+        "name": "s11",
+        "operator": "<",
+        "value": -8,
+        "unit": "dB",
+        "conditions": "50Ω system, 0.32 to 1.5 GHz",
+        "role": "reported_measurement",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "0.3-to-1.5-GHz LNA with Wideband Noise and Power Matching for Radio Astronomy",
+            "ref_label": null,
+            "quote": "When measured in a 50Ω system, the LNA exhibits a return loss (RL) of > 8 dB between 0.32 to 1.5 GHz"
+          }
+        ],
+        "source_name": "return_loss",
+        "normalization": [
+          "return loss return_loss restated as s11 (value negated, operator mirrored)"
+        ]
+      },
+      {
+        "id": "q2",
+        "name": "gain",
+        "operator": "=",
+        "value": 32,
+        "unit": "dB",
+        "conditions": "50Ω system, ±1.2 dB tolerance",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "0.3-to-1.5-GHz LNA with Wideband Noise and Power Matching for Radio Astronomy",
+            "ref_label": null,
+            "quote": "S21 of 32 dB ± 1.2 dB"
+          }
+        ],
+        "source_name": "forward_gain",
+        "normalization": [
+          "name forward_gain normalised to gain"
+        ]
+      },
+      {
+        "id": "q3",
+        "name": "input_p1db",
+        "operator": ">",
+        "value": -37,
+        "unit": "dBm",
+        "conditions": "50Ω system",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "0.3-to-1.5-GHz LNA with Wideband Noise and Power Matching for Radio Astronomy",
+            "ref_label": null,
+            "quote": "IP1dB > -37 dBm"
+          }
+        ],
+        "source_name": "ip1db",
+        "normalization": [
+          "name ip1db normalised to input_p1db"
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "iip3",
+        "operator": ">",
+        "value": -20,
+        "unit": "dBm",
+        "conditions": "50Ω system",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "0.3-to-1.5-GHz LNA with Wideband Noise and Power Matching for Radio Astronomy",
+            "ref_label": null,
+            "quote": "IIP3 > -20 dBm"
+          },
+          {
+            "source_id": "d_texts_189",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "an IIP3 greater than -20 dBm"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 90,
+        "unit": "mA",
+        "conditions": "from a 5-V supply",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_112",
+            "page": 2,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "Onboard voltage regulation provides the required biasing, and the whole assembly (with the regulators and biasing circuitry) draws 90 mA from a 5-V supply."
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 255,
+        "unit": "mW",
+        "conditions": "from a 4-V supply",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_112",
+            "page": 2,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The LNA core consumes 255mW from a 4-V supply."
+          }
+        ],
+        "source_name": "core_power_consumption",
+        "normalization": [
+          "name core_power_consumption normalised to power_consumption"
+        ]
+      },
+      {
+        "id": "q10",
+        "name": "s11",
+        "operator": "<",
+        "value": -8,
+        "unit": "dB",
+        "conditions": "from 0.32 to 1.5 GHz",
+        "role": "reported_measurement",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_189",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "an input RL >8 dB from 0.32 to 1.5 GHz"
+          }
+        ],
+        "source_name": "input_reflection_loss",
+        "normalization": [
+          "return loss input_reflection_loss restated as s11 (value negated, operator mirrored)"
+        ]
+      },
+      {
+        "id": "q11",
+        "name": "s22",
+        "operator": "<",
+        "value": -12,
+        "unit": "dB",
+        "conditions": "across the whole band",
+        "role": "reported_measurement",
+        "status": "ambiguous",
+        "evidence": [
+          {
+            "source_id": "d_texts_189",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "An output RL > 12 dB was also obtained across the whole band"
+          }
+        ],
+        "source_name": "output_reflection_loss",
+        "normalization": [
+          "return loss output_reflection_loss restated as s22 (value negated, operator mirrored)"
+        ]
+      },
+      {
+        "id": "q12",
+        "name": "group_delay",
+        "operator": "<",
+        "value": 2,
+        "unit": "ns",
+        "conditions": "from 0.4 to 1.5 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_189",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The group delay was <2 ns from 0.4 to 1.5 GHz"
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "name": "group_delay_peak",
+        "operator": "=",
+        "value": 6.5,
+        "unit": "ns",
+        "conditions": "below 0.4 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_189",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "but peaked at 6.5 ns below 0.4GHz"
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "name": "input_p1db",
+        "operator": ">=",
+        "value": -37,
+        "unit": "dBm",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_189",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "an IP1dB of at least -37 dBm"
+          }
+        ],
+        "source_name": "ip1db",
+        "normalization": [
+          "name ip1db normalised to input_p1db"
+        ]
+      },
+      {
+        "id": "q15",
+        "name": "system_noise_temperature",
+        "operator": "<=",
+        "value": 30,
+        "unit": "K",
+        "conditions": "preliminary results",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_196",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "These results demonstrate that the proposed design is capable of achieving T sys /lessorsimilar 30 K"
+          }
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "process_node",
+      "status": "not_stated",
+      "note": "No supported statement of process_node was extracted from the processed pages."
+    },
+    {
+      "item": "supply_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of supply_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "operating_frequency",
+      "status": "not_stated",
+      "note": "No supported statement of operating_frequency was extracted from the processed pages."
+    },
+    {
+      "item": "noise_figure",
+      "status": "not_stated",
+      "note": "No supported statement of noise_figure was extracted from the processed pages."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "4686f60e5895b51e9a679fbbfe61607d0da271fde3bcf7eeef597bb80284b229",
+    "generated_at": "2026-12-16T03:02:33+00:00",
+    "stage_c": "v2"
+  }
+}

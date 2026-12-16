@@ -1,0 +1,745 @@
+{
+  "schema_version": "2.0",
+  "task_id": "ldo_2507_20522",
+  "source": {
+    "paper_id": "ldo_2507_20522",
+    "title": "A Wide-Input 0.25 um BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+    "pdf_sha256": "a17d4b2276dc224855b1d91b612ef404694757177889c9a1f810dcb8627e3f84",
+    "pages_processed": 9
+  },
+  "circuit_type": {
+    "family": "ldo",
+    "value": "wide-input linear regulator",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_4",
+        "page": 1,
+        "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+        "ref_label": null,
+        "quote": "This paper presents a wide-input linear regulator implemented in 0.25μm BCD technology"
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-dropout regulator (LDO) with high PSRR and fast transient response",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_4",
+        "page": 1,
+        "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+        "ref_label": null,
+        "quote": "The proposed LDO employs a dual-stage error amplifier architecture and active ripple cancellation along both the power path and the error amplifier's supply to significantly enhance PSRR across frequency."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "dual-stage error amplifier with active ripple cancellation and adaptive fast feedback branch",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_4",
+        "page": 1,
+        "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+        "ref_label": null,
+        "quote": "The proposed LDO employs a dual-stage error amplifier architecture and active ripple cancellation along both the power path and the error amplifier's supply to significantly enhance PSRR across frequency. An adaptive fast feedback branch together with an on-chip frequency compensation network is introduced to accelerate transient response without compromising stability."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q8",
+      "name": "supply_voltage",
+      "operator": "range",
+      "value": [
+        5,
+        48
+      ],
+      "unit": "V",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_23",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "accommodates input voltages from 5 V up to 48 V"
+        }
+      ],
+      "source_name": "input_voltage_range",
+      "normalization": [
+        "name input_voltage_range normalised to supply_voltage"
+      ],
+      "review_flags": [
+        "reported_capability_labeled_requirement_review"
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "high PSRR across frequency",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+          "ref_label": null,
+          "quote": "The proposed LDO employs a dual-stage error amplifier architecture and active ripple cancellation along both the power path and the error amplifier's supply to significantly enhance PSRR across frequency."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "fast transient response without compromising stability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+          "ref_label": null,
+          "quote": "An adaptive fast feedback branch together with an on-chip frequency compensation network is introduced to accelerate transient response without compromising stability."
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "field": "design_objective",
+      "value": "low quiescent current",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_24",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "The LDO draws a low quiescent current under light-load conditions, thanks to the power-efficient biasing of the two-stage amplifier and adaptive loop."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "process_node",
+      "operator": "=",
+      "value": 0.25,
+      "unit": "μm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+          "ref_label": null,
+          "quote": "implemented in 0.25μm BCD technology"
+        },
+        {
+          "source_id": "d_texts_23",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "The proposed LDO is implemented in a 0.25μm BCD process"
+        },
+        {
+          "source_id": "d_texts_94",
+          "page": 7,
+          "section": "IV. CIRCUIT AND SIMULATION RESULTS",
+          "ref_label": null,
+          "quote": "Based on the 𝐶𝑆𝑀𝐶 0.25𝜇𝑚 𝐵𝐶𝐷 process"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "output_voltage",
+      "operator": "=",
+      "value": 14,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+          "ref_label": null,
+          "quote": "Cadence Spectre simulations of the 14 V output LDO"
+        },
+        {
+          "source_id": "d_texts_23",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "as a 14 V output regulator"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 48,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+          "ref_label": null,
+          "quote": "with input up to 48 V"
+        }
+      ],
+      "source_name": "input_voltage_max",
+      "normalization": [
+        "name input_voltage_max normalised to supply_voltage"
+      ]
+    },
+    {
+      "id": "q12",
+      "name": "supply_voltage",
+      "operator": "range",
+      "value": [
+        4.5,
+        60
+      ],
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_94",
+          "page": 7,
+          "section": "IV. CIRCUIT AND SIMULATION RESULTS",
+          "ref_label": null,
+          "quote": "enabling normal operation within the 𝑉𝐷𝐷 range of 4.5𝑉 to 60𝑉"
+        }
+      ],
+      "source_name": "supply_voltage_range",
+      "normalization": [
+        "name supply_voltage_range normalised to supply_voltage"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "q5",
+      "name": "load_step_min",
+      "operator": "=",
+      "value": 50,
+      "unit": "μA",
+      "conditions": "load step",
+      "role": "test_definition",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+          "ref_label": null,
+          "quote": "during a 50 μA--4 mA load step"
+        }
+      ]
+    },
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "AC open-loop response with 10 pF load",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_23",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "The LDO achieves a -75 dB PSRR at DC (low frequency) and maintains above -30 dB PSRR at hundreds of kHz frequencies."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "process corners (TT, SS, FF)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_111",
+          "page": 8,
+          "section": "b. LDO Circuit PSRR Simulation",
+          "ref_label": null,
+          "quote": "Under the conditions of TT, FF, SS process corner, T = 25℃, and VCC = 48 V, the LDO PSRR simulation results are shown in Fig. 6(b)."
+        }
+      ]
+    },
+    {
+      "id": "tc3",
+      "field": "test_condition",
+      "value": "temperature sweep at 25°C",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_111",
+          "page": 8,
+          "section": "b. LDO Circuit PSRR Simulation",
+          "ref_label": null,
+          "quote": "Under the conditions of TT, FF, SS process corner, T = 25℃, and VCC = 48 V, the LDO PSRR simulation results are shown in Fig. 6(b)."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "dual-stage error amplifier architecture",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_20",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Dual-Stage Error Amplifier Architecture: A two-stage error amplifier is employed to provide high DC gain across a wide output voltage range, improving low-frequency PSRR and ensuring sufficient loop gain even at high input voltages."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "active ripple cancellation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_21",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Active Ripple Cancellation for PSRR Enhancement: The LDO actively cancels supply ripple by feeding ripple components into both the power transistor gate and the error amplifier's supply node."
+        }
+      ]
+    },
+    {
+      "id": "dv3",
+      "field": "design_variable",
+      "value": "adaptive fast feedback branch",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_22",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Adaptive Fast Feedback Branch for Transient Improvement: An auxiliary fast feedback loop is introduced in parallel with the main error amplifier to accelerate the response to load current changes."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "Cadence Spectre simulator",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_23",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Cadence Spectre simulations verify that the LDO achieves a -75 dB PSRR at DC (low frequency)"
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "VDD",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_23",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "The LDO is implemented in a 0.25μm BCD process as a 14 V output regulator that accommodates input voltages from 5 V up to 48 V."
+        }
+      ]
+    },
+    {
+      "id": "pt2",
+      "field": "port",
+      "value": "VOUT",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_23",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "The LDO is implemented in a 0.25μm BCD process as a 14 V output regulator that accommodates input voltages from 5 V up to 48 V."
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [],
+    "simulated": [
+      {
+        "id": "q4",
+        "name": "psrr",
+        "operator": "=",
+        "value": -75,
+        "unit": "dB",
+        "conditions": "low frequency",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+            "ref_label": null,
+            "quote": "-75 dB low frequency PSRR"
+          }
+        ],
+        "source_name": "psrr_low_frequency",
+        "normalization": [
+          "name psrr_low_frequency normalised to psrr"
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "undershoot",
+        "operator": "<",
+        "value": 0.65,
+        "unit": "V",
+        "conditions": "50 μA--4 mA load step",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+            "ref_label": null,
+            "quote": "the output voltage droop is kept under 0.65 V"
+          }
+        ],
+        "source_name": "output_voltagedroop",
+        "normalization": [
+          "name output_voltagedroop normalised to undershoot"
+        ]
+      },
+      {
+        "id": "q7",
+        "name": "settling_time",
+        "operator": "=",
+        "value": 16,
+        "unit": "μs",
+        "conditions": "50 μA--4 mA load step",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A Wide-Input 0.25-μm BCD LDO with Dual-Stage Amplifier and Active Ripple Cancellation for High PSRR and Fast Transient Response",
+            "ref_label": null,
+            "quote": "recovery within 16 μs"
+          }
+        ],
+        "source_name": "transient_recovery_time",
+        "normalization": [
+          "name transient_recovery_time normalised to settling_time"
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "psrr",
+        "operator": "=",
+        "value": -75,
+        "unit": "dB",
+        "conditions": "DC (low frequency)",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_23",
+            "page": 2,
+            "section": "I. INTRODUCTION",
+            "ref_label": null,
+            "quote": "the LDO achieves a -75 dB PSRR at DC (low frequency)"
+          }
+        ],
+        "source_name": "psrr_dc",
+        "normalization": [
+          "name psrr_dc normalised to psrr"
+        ]
+      },
+      {
+        "id": "q10",
+        "name": "psrr",
+        "operator": ">=",
+        "value": -30,
+        "unit": "dB",
+        "conditions": "hundreds of kHz frequencies",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_23",
+            "page": 2,
+            "section": "I. INTRODUCTION",
+            "ref_label": null,
+            "quote": "maintains above -30 dB PSRR at hundreds of kHz frequencies"
+          }
+        ],
+        "source_name": "psrr_high_frequency",
+        "normalization": [
+          "name psrr_high_frequency normalised to psrr"
+        ]
+      },
+      {
+        "id": "q11",
+        "name": "output_voltagedeviation",
+        "operator": "=",
+        "value": 0.65,
+        "unit": "V",
+        "conditions": "load current step of 50 μA to 4 mA",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_24",
+            "page": 2,
+            "section": "I. INTRODUCTION",
+            "ref_label": null,
+            "quote": "the output voltage deviation is limited to 0.65 V (droop)"
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "name": "psrr",
+        "operator": "=",
+        "value": -75,
+        "unit": "dB",
+        "conditions": "TT process corner, T = 25°C, VCC = 48 V",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_111",
+            "page": 8,
+            "section": "b. LDO Circuit PSRR Simulation",
+            "ref_label": null,
+            "quote": "the low-frequency PSRR  of  the 14 𝑉 LDO,  which  is  of  primary  concern,  is -75 𝑑𝐵 , indicating  good  power  supply  ripple  suppression performance"
+          }
+        ],
+        "source_name": "psrr_low_frequency",
+        "normalization": [
+          "name psrr_low_frequency normalised to psrr"
+        ]
+      },
+      {
+        "id": "q14",
+        "name": "psrr",
+        "operator": "=",
+        "value": -73,
+        "unit": "dB",
+        "conditions": "TT process corner, T = 25°C, VCC = 48 V, frequency = 75 Hz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_111",
+            "page": 8,
+            "section": "b. LDO Circuit PSRR Simulation",
+            "ref_label": null,
+            "quote": "-73dB@Z1 (75Hz)"
+          }
+        ],
+        "source_name": "psrr_z1",
+        "normalization": [
+          "name psrr_z1 normalised to psrr"
+        ]
+      },
+      {
+        "id": "q15",
+        "name": "psrr",
+        "operator": "=",
+        "value": -10,
+        "unit": "dB",
+        "conditions": "TT process corner, T = 25°C, VCC = 48 V, frequency = 150 kHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_111",
+            "page": 8,
+            "section": "b. LDO Circuit PSRR Simulation",
+            "ref_label": null,
+            "quote": "-10dB@GBW (150kHz)"
+          }
+        ],
+        "source_name": "psrr_gbw",
+        "normalization": [
+          "name psrr_gbw normalised to psrr"
+        ]
+      },
+      {
+        "id": "q16",
+        "name": "psrr",
+        "operator": "=",
+        "value": -20,
+        "unit": "dB",
+        "conditions": "TT process corner, T = 25°C, VCC = 48 V, frequency = 250 kHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_111",
+            "page": 8,
+            "section": "b. LDO Circuit PSRR Simulation",
+            "ref_label": null,
+            "quote": "-20dB@P2 (250kHz)"
+          }
+        ],
+        "source_name": "psrr_p2",
+        "normalization": [
+          "name psrr_p2 normalised to psrr"
+        ]
+      },
+      {
+        "id": "q17",
+        "name": "psrr",
+        "operator": "=",
+        "value": -30,
+        "unit": "dB",
+        "conditions": "TT process corner, T = 25°C, VCC = 48 V, frequency = 400 kHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_111",
+            "page": 8,
+            "section": "b. LDO Circuit PSRR Simulation",
+            "ref_label": null,
+            "quote": "-30dB@Z2 (400kHz)"
+          }
+        ],
+        "source_name": "psrr_z2",
+        "normalization": [
+          "name psrr_z2 normalised to psrr"
+        ]
+      },
+      {
+        "id": "q18",
+        "name": "overshoot_voltage_input_jump",
+        "operator": "=",
+        "value": 4,
+        "unit": "V",
+        "conditions": "TT process corner, T = 25°C, VCC = 48 V, input voltage jump from 16 V to 26 V",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_114",
+            "page": 8,
+            "section": "b. LDO Circuit PSRR Simulation",
+            "ref_label": null,
+            "quote": "At 11 𝜇𝑠 , 𝑉𝑖𝑛 jumps  to 26𝑉(10𝑉/𝜇𝑠) ,  with  an overshoot  voltage  of 4 𝑉"
+          }
+        ]
+      },
+      {
+        "id": "q19",
+        "name": "overshoot_voltage_load_change_heavy_to_light",
+        "operator": "=",
+        "value": 4,
+        "unit": "V",
+        "conditions": "TT process corner, T = 25°C, VCC = 48 V, load current change from 4 mA to 50 μA",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_116",
+            "page": 8,
+            "section": "b. LDO Circuit PSRR Simulation",
+            "ref_label": null,
+            "quote": "At 40 𝜇𝑠 , the load current jumps from 4 𝑚𝐴 heavy load state to 50 𝜇𝐴 light load state in 1 𝜇𝑠 , with an overshoot voltage of 4 𝑉"
+          }
+        ]
+      },
+      {
+        "id": "q20",
+        "name": "dropout_voltage",
+        "operator": "=",
+        "value": 0.65,
+        "unit": "V",
+        "conditions": "TT process corner, T = 25°C, VCC = 48 V, load current change from 50 μA to 4 mA",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_116",
+            "page": 8,
+            "section": "b. LDO Circuit PSRR Simulation",
+            "ref_label": null,
+            "quote": "At 20 𝜇𝑠 ,  the  load current  transitions  from  a 50 𝜇𝐴 light  load  state  to  a 4 𝑚𝐴 heavy load state in 1 𝜇𝑠 , with a dropout voltage of 0.65 𝑉"
+          }
+        ],
+        "source_name": "dropout_voltage_load_change_light_to_heavy",
+        "normalization": [
+          "name dropout_voltage_load_change_light_to_heavy normalised to dropout_voltage"
+        ]
+      }
+    ],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "load_current",
+      "status": "not_stated",
+      "note": "No supported statement of load_current was extracted from the processed pages."
+    },
+    {
+      "item": "quiescent_current",
+      "status": "not_stated",
+      "note": "No supported statement of quiescent_current was extracted from the processed pages."
+    },
+    {
+      "item": "load_capacitance",
+      "status": "not_stated",
+      "note": "No supported statement of load_capacitance was extracted from the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "b18fba320d0a19de8a46aa94f63d11f50e6690d566d155c5e4cde51dba31d4aa",
+    "generated_at": "2026-12-13T06:03:58+00:00",
+    "stage_c": "v2"
+  }
+}

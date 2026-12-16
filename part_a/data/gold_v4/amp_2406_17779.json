@@ -1,0 +1,762 @@
+{
+ "paper_id": "amp_2406_17779",
+ "family": "op_amp",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 11,
+ "circuit_type": {
+  "family": "op_amp",
+  "value": "DC-coupled low-noise biopotential (neural recording) amplifier built from two single-ended OTAs",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   7
+  ]
+ },
+ "function": {
+  "value": "low-power low-noise amplification of neural action potentials",
+  "keywords": [
+   "biopotential",
+   "amplifier",
+   "low-noise"
+  ]
+ },
+ "topology": {
+  "value": "DC-coupled amplifier: feed-forward OTA1 with active Miller integrator (OTA2, capacitor CI, quasi-infinite pseudo-resistor Req) in a low-pass feedback loop, yielding a high-pass response without DC-blocking capacitors",
+  "keywords": [
+   "feedback",
+   "integrator",
+   "dc-coupled",
+   "ota"
+  ],
+  "figure": "Fig. 3",
+  "acceptable_pages": [
+   2,
+   3
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "area",
+  "gain",
+  "bandwidth",
+  "high_pass_cutoff_frequency",
+  "low_pass_cutoff_frequency",
+  "input_noise",
+  "power_consumption",
+  "quiescent_current",
+  "noise_efficiency_factor",
+  "power_efficiency_factor",
+  "area_efficiency_factor",
+  "psrr",
+  "cmrr",
+  "load_capacitance",
+  "electrode_offset_tolerance",
+  "input_1db_compression_point",
+  "power_density_limit",
+  "dc_offset_to_eliminate",
+  "input_impedance"
+ ],
+ "quantities": [
+  {
+   "gold_id": "amp_2406_17779_q01",
+   "name": "process_node",
+   "value": 28,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    7,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "utilizing the TSMC 28 nm HPC CMOS technology",
+   "note": ""
+  },
+  {
+   "gold_id": "amp_2406_17779_q02",
+   "name": "supply_voltage",
+   "value": 1.2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The circuit operates from a 1.2 V supply voltage.",
+   "note": ""
+  },
+  {
+   "gold_id": "amp_2406_17779_q03",
+   "name": "area",
+   "value": 2500,
+   "unit": "um^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the LNA occupies an area of 2500 um2",
+   "note": "Table II gives 0.0025 mm2."
+  },
+  {
+   "gold_id": "amp_2406_17779_q04",
+   "name": "gain",
+   "value": 58,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "According to the measured AC response (Fig. 11), the mid-band gain is 58 dB.",
+   "note": "Mid-band gain."
+  },
+  {
+   "gold_id": "amp_2406_17779_q05",
+   "name": "bandwidth",
+   "value": 7,
+   "unit": "kHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a - 3 dB bandwidth of 7 kHz (from 150 Hz to 7.1 kHz)",
+   "note": "-3 dB bandwidth, 150 Hz to 7.1 kHz."
+  },
+  {
+   "gold_id": "amp_2406_17779_q06",
+   "name": "high_pass_cutoff_frequency",
+   "value": 150,
+   "unit": "Hz",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    8,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The -3 dB high-pass corners occur at approximately 150 Hz",
+   "note": "Simulated TT value is 600 Hz (page 7)."
+  },
+  {
+   "gold_id": "amp_2406_17779_q07",
+   "name": "low_pass_cutoff_frequency",
+   "value": 7.1,
+   "unit": "kHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    8,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the -3 dB low-pass corner is 7.1 kHz",
+   "note": "Simulated TT value is 7 kHz."
+  },
+  {
+   "gold_id": "amp_2406_17779_q08",
+   "name": "input_noise",
+   "value": 15.8,
+   "unit": "uV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "output and input noise in the bandwidth is 13.4 mVrms and 15.8 uVrms",
+   "note": "Integrated input-referred noise over the bandwidth."
+  },
+  {
+   "gold_id": "amp_2406_17779_q09",
+   "name": "input_noise",
+   "value": 8.4,
+   "unit": "uV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "post-layout|tt|simulat"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the input-referred noise from the post-layout simulation is 8.4 uVrms for TT process corner",
+   "note": "Post-layout simulation, TT corner, 600 Hz to 7 kHz bandwidth."
+  },
+  {
+   "gold_id": "amp_2406_17779_q10",
+   "name": "power_consumption",
+   "value": 3.4,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10
+   ],
+   "relative_tolerance": 0.02,
+   "evidence_quote": "consumes only 3.4 uW from a 1.2 V power supply",
+   "note": "Derived from measured current (2.8 uA at 1.2 V) minus simulated comparator current; simulated TT power in Table I is 3.55 uW."
+  },
+  {
+   "gold_id": "amp_2406_17779_q11",
+   "name": "quiescent_current",
+   "value": 2.8,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the LNA's current consumption can be calculated at 2.8 uA when supplied with 1.2 V",
+   "note": "Supply current; obtained by subtracting simulated comparator current (2.1 uA) from measured LNA+comparator current (4.9 uA)."
+  },
+  {
+   "gold_id": "amp_2406_17779_q12",
+   "name": "noise_efficiency_factor",
+   "value": 12,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "input-referred noise of 15.8 uVrms corresponding to a NEF of 12",
+   "note": "Inconsistent with page 9 text, which gives NEF = 10.6 (see q13)."
+  },
+  {
+   "gold_id": "amp_2406_17779_q13",
+   "name": "noise_efficiency_factor",
+   "value": 10.6,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the NEF of the LNA was determined to be 10.6",
+   "note": "Conflicts with abstract/Table II value of 12."
+  },
+  {
+   "gold_id": "amp_2406_17779_q14",
+   "name": "power_efficiency_factor",
+   "value": 175,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "corresponding to a power efficiency factor of 175",
+   "note": "Page 9 text gives PEF = 134.8."
+  },
+  {
+   "gold_id": "amp_2406_17779_q15",
+   "name": "area_efficiency_factor",
+   "value": 0.43,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "an area efficiency factor of 0.43",
+   "note": "Page 9 text gives AEF = 0.34."
+  },
+  {
+   "gold_id": "amp_2406_17779_q16",
+   "name": "psrr",
+   "value": 50,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the worst measured PSRR of the LNA in the bandwidth (150 Hz to 7.1 kHz) is 50 dB",
+   "note": "Table II 'This work' lists PSRR 48 dB (page 10); simulated PSRR = 39 dB (page 8)."
+  },
+  {
+   "gold_id": "amp_2406_17779_q17",
+   "name": "psrr",
+   "value": 48,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "PSRR (dB) 48",
+   "note": "Comparison-table value; conflicts with 50 dB measured in text."
+  },
+  {
+   "gold_id": "amp_2406_17779_q18",
+   "name": "psrr",
+   "value": 39,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "simulat"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "PSRR = min {PSRR- = 45 dB, PSRR+ = 39 dB} = 39 dB",
+   "note": ""
+  },
+  {
+   "gold_id": "amp_2406_17779_q19",
+   "name": "cmrr",
+   "value": 22,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "However, the CMRR of the LNA is 22 dB.",
+   "note": "Post-layout simulation; not measurable on the fabricated ASIC."
+  },
+  {
+   "gold_id": "amp_2406_17779_q20",
+   "name": "load_capacitance",
+   "value": 150,
+   "unit": "fF",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The amplifier's output typically encounters a load capacitance CL of around 150 fF.",
+   "note": ""
+  },
+  {
+   "gold_id": "amp_2406_17779_q21",
+   "name": "electrode_offset_tolerance",
+   "value": 910,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "spanning from 0 to 910 mV",
+   "note": "DC input range without saturation; DC cancellation gain -22 dB."
+  },
+  {
+   "gold_id": "amp_2406_17779_q22",
+   "name": "input_1db_compression_point",
+   "value": 1.4,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the -1 dB gain compression point is observed at an input level of 1.4 mV",
+   "note": ""
+  },
+  {
+   "gold_id": "amp_2406_17779_q23",
+   "name": "power_density_limit",
+   "value": 0.8,
+   "unit": "mW/mm^2",
+   "operator": "<=",
+   "accepted_operators": [
+    "<=",
+    "<",
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The amplifier must strictly adhere to a power consumption limit of 0.8 mW/mm2",
+   "note": "System requirement for chronic implants."
+  },
+  {
+   "gold_id": "amp_2406_17779_q24",
+   "name": "dc_offset_to_eliminate",
+   "value": 2,
+   "unit": "V",
+   "operator": "<=",
+   "accepted_operators": [
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The amplifier must eliminate DC-offset voltages as high as 2 V",
+   "note": ""
+  },
+  {
+   "acceptable_pages": [
+    10
+   ],
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "condition_patterns": [
+    "1 ?khz"
+   ],
+   "evidence_quote": "Input Impedance Ω 280 M @1 kHz",
+   "gold_id": "amp_2406_17779_qa25",
+   "name": "input_impedance",
+   "note": "Table II This work column; not stated whether measured or simulated.",
+   "operator": "=",
+   "relative_tolerance": 0.01,
+   "role": "reported_result_unspecified",
+   "unit": "Mohm",
+   "value": 280
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "amp_2406_17779_t01",
+   "value": "measured AC gain/bandwidth using Agilent 35670A swept-sine with resistive attenuator (factor 100)",
+   "keywords": [
+    "sweep",
+    "attenuat",
+    "gain"
+   ],
+   "acceptable_pages": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_t02",
+   "value": "measured output noise via oscilloscope FFT and RMS voltmeter with input RC low-pass filter (10 kohm, 10 uF), referred to input by mid-band gain",
+   "keywords": [
+    "noise",
+    "fft",
+    "rms"
+   ],
+   "acceptable_pages": [
+    6,
+    8
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_t03",
+   "value": "PSRR test injecting AC ripple on supply rails with zero differential input",
+   "keywords": [
+    "psrr",
+    "supply",
+    "ripple"
+   ],
+   "acceptable_pages": [
+    5,
+    8
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_t04",
+   "value": "800-run Monte Carlo of mid-band gain at VDD = 1.1, 1.2 and 1.3 V",
+   "keywords": [
+    "monte carlo",
+    "gain"
+   ],
+   "acceptable_pages": [
+    7
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_t05",
+   "value": "post-layout simulation across TT, FF, FS, SF, SS process corners",
+   "keywords": [
+    "corner",
+    "post-layout"
+   ],
+   "acceptable_pages": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_t06",
+   "value": "DC offset cancellation test sweeping DC input bias from 0 to 1.2 V",
+   "keywords": [
+    "dc",
+    "offset",
+    "input"
+   ],
+   "acceptable_pages": [
+    6,
+    8
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_t07",
+   "value": "-1 dB gain compression test with increasing sine input amplitude",
+   "keywords": [
+    "compression",
+    "1 db"
+   ],
+   "acceptable_pages": [
+    6,
+    8
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "amp_2406_17779_v01",
+   "value": "pseudo-resistor Req (quasi-infinite resistor)",
+   "keywords": [
+    "req",
+    "resistor"
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_v02",
+   "value": "integrator capacitor CI",
+   "keywords": [
+    "capacitor",
+    "ci"
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_v03",
+   "value": "input pair transistor sizes W/L (M1, M2)",
+   "keywords": [
+    "input pair",
+    "m1"
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_v04",
+   "value": "input pair bias current / gm/ID (subthreshold biasing)",
+   "keywords": [
+    "bias",
+    "gm/id"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "amp_2406_17779_o01",
+   "value": "power density below 0.8 mW/mm2 to keep tissue temperature rise below 1 C",
+   "keywords": [
+    "power",
+    "0.8"
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_o02",
+   "value": "eliminate electrode DC offsets as high as 2 V",
+   "keywords": [
+    "dc",
+    "offset"
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_o03",
+   "value": "process action potentials concentrated between 300 Hz and 10 kHz with low noise",
+   "keywords": [
+    "action potential",
+    "noise"
+   ]
+  },
+  {
+   "gold_id": "amp_2406_17779_o04",
+   "value": "minimize silicon area for dense multichannel electrode arrays (49 channels in ~1 mm2, 100 um pitch)",
+   "keywords": [
+    "area",
+    "channel"
+   ]
+  }
+ ],
+ "checklist": {
+  "supply_voltage": "stated",
+  "process_node": "stated",
+  "load_capacitance": "stated",
+  "dc_gain": "stated",
+  "unity_gain_bandwidth": "not_stated",
+  "phase_margin": "not_stated",
+  "slew_rate": "not_stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "Bandpass biopotential amplifier. The 58-dB result is mid-band gain, while PDF p8 separately reports a -22-dB DC-cancellation gain; this supports dc_gain availability. Several internal inconsistencies: NEF 12 / PEF 175 / AEF 0.43 (abstract, Table II) vs 10.6 / 134.8 / 0.34 (page 9 text); PSRR 50 dB measured (text) vs 48 dB (Table II). Measured high-pass corner 150 Hz vs simulated 600 Hz. Power 3.4 uW is partly derived (measured total minus simulated comparator current). Load capacitance 150 fF is a typical load, not a test spec. design_assets marked stated only because the foundry process (TSMC 28 nm HPC) and Cadence Spectre/Virtuoso are named; no PDK or netlist is provided. Requirements on page 2 are general system requirements, not numeric specs for every metric.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 55
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

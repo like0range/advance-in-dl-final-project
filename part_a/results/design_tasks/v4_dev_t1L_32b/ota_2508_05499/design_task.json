@@ -1,0 +1,964 @@
+{
+  "schema_version": "2.0",
+  "task_id": "ota_2508_05499",
+  "source": {
+    "paper_id": "ota_2508_05499",
+    "title": "0.6-V, uW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+    "pdf_sha256": "1075a800d8c42c698a76e68a688ee11e6c75564563e602ade26d66e5b8567575",
+    "pages_processed": 4
+  },
+  "circuit_type": {
+    "family": "ota",
+    "value": "four-stage OTA",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_4",
+        "page": 1,
+        "section": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+        "ref_label": null,
+        "quote": "A four-stage operational transconductance amplifier (OTA) for ultra-low-power applications is introduced in this paper."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "ultra-low-power four-stage OTA with minimal components and 100X load range",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_2",
+        "page": 1,
+        "section": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+        "ref_label": null,
+        "quote": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range"
+      }
+    ]
+  },
+  "topology_ref": null,
+  "objectives": [
+    {
+      "id": "q4",
+      "name": "load_range",
+      "operator": "=",
+      "value": 100,
+      "unit": "",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_127",
+          "page": 2,
+          "section": "II. PROPOSED OTA ARCHITECTURE",
+          "ref_label": null,
+          "quote": "This compensation network has the minimum number of passives among 4-stage OTAs [5], [6], [9], [11]. The compensation network arrangement and proper design strategy lead to a load range of 100X as shown in Sections III-IV."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "name": "minimum_drivable_load_capacitance",
+      "operator": "<",
+      "value": 10,
+      "unit": "pF",
+      "conditions": "damping_factor = 0.5",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_147",
+          "page": 2,
+          "section": "A. Small-Signal Stability Analysis",
+          "ref_label": null,
+          "quote": "The minimum drivable 𝐶𝐿 is therefore set by the value that makes (9) equal to the targeted damping factor (e.g., 𝜉 =0.5 with minimum 𝐶𝐿 <10 pF)."
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "name": "phase_margin",
+      "operator": "=",
+      "value": 45,
+      "unit": "degrees",
+      "conditions": "maximum_load_capacitance",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_147",
+          "page": 2,
+          "section": "A. Small-Signal Stability Analysis",
+          "ref_label": null,
+          "quote": "Regarding the maximum 𝐶𝐿 ,  the  phase  margin  in (10)  decreases  at  higher  load  capacitance,  and  it  is  obtained from (10) by setting a desired phase margin target (e.g., 45"
+        }
+      ],
+      "source_name": "phase_margin_target",
+      "normalization": [
+        "name phase_margin_target normalised to phase_margin"
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "wide load range (>100X)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+          "ref_label": null,
+          "quote": "The proposed OTA remains stable under a wide range of loads (double-sided as in any 3-4-stage OTA), achieving a max/min ratio of the load capacitance of >100X."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "minimal component count",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+          "ref_label": null,
+          "quote": "The proposed circuit inclusive of frequency compensation requires minimal transistor count and passives."
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "field": "design_objective",
+      "value": "high power efficiency",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+          "ref_label": null,
+          "quote": "At the same time, the proposed circuit achieves high power efficiency, as evidenced by the >3.7X (>11.3X) improvement in the large-signal (small-signal) power efficiency figure of merit 𝐹𝑂𝑀𝐿 (𝐹𝑂𝑀𝑆), compared to prior 4-stage OTAs (sub-1 V multi-stage OTAs)."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 0.6,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_2",
+          "page": 1,
+          "section": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+          "ref_label": null,
+          "quote": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range"
+        },
+        {
+          "source_id": "d_texts_185",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The OTA was tested at 0.6 V."
+        },
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "V. REMARKS AND CONCLUSIONS",
+          "ref_label": "Table II",
+          "quote": "V DD [V] | 0.6"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "fom_l_improvement_ratio",
+      "operator": ">",
+      "value": 3.7,
+      "unit": "X",
+      "conditions": "large-signal",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+          "ref_label": null,
+          "quote": ">3.7X (>11.3X) improvement in the large-signal (small-signal) power efficiency figure of merit 𝑭𝑶𝑴𝑳 ( 𝑭𝑶𝑴𝑺 )"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q3",
+      "name": "fom_s_improvement_ratio",
+      "operator": ">",
+      "value": 11.3,
+      "unit": "X",
+      "conditions": "small-signal",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "0.6-V, µW-Power 4-Stage OTA with Minimal Components and 100X Load Range",
+          "ref_label": null,
+          "quote": ">3.7X (>11.3X) improvement in the large-signal (small-signal) power efficiency figure of merit 𝑭𝑶𝑴𝑳 ( 𝑭𝑶𝑴𝑺 )"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q7",
+      "name": "process_node",
+      "operator": "=",
+      "value": 180,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_184",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The OTA was designed in 180 nm"
+        },
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "V. REMARKS AND CONCLUSIONS",
+          "ref_label": "Table II",
+          "quote": "technology [nm] | 180"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "name": "bias_current",
+      "operator": "=",
+      "value": 200,
+      "unit": "nA",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_184",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "under the sub-threshold bias current I B =200 nA"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q19",
+      "name": "area",
+      "operator": "=",
+      "value": 0.024,
+      "unit": "mm²",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "V. REMARKS AND CONCLUSIONS",
+          "ref_label": "Table II",
+          "quote": "area [mm 2 ] | 0.024"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "name": "number_of_stages",
+      "operator": "=",
+      "value": 4,
+      "unit": "",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "V. REMARKS AND CONCLUSIONS",
+          "ref_label": "Table II",
+          "quote": "# of stages | 4"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q21",
+      "name": "number_of_transistors",
+      "operator": "=",
+      "value": 14,
+      "unit": "",
+      "conditions": "excluding biasing transistors",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "V. REMARKS AND CONCLUSIONS",
+          "ref_label": "Table II",
+          "quote": "# of transistors a | 14"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "name": "number_of_dice_tested",
+      "operator": "=",
+      "value": 10,
+      "unit": "",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_0",
+          "page": 4,
+          "section": "V. REMARKS AND CONCLUSIONS",
+          "ref_label": "Table II",
+          "quote": "# of dice tested | 10"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "dynamic open-loop response under load capacitance CL of 10 pF and 1 nF",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_186",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The dynamic open-loop response of the OTA is shown in Figs. 4a-b under a load capacitance 𝐶𝐿 of 10 pF and 1 nF."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "large-signal step response in unity-gain configuration under 10 pF and 1 nF load",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The large-signal step response is shown in Fig. 5a for 10 pF load with a slew rate of 128 V/ms and in Fig. 5b 118.5 V/ms for 1 nF load as expected from (12)."
+        }
+      ]
+    },
+    {
+      "id": "tc3",
+      "field": "test_condition",
+      "value": "input common-mode range under 0.6-V supply",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Fig. 6a shows that the measured input common-mode range is upper bounded at 0.45 V under 0.6-V supply, as expected from the adoption of a PMOS differential pair."
+        }
+      ]
+    },
+    {
+      "id": "tc4",
+      "field": "test_condition",
+      "value": "total harmonic distortion in unity-gain closed-loop configuration",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Fig. 6b shows the total harmonic distortion in the unity-gain closed-loop configuration, whose worst-case value is below 3% with an input amplitude of 200 mV, and 1.5% under a 150-mV amplitude."
+        }
+      ]
+    },
+    {
+      "id": "tc5",
+      "field": "test_condition",
+      "value": "Monte Carlo characterization across 10 die samples",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_188",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Ten die samples of the OTA were characterized to evaluate the impact of process variations as opposed to most prior art (only [3] and [9] tested multiple dice)."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "transistor W/L ratios (e.g., M1-M14)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_184",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Transistor aspect ratios as in Fig. 1."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "bias current IB",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_184",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Under the sub-threshold bias current I_B = 200 nA."
+        }
+      ]
+    },
+    {
+      "id": "dv3",
+      "field": "design_variable",
+      "value": "compensation capacitor Cm",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_365",
+          "page": 4,
+          "section": "V. REMARKS AND CONCLUSIONS",
+          "ref_label": null,
+          "quote": "The compensation network requires only a single Miller capacitor and an RC circuit."
+        }
+      ]
+    },
+    {
+      "id": "dv4",
+      "field": "design_variable",
+      "value": "RC compensation network (Ra, Ca)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_127",
+          "page": 2,
+          "section": "II. PROPOSED OTA ARCHITECTURE",
+          "ref_label": null,
+          "quote": "An RC circuit (𝑅𝑎 and 𝐶𝑎 in Fig. 1) connected to the output of the third stage."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "180 nm process",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_184",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The OTA was designed in 180 nm with transistor aspect ratios as in Fig. 1."
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "VIN+ (V_in+), VIN- (V_in-), VOUT (V_out)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_16",
+          "page": 1,
+          "section": "II. PROPOSED OTA ARCHITECTURE",
+          "ref_label": null,
+          "quote": "The simplified schematic of the proposed amplifier inclusive of frequency compensation network is illustrated in Fig. 1."
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q9",
+        "name": "load_capacitance",
+        "operator": "<",
+        "value": 10,
+        "unit": "pF",
+        "conditions": "acceptable phase margin",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_186",
+            "page": 3,
+            "section": "IV. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The minimum (maximum) 𝐶𝐿 maintaining an acceptable phase margin is <10 pF (1 nF)"
+          }
+        ],
+        "source_name": "minimum_load_capacitance",
+        "normalization": [
+          "name minimum_load_capacitance normalised to load_capacitance"
+        ]
+      },
+      {
+        "id": "q10",
+        "name": "load_capacitance",
+        "operator": ">",
+        "value": 1,
+        "unit": "nF",
+        "conditions": "acceptable phase margin",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_186",
+            "page": 3,
+            "section": "IV. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The minimum (maximum) 𝐶𝐿 maintaining an acceptable phase margin is <10 pF (1 nF)"
+          }
+        ],
+        "source_name": "maximum_load_capacitance",
+        "normalization": [
+          "name maximum_load_capacitance normalised to load_capacitance"
+        ]
+      },
+      {
+        "id": "q11",
+        "name": "load_range",
+        "operator": ">",
+        "value": 100,
+        "unit": "X",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_186",
+            "page": 3,
+            "section": "IV. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The minimum (maximum) 𝐶𝐿 maintaining an acceptable phase margin is <10 pF (1 nF), allowing a wide load range of >100X"
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "name": "input_common_mode_range",
+        "operator": "=",
+        "value": 0.45,
+        "unit": "V",
+        "conditions": "0.6-V supply",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_187",
+            "page": 3,
+            "section": "IV. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "Fig. 6a shows that the measured input common-mode range is upper bounded at 0.45 V under 0.6-V supply"
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "name": "offset_voltage",
+        "operator": "=",
+        "value": 3.35,
+        "unit": "mV",
+        "conditions": "across dice",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_188",
+            "page": 3,
+            "section": "IV. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The input-referred offset across dice is 3.35 mV."
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "name": "unity_gain_bandwidth",
+        "operator": "=",
+        "value": 192,
+        "unit": "kHz",
+        "conditions": "1-nF load, averaged across ten dice",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_353",
+            "page": 3,
+            "section": "IV. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The measured gain-bandwidth product (Fig. 4b) GBW under 1-nF load is 192 kHz when averaged across the ten dice"
+          }
+        ],
+        "source_name": "gain_bandwidth_product",
+        "normalization": [
+          "name gain_bandwidth_product normalised to unity_gain_bandwidth"
+        ]
+      },
+      {
+        "id": "q15",
+        "name": "dc_gain",
+        "operator": "=",
+        "value": 119.3,
+        "unit": "dB",
+        "conditions": "averaged across ten dice",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_355",
+            "page": 3,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": null,
+            "quote": "The measured DC gain is 119.3 dB when averaged across the ten dice"
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "name": "settling_time",
+        "operator": "=",
+        "value": 13.5,
+        "unit": "µs",
+        "conditions": "±25 mV step, 1 nF load",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_355",
+            "page": 3,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": null,
+            "quote": "The small-signal step response showed an average 1%-settling time (see Fig. 4d) of 13.5 µs"
+          }
+        ],
+        "source_name": "settlement_time",
+        "normalization": [
+          "name settlement_time normalised to settling_time"
+        ]
+      },
+      {
+        "id": "q17",
+        "name": "slew_rate",
+        "operator": "=",
+        "value": 118.5,
+        "unit": "V/ms",
+        "conditions": "averaged across dice, 1 nF load",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_355",
+            "page": 3,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": null,
+            "quote": "The slew rate averaged across dice is 118.5 V/ms (with CL,max =1 nF)"
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 1.65,
+        "unit": "µW",
+        "conditions": "averaged across dice",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_355",
+            "page": 3,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": null,
+            "quote": "The power consumption averaged across dice is 1.65 µW"
+          }
+        ]
+      },
+      {
+        "id": "q23",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 1.65,
+        "unit": "µW",
+        "conditions": "avg over 10 samples",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "power ( 𝜎/𝜇 ) [μW] | 1.65 a ,d (2.8% e )"
+          }
+        ]
+      },
+      {
+        "id": "q24",
+        "name": "gain",
+        "operator": "=",
+        "value": 119,
+        "unit": "dB",
+        "conditions": "avg over 10 samples",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "gain ( 𝜎/𝜇 ) [dB] | 119 d (0.5% e )"
+          }
+        ]
+      },
+      {
+        "id": "q25",
+        "name": "unity_gain_bandwidth",
+        "operator": "=",
+        "value": 0.192,
+        "unit": "MHz",
+        "conditions": "avg over 10 samples",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "GBW ( 𝜎/𝜇 ) [MHz] | 0.192 d (1.1% e )"
+          }
+        ],
+        "source_name": "gain_bandwidth_product",
+        "normalization": [
+          "name gain_bandwidth_product normalised to unity_gain_bandwidth"
+        ]
+      },
+      {
+        "id": "q26",
+        "name": "slew_rate",
+        "operator": "=",
+        "value": 0.118,
+        "unit": "V/µs",
+        "conditions": "avg over 10 samples",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "SR av ( 𝜎/𝜇 ) [V/μs] | 0.118 d (1.8% e )"
+          }
+        ],
+        "source_name": "slew_rate_average",
+        "normalization": [
+          "name slew_rate_average normalised to slew_rate"
+        ]
+      },
+      {
+        "id": "q27",
+        "name": "output_offset_voltage",
+        "operator": "=",
+        "value": 3.35,
+        "unit": "mV",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "V OS [mV] | 3.35"
+          }
+        ]
+      },
+      {
+        "id": "q28",
+        "name": "cmrr",
+        "operator": "=",
+        "value": 182,
+        "unit": "dB",
+        "conditions": "@DC",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "CMRR [dB] | 182 @DC c"
+          }
+        ],
+        "source_name": "common_mode_rejection_ratio",
+        "normalization": [
+          "name common_mode_rejection_ratio normalised to cmrr"
+        ]
+      },
+      {
+        "id": "q29",
+        "name": "psrr",
+        "operator": "=",
+        "value": 51,
+        "unit": "dB",
+        "conditions": "@1 kHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "PSRR ( 𝜎/𝜇 ) [dB] | 51 d @(2.2% e )"
+          }
+        ],
+        "source_name": "power_supply_rejection_ratio",
+        "normalization": [
+          "name power_supply_rejection_ratio normalised to psrr"
+        ]
+      },
+      {
+        "id": "q30",
+        "name": "noise",
+        "operator": "=",
+        "value": 750,
+        "unit": "nV/√Hz",
+        "conditions": "@1 kHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "noise [nV/√Hz] | 750 @1kHz c"
+          }
+        ]
+      },
+      {
+        "id": "q31",
+        "name": "figure_of_merit_small_signal",
+        "operator": "=",
+        "value": 116.4,
+        "unit": "P·W⁻¹·MHz⁻¹",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "FOM S f | 116.4"
+          }
+        ]
+      },
+      {
+        "id": "q32",
+        "name": "figure_of_merit_large_signal",
+        "operator": "=",
+        "value": 71.5,
+        "unit": "P·W⁻¹·(V/µs)⁻¹",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_0",
+            "page": 4,
+            "section": "V. REMARKS AND CONCLUSIONS",
+            "ref_label": "Table II",
+            "quote": "FOM L g | 71.5"
+          }
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "topology_ref",
+      "status": "not_stated",
+      "note": "No topology statement with evidence."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "d4c8a7d710a10a4d5e4106943eac405fd467d24fa33b47931109a4db2e9bc27d",
+    "generated_at": "2026-12-13T06:03:57+00:00",
+    "stage_c": "v2"
+  }
+}

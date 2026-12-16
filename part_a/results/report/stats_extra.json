@@ -1,0 +1,488 @@
+{
+ "papers": 27,
+ "items": 499,
+ "bootstrap_resamples": 10000,
+ "systems": {
+  "RoCktNet": {
+   "value_recall": 0.248,
+   "value_recall_ci95": [
+    0.213,
+    0.285
+   ]
+  },
+  "7B plain": {
+   "value_recall": 0.146,
+   "value_recall_ci95": [
+    0.093,
+    0.207
+   ],
+   "strict_f1": 0.083,
+   "strict_f1_ci95": [
+    0.05,
+    0.118
+   ]
+  },
+  "7B structured": {
+   "value_recall": 0.343,
+   "value_recall_ci95": [
+    0.279,
+    0.408
+   ],
+   "strict_f1": 0.177,
+   "strict_f1_ci95": [
+    0.133,
+    0.22
+   ]
+  },
+  "7B + OCR": {
+   "value_recall": 0.377,
+   "value_recall_ci95": [
+    0.314,
+    0.442
+   ],
+   "strict_f1": 0.182,
+   "strict_f1_ci95": [
+    0.139,
+    0.223
+   ]
+  },
+  "32B plain": {
+   "value_recall": 0.409,
+   "value_recall_ci95": [
+    0.348,
+    0.479
+   ],
+   "strict_f1": 0.182,
+   "strict_f1_ci95": [
+    0.136,
+    0.23
+   ]
+  },
+  "32B structured": {
+   "value_recall": 0.637,
+   "value_recall_ci95": [
+    0.578,
+    0.694
+   ],
+   "strict_f1": 0.289,
+   "strict_f1_ci95": [
+    0.241,
+    0.338
+   ]
+  },
+  "32B + OCR": {
+   "value_recall": 0.701,
+   "value_recall_ci95": [
+    0.632,
+    0.764
+   ],
+   "strict_f1": 0.31,
+   "strict_f1_ci95": [
+    0.265,
+    0.356
+   ]
+  },
+  "32B + OCR (bf16)": {
+   "value_recall": 0.689,
+   "value_recall_ci95": [
+    0.622,
+    0.753
+   ],
+   "strict_f1": 0.293,
+   "strict_f1_ci95": [
+    0.246,
+    0.341
+   ]
+  },
+  "7B + OCR (bf16)": {
+   "value_recall": 0.379,
+   "value_recall_ci95": [
+    0.313,
+    0.447
+   ],
+   "strict_f1": 0.184,
+   "strict_f1_ci95": [
+    0.142,
+    0.225
+   ]
+  },
+  "32B + OCR v5 (bf16, post-hoc)": {
+   "value_recall": 0.701,
+   "value_recall_ci95": [
+    0.637,
+    0.763
+   ],
+   "strict_f1": 0.294,
+   "strict_f1_ci95": [
+    0.246,
+    0.342
+   ]
+  },
+  "7B + OCR v5 (bf16, post-hoc)": {
+   "value_recall": 0.391,
+   "value_recall_ci95": [
+    0.33,
+    0.453
+   ],
+   "strict_f1": 0.189,
+   "strict_f1_ci95": [
+    0.149,
+    0.228
+   ]
+  }
+ },
+ "paired_value_recall": {
+  "32B + OCR vs RoCktNet": {
+   "diff": 0.453,
+   "ci95": [
+    0.384,
+    0.518
+   ],
+   "p_boot": 0.0001,
+   "better": 27,
+   "worse": 0,
+   "tied": 0,
+   "p_sign_two_sided": 1.4901161193847656e-08
+  },
+  "7B + OCR vs RoCktNet": {
+   "diff": 0.128,
+   "ci95": [
+    0.056,
+    0.202
+   ],
+   "p_boot": 0.0002,
+   "better": 16,
+   "worse": 8,
+   "tied": 3,
+   "p_sign_two_sided": 0.15158963203430176
+  },
+  "32B + OCR vs 32B structured": {
+   "diff": 0.064,
+   "ci95": [
+    0.033,
+    0.099
+   ],
+   "p_boot": 0.0001,
+   "better": 12,
+   "worse": 0,
+   "tied": 15,
+   "p_sign_two_sided": 0.00048828125
+  },
+  "7B + OCR vs 7B structured": {
+   "diff": 0.034,
+   "ci95": [
+    0.008,
+    0.066
+   ],
+   "p_boot": 0.0064,
+   "better": 5,
+   "worse": 0,
+   "tied": 22,
+   "p_sign_two_sided": 0.0625
+  },
+  "32B structured vs 32B plain": {
+   "diff": 0.228,
+   "ci95": [
+    0.146,
+    0.302
+   ],
+   "p_boot": 0.0001,
+   "better": 22,
+   "worse": 3,
+   "tied": 2,
+   "p_sign_two_sided": 0.00015652179718017578
+  },
+  "7B structured vs 7B plain": {
+   "diff": 0.196,
+   "ci95": [
+    0.131,
+    0.26
+   ],
+   "p_boot": 0.0001,
+   "better": 21,
+   "worse": 3,
+   "tied": 3,
+   "p_sign_two_sided": 0.0002771615982055664
+  },
+  "32B + OCR vs 7B + OCR": {
+   "diff": 0.325,
+   "ci95": [
+    0.273,
+    0.377
+   ],
+   "p_boot": 0.0001,
+   "better": 26,
+   "worse": 0,
+   "tied": 1,
+   "p_sign_two_sided": 2.9802322387695312e-08
+  },
+  "32B + OCR (bf16) vs 32B + OCR": {
+   "diff": -0.012,
+   "ci95": [
+    -0.025,
+    0.0
+   ],
+   "p_boot": 0.0688,
+   "better": 1,
+   "worse": 5,
+   "tied": 21,
+   "p_sign_two_sided": 0.21875
+  },
+  "7B + OCR (bf16) vs 32B + OCR": {
+   "diff": -0.323,
+   "ci95": [
+    -0.38,
+    -0.268
+   ],
+   "p_boot": 0.0001,
+   "better": 0,
+   "worse": 26,
+   "tied": 1,
+   "p_sign_two_sided": 2.9802322387695312e-08
+  },
+  "32B + OCR v5 (bf16, post-hoc) vs 32B + OCR": {
+   "diff": 0.0,
+   "ci95": [
+    -0.019,
+    0.021
+   ],
+   "p_boot": 1.0714,
+   "better": 4,
+   "worse": 5,
+   "tied": 18,
+   "p_sign_two_sided": 1.0
+  },
+  "7B + OCR v5 (bf16, post-hoc) vs 32B + OCR": {
+   "diff": -0.311,
+   "ci95": [
+    -0.374,
+    -0.253
+   ],
+   "p_boot": 0.0001,
+   "better": 0,
+   "worse": 26,
+   "tied": 1,
+   "p_sign_two_sided": 2.9802322387695312e-08
+  }
+ },
+ "paired_strict_f1": {
+  "32B + OCR vs 32B structured": {
+   "diff": 0.021,
+   "ci95": [
+    -0.001,
+    0.049
+   ],
+   "p_boot": 0.064,
+   "better": 6,
+   "worse": 6,
+   "tied": 15,
+   "p_sign_two_sided": 1.0
+  },
+  "7B + OCR vs 7B structured": {
+   "diff": 0.005,
+   "ci95": [
+    -0.005,
+    0.018
+   ],
+   "p_boot": 0.4718,
+   "better": 2,
+   "worse": 2,
+   "tied": 23,
+   "p_sign_two_sided": 1.0
+  },
+  "32B structured vs 32B plain": {
+   "diff": 0.107,
+   "ci95": [
+    0.06,
+    0.15
+   ],
+   "p_boot": 0.0001,
+   "better": 20,
+   "worse": 6,
+   "tied": 1,
+   "p_sign_two_sided": 0.009355306625366211
+  },
+  "7B structured vs 7B plain": {
+   "diff": 0.094,
+   "ci95": [
+    0.044,
+    0.144
+   ],
+   "p_boot": 0.0004,
+   "better": 16,
+   "worse": 6,
+   "tied": 5,
+   "p_sign_two_sided": 0.052478790283203125
+  },
+  "32B + OCR vs 7B + OCR": {
+   "diff": 0.128,
+   "ci95": [
+    0.087,
+    0.168
+   ],
+   "p_boot": 0.0001,
+   "better": 21,
+   "worse": 6,
+   "tied": 0,
+   "p_sign_two_sided": 0.005924612283706665
+  },
+  "32B + OCR (bf16) vs 32B + OCR": {
+   "diff": -0.017,
+   "ci95": [
+    -0.041,
+    0.007
+   ],
+   "p_boot": 0.1592,
+   "better": 3,
+   "worse": 9,
+   "tied": 15,
+   "p_sign_two_sided": 0.14599609375
+  },
+  "7B + OCR (bf16) vs 32B + OCR": {
+   "diff": -0.126,
+   "ci95": [
+    -0.166,
+    -0.086
+   ],
+   "p_boot": 0.0001,
+   "better": 6,
+   "worse": 21,
+   "tied": 0,
+   "p_sign_two_sided": 0.005924612283706665
+  },
+  "32B + OCR v5 (bf16, post-hoc) vs 32B + OCR": {
+   "diff": -0.016,
+   "ci95": [
+    -0.041,
+    0.01
+   ],
+   "p_boot": 0.2214,
+   "better": 4,
+   "worse": 12,
+   "tied": 11,
+   "p_sign_two_sided": 0.076812744140625
+  },
+  "7B + OCR v5 (bf16, post-hoc) vs 32B + OCR": {
+   "diff": -0.121,
+   "ci95": [
+    -0.158,
+    -0.084
+   ],
+   "p_boot": 0.0001,
+   "better": 5,
+   "worse": 22,
+   "tied": 0,
+   "p_sign_two_sided": 0.0015137195587158203
+  }
+ },
+ "per_family": {
+  "pa": {
+   "papers": 5,
+   "items": 95,
+   "RoCktNet": 0.253,
+   "7B + OCR": 0.474,
+   "32B + OCR": 0.726
+  },
+  "ldo": {
+   "papers": 4,
+   "items": 83,
+   "RoCktNet": 0.241,
+   "7B + OCR": 0.434,
+   "32B + OCR": 0.795
+  },
+  "bandgap": {
+   "papers": 5,
+   "items": 79,
+   "RoCktNet": 0.291,
+   "7B + OCR": 0.241,
+   "32B + OCR": 0.506
+  },
+  "op_amp": {
+   "papers": 3,
+   "items": 61,
+   "RoCktNet": 0.246,
+   "7B + OCR": 0.393,
+   "32B + OCR": 0.754
+  },
+  "lna": {
+   "papers": 4,
+   "items": 60,
+   "RoCktNet": 0.283,
+   "7B + OCR": 0.483,
+   "32B + OCR": 0.883
+  },
+  "amplifier": {
+   "papers": 2,
+   "items": 44,
+   "RoCktNet": 0.114,
+   "7B + OCR": 0.182,
+   "32B + OCR": 0.477
+  },
+  "circulator": {
+   "papers": 1,
+   "items": 24,
+   "RoCktNet": 0.25,
+   "7B + OCR": 0.333,
+   "32B + OCR": 0.792
+  },
+  "oscillator": {
+   "papers": 1,
+   "items": 19,
+   "RoCktNet": 0.263,
+   "7B + OCR": 0.211,
+   "32B + OCR": 0.789
+  },
+  "dc_dc": {
+   "papers": 1,
+   "items": 18,
+   "RoCktNet": 0.333,
+   "7B + OCR": 0.5,
+   "32B + OCR": 0.667
+  },
+  "ota": {
+   "papers": 1,
+   "items": 16,
+   "RoCktNet": 0.188,
+   "7B + OCR": 0.375,
+   "32B + OCR": 0.562
+  }
+ },
+ "per_role": {
+  "reported_measurement": {
+   "items": 269,
+   "RoCktNet": 0.242,
+   "7B + OCR": 0.39,
+   "32B + OCR": 0.725
+  },
+  "implementation": {
+   "items": 122,
+   "RoCktNet": 0.311,
+   "7B + OCR": 0.426,
+   "32B + OCR": 0.705
+  },
+  "reported_simulation": {
+   "items": 61,
+   "RoCktNet": 0.262,
+   "7B + OCR": 0.344,
+   "32B + OCR": 0.705
+  },
+  "test_definition": {
+   "items": 27,
+   "RoCktNet": 0.111,
+   "7B + OCR": 0.222,
+   "32B + OCR": 0.444
+  },
+  "design_requirement": {
+   "items": 11,
+   "RoCktNet": 0.091,
+   "7B + OCR": 0.182,
+   "32B + OCR": 0.636
+  },
+  "reported_result_unspecified": {
+   "items": 9,
+   "RoCktNet": 0.111,
+   "7B + OCR": 0.222,
+   "32B + OCR": 0.778
+  }
+ }
+}

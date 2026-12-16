@@ -1,0 +1,191 @@
+[
+  {
+    "paper_id": "ldo_2310_18998",
+    "schema_valid": true,
+    "stage_t_claims": 11,
+    "stage_t_new_facts": 4,
+    "stage_t_duplicates": 5
+  },
+  {
+    "paper_id": "ldo_1405_0806",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "lna_2512_00443",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "pa_2608_24686",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "pa_2608_24687",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "opamp_2309_04863",
+    "schema_valid": true,
+    "stage_t_claims": 5,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "ota_1409_0171",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "amp_2406_17779",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "bgr_2508_15729",
+    "schema_valid": true,
+    "stage_t_claims": 9,
+    "stage_t_new_facts": 1,
+    "stage_t_duplicates": 4
+  },
+  {
+    "paper_id": "bgr_2611_38878",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "bgr_1807_06242",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "ldo_10596985",
+    "schema_valid": true,
+    "stage_t_claims": 24,
+    "stage_t_new_facts": 13,
+    "stage_t_duplicates": 4
+  },
+  {
+    "paper_id": "lna_10398190",
+    "schema_valid": true,
+    "stage_t_claims": 9,
+    "stage_t_new_facts": 6,
+    "stage_t_duplicates": 3
+  },
+  {
+    "paper_id": "pa_10546477",
+    "schema_valid": true,
+    "stage_t_claims": 9,
+    "stage_t_new_facts": 3,
+    "stage_t_duplicates": 5
+  },
+  {
+    "paper_id": "lna_jssc2024_3440053",
+    "schema_valid": true,
+    "stage_t_claims": 11,
+    "stage_t_new_facts": 2,
+    "stage_t_duplicates": 7
+  },
+  {
+    "paper_id": "pa_jssc2024_3453321",
+    "schema_valid": true,
+    "stage_t_claims": 28,
+    "stage_t_new_facts": 8,
+    "stage_t_duplicates": 12
+  },
+  {
+    "paper_id": "pa_jssc2023_3310980",
+    "schema_valid": true,
+    "stage_t_claims": 11,
+    "stage_t_new_facts": 2,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "opamp_tvlsi2023_10296839",
+    "schema_valid": true,
+    "stage_t_claims": 11,
+    "stage_t_new_facts": 6,
+    "stage_t_duplicates": 2
+  },
+  {
+    "paper_id": "amp_jssc2023_3225950",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "amp_jssc2022_3151106",
+    "schema_valid": true,
+    "stage_t_claims": 10,
+    "stage_t_new_facts": 2,
+    "stage_t_duplicates": 2
+  },
+  {
+    "paper_id": "bgr_jssc2024_3294996",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "bgr_tcsi2023_segmented",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "osc_tcsi2023_3261182",
+    "schema_valid": true,
+    "stage_t_claims": 12,
+    "stage_t_new_facts": 9,
+    "stage_t_duplicates": 1
+  },
+  {
+    "paper_id": "ldo_jssc2014_onabajo",
+    "schema_valid": true,
+    "stage_t_claims": 13,
+    "stage_t_new_facts": 4,
+    "stage_t_duplicates": 3
+  },
+  {
+    "paper_id": "lna_tcsi2018_onabajo",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "dcdc_jssc2016_zhang",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "circ_jssc2020_nagulu",
+    "schema_valid": true,
+    "stage_t_claims": 13,
+    "stage_t_new_facts": 2,
+    "stage_t_duplicates": 0
+  }
+]

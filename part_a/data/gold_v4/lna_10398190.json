@@ -1,0 +1,436 @@
+{
+ "paper_id": "lna_10398190",
+ "family": "lna",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-9; no pipeline output seen",
+ "pages_considered": 8,
+ "circuit_type": {
+  "family": "lna",
+  "value": "broadband mmW noise-canceling low-noise amplifier (52-73 GHz)",
+  "acceptable_pages": [
+   1,
+   7,
+   8
+  ]
+ },
+ "function": {
+  "value": "Amplifies 52-73 GHz (60-GHz band) signals with low noise figure and wide bandwidth for short-range mmW radar and communication receivers.",
+  "keywords": [
+   "low-noise",
+   "mmw",
+   "radar"
+  ]
+ },
+ "topology": {
+  "value": "Four-stage LNA: three fully differential common-source stages with neutralization capacitors, each preceded by a tri-coupled transformer (LP, LG, LS) that provides single-transistor noise canceling, inductive cross-coupled noise canceling, Gm boosting and wideband matching, staggered stage gains, followed by a unity-gain CS output buffer for testing.",
+  "keywords": [
+   "tri-coupled",
+   "transformer",
+   "noise cancel"
+  ],
+  "figure": "Fig. 12",
+  "acceptable_pages": [
+   6,
+   7
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "operating_frequency",
+  "bandwidth",
+  "gain",
+  "noise_figure",
+  "s11",
+  "input_p1db",
+  "power_consumption",
+  "area",
+  "figure_of_merit"
+ ],
+ "quantities": [
+  {
+   "gold_id": "lna_10398190_q01",
+   "name": "process_node",
+   "value": 40,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q02",
+   "name": "operating_frequency",
+   "value": [
+    51.6,
+    73.7
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q03",
+   "name": "bandwidth",
+   "value": 22.1,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "3.?db"
+   ],
+   "acceptable_pages": [
+    1,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q04",
+   "name": "gain",
+   "value": 22.4,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "peak"
+   ],
+   "acceptable_pages": [
+    1,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q05",
+   "name": "noise_figure",
+   "value": 3.78,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "min"
+   ],
+   "acceptable_pages": [
+    1,
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q06",
+   "name": "noise_figure",
+   "value": 6,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "band|3.?db"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q07",
+   "name": "s11",
+   "value": -10,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "48\\.6.{0,20}71\\.8"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q08",
+   "name": "input_p1db",
+   "value": -12,
+   "unit": "dBm",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "av"
+   ],
+   "acceptable_pages": [
+    1,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q09",
+   "name": "input_p1db",
+   "value": [
+    -14.2,
+    -10
+   ],
+   "unit": "dBm",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "band"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q10",
+   "name": "power_consumption",
+   "value": 34,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q11",
+   "name": "power_consumption",
+   "value": 26,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "core|without|exclud"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q12",
+   "name": "area",
+   "value": 0.12,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "core"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_10398190_q13",
+   "name": "figure_of_merit",
+   "value": 10.5,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "lna_10398190_t01",
+   "value": "S-parameters measured on-wafer with PNA N5224B, N5292A millimeter test set, two N5293A frequency extenders and GSG probes.",
+   "keywords": [
+    "n5224b",
+    "s-parameter",
+    "probe"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ]
+  },
+  {
+   "gold_id": "lna_10398190_t02",
+   "value": "NF measured with two setups: high band with R&S FSW43, ARAVANT STZ-12-I1 noise source, SMW200A, preamplifier and external mixer (de-embedded); low band with Keysight PNA-X N5247B and U8489A power sensor.",
+   "keywords": [
+    "noise source",
+    "fsw43",
+    "n5247b"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "lna_10398190_v01",
+   "value": "Tri-coupled XFMR inductances LP, LG, LS and coupling factors kPG, kPS, kGS, kCC (e.g. LP = 50 pH, LG = 150 pH, LS = 30-50 pH, kPG = -0.62, kGS about -0.26 at 60 GHz).",
+   "keywords": [
+    "kgs",
+    "coupling"
+   ]
+  },
+  {
+   "gold_id": "lna_10398190_v02",
+   "value": "Transistor size 40 um/40 nm biased at 0.2 mA/um current density; LD = 100 pH.",
+   "keywords": [
+    "40 um",
+    "current density"
+   ]
+  },
+  {
+   "gold_id": "lna_10398190_v03",
+   "value": "Neutralization capacitors and staggered stage gain peaks; output buffer RL = 1000 ohm.",
+   "keywords": [
+    "neutraliz",
+    "stagger"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "lna_10398190_o01",
+   "value": "Achieve noise cancellation without noisy active auxiliary paths, plus Gm boosting and wideband input matching using one transistor and a tri-coupled XFMR.",
+   "keywords": [
+    "noise",
+    "auxiliary",
+    "gm boost"
+   ]
+  },
+  {
+   "gold_id": "lna_10398190_o02",
+   "value": "Low NF and large dynamic range for short-range mmW radar receivers with broadband gain-bandwidth.",
+   "keywords": [
+    "low nf",
+    "bandwidth"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "not_stated",
+  "operating_frequency": "stated",
+  "gain": "stated",
+  "noise_figure": "stated",
+  "s11": "stated",
+  "iip3": "not_stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 35
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

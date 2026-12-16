@@ -1,0 +1,221 @@
+{
+  "schema_version": "2.0",
+  "task_id": "opamp_2309_04863",
+  "source": {
+    "paper_id": "opamp_2309_04863",
+    "title": "Design of a Low-Power High-Gain Bio-Medical Operational Amplifier in 65nm Technology using gm/ID Methodology",
+    "pdf_sha256": "1dc5122a3a3f70ff72ea721a765acea94225a16c304fd127d39ecc61727468ff",
+    "pages_processed": 5
+  },
+  "circuit_type": null,
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-power high-gain Op-Amp for biomedical applications",
+    "status": "ambiguous",
+    "evidence": [
+      {
+        "source_id": "d_texts_5",
+        "page": 1,
+        "section": "Design of a Low-Power High-Gain Bio-Medical Operational Amplifier in 65nm Technology using gm/ID Methodology",
+        "ref_label": null,
+        "quote": "This Op-Amp designed for biomedical applications using TSMC 65nm technology has been proposed. This Op-Amp incorporates a two-stage miller compensated topology, which is well-known for its superior performance in gain, gain bandwidth product and power consumption."
+      }
+    ]
+  },
+  "topology_ref": null,
+  "objectives": [],
+  "constraints": [
+    {
+      "id": "q2",
+      "name": "process_node",
+      "operator": "=",
+      "value": 65,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_2",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": "Table III",
+          "quote": "Technology | 65nm"
+        }
+      ],
+      "source_name": "technology",
+      "normalization": [
+        "name technology normalised to process_node"
+      ]
+    },
+    {
+      "id": "q3",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 0.9,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_tables_2",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": "Table III",
+          "quote": "Supply Voltage ( V dd ) | 0.9V"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "compensation capacitor Cc",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_32",
+          "page": 2,
+          "section": "E. Design Equations and Methodology",
+          "ref_label": null,
+          "quote": "The compensation capacitance Cc is an essential parameter for tuning the phase margin of the overall design. A phase margin of less than 60 degrees will lead to an unstable signal response at the output."
+        }
+      ]
+    }
+  ],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q1",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 0.29,
+        "unit": "mW",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_80",
+            "page": 4,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "Our op-amp boasts a DC gain of 40.4 dB, a gain bandwidth product of 60 MHz, and a power dissipation of only 0.29 mW."
+          },
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "Power Dissipation | 0.29 mW"
+          }
+        ],
+        "source_name": "power_dissipation",
+        "normalization": [
+          "name power_dissipation normalised to power_consumption"
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "dc_gain",
+        "operator": "=",
+        "value": 40.4,
+        "unit": "dB",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "DC gain ( A o ) | 40.4 dB"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "name": "unity_gain_bandwidth",
+        "operator": "=",
+        "value": 60,
+        "unit": "MHz",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "Gain Bandwidth Product (GBW) | 60 MHz"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "slew_rate",
+        "operator": "=",
+        "value": 18,
+        "unit": "V/µs",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_tables_2",
+            "page": 5,
+            "section": "IV. CONCLUSION",
+            "ref_label": "Table III",
+            "quote": "Slew Rate | 18 V/ µ s"
+          }
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "circuit_type",
+      "status": "not_stated",
+      "note": "Circuit type not extracted with evidence."
+    },
+    {
+      "item": "topology_ref",
+      "status": "not_stated",
+      "note": "No topology statement with evidence."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "test_conditions",
+      "status": "not_stated",
+      "note": "No test conditions stated in the processed pages."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "87c54ae5857a267ad261c34e8f2e9335b4da8272ab52ed25d25d97a91ae3f815",
+    "generated_at": "2026-12-13T20:29:21+00:00",
+    "stage_c": "v2"
+  }
+}

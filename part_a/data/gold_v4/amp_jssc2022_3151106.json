@@ -1,0 +1,667 @@
+{
+ "paper_id": "amp_jssc2022_3151106",
+ "family": "amplifier",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-12; no pipeline output seen",
+ "pages_considered": 11,
+ "circuit_type": {
+  "family": "amplifier",
+  "value": "capacitively coupled chopper instrumentation amplifier (CCIA)",
+  "acceptable_pages": [
+   1,
+   2,
+   8,
+   11
+  ]
+ },
+ "function": {
+  "value": "Low-noise, low-power chopper instrumentation amplifier front end for electroretinography (ERG) and other biosensing applications, with chopping-ripple reduction and boosted input impedance.",
+  "keywords": [
+   "low-noise",
+   "erg",
+   "biosens"
+  ]
+ },
+ "topology": {
+  "value": "Capacitively coupled chopper IA (Cin = 12 pF, Cf = 120 fF) with two cascaded gm stages (pseudo-differential inverter-based gm1 at 0.5 V, folded-cascode gm2 at 1.8 V), dynamic offset zeroing (iDOZ) switches at the high-impedance nodes driven by an ultra-low-duty-cycle pulse during the chopper dead time, a positive feedback loop with a three-terminal varactor for input-impedance boosting, followed by a first-order bandpass filter.",
+  "keywords": [
+   "capacitively coupled",
+   "dynamic offset zeroing",
+   "positive feedback"
+  ],
+  "figure": "Fig. 16",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   8
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "power_consumption",
+  "quiescent_current",
+  "gain",
+  "bandwidth",
+  "input_noise",
+  "nef",
+  "pef",
+  "cmrr",
+  "psrr",
+  "input_impedance",
+  "ripple_reduction_ratio",
+  "ripple",
+  "area",
+  "chopping_frequency"
+ ],
+ "quantities": [
+  {
+   "gold_id": "amp_jssc2022_3151106_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q02",
+   "name": "supply_voltage",
+   "value": 0.5,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "gm1|vddl|first|low"
+   ],
+   "acceptable_pages": [
+    8,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q03",
+   "name": "supply_voltage",
+   "value": 1.8,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "gm2|vddh|second|high"
+   ],
+   "acceptable_pages": [
+    3,
+    8,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q04",
+   "name": "power_consumption",
+   "value": 4.5,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q05",
+   "name": "quiescent_current",
+   "value": 7,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q06",
+   "name": "gain",
+   "value": 60,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q07",
+   "name": "gain",
+   "value": 40,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "ccia|closed.?loop|cin|cf"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q08",
+   "name": "bandwidth",
+   "value": 300,
+   "unit": "Hz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2,
+    8,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q09",
+   "name": "input_noise",
+   "value": 13,
+   "unit": "nV/Hz**0.5",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    5,
+    9,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q10",
+   "name": "input_noise",
+   "value": 220,
+   "unit": "nV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "3.{0,10}300|rms|integrat"
+   ],
+   "acceptable_pages": [
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q11",
+   "name": "nef",
+   "value": 1.3,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q12",
+   "name": "pef",
+   "value": 1.1,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q13",
+   "name": "cmrr",
+   "value": 92,
+   "unit": "dB",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "100\\s*hz"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q14",
+   "name": "cmrr",
+   "value": 84,
+   "unit": "dB",
+   "operator": ">=",
+   "accepted_operators": [
+    ">=",
+    ">",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "ten|10 |sample|lower"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q15",
+   "name": "psrr",
+   "value": 86,
+   "unit": "dB",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "0\\.5\\s*v"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q16",
+   "name": "psrr",
+   "value": 85,
+   "unit": "dB",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\.8\\s*v"
+   ],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q17",
+   "name": "input_impedance",
+   "value": 1,
+   "unit": "Gohm",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q18",
+   "name": "ripple_reduction_ratio",
+   "value": 61,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q19",
+   "name": "ripple",
+   "value": 6,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "residual|output|ccia"
+   ],
+   "acceptable_pages": [
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q21",
+   "name": "area",
+   "value": 0.18,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_q22",
+   "name": "chopping_frequency",
+   "value": 10,
+   "unit": "kHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "amp_jssc2022_3151106_t01",
+   "value": "Measured frequency response of CCIA including the bandpass filter; CMRR and PSRR for the 0.5-V and 1.8-V supplies from 1 Hz to 1 kHz",
+   "keywords": [
+    "frequency response",
+    "psrr",
+    "cmrr"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_t02",
+   "value": "Linearity tested with a 50-Hz 0.5-mVpp sinusoidal input (500-mVpp output, HD3 at 150 Hz) and a 1-kHz 5-mVpp differential input for THD through an on-chip source follower",
+   "keywords": [
+    "sinusoid",
+    "0.5-mvpp",
+    "thd"
+   ],
+   "acceptable_pages": [
+    9,
+    10
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_t03",
+   "value": "Ten test samples for residual ripple, ripple reduction ratio, input impedance, offset, PSRR and CMRR; one-time manual calibration of the 3-T varactor control voltage",
+   "keywords": [
+    "ten",
+    "samples",
+    "varactor"
+   ],
+   "acceptable_pages": [
+    9,
+    10
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_t04",
+   "value": "400-run Monte Carlo simulation of output ripple and RR ratio with process and mismatch variation",
+   "keywords": [
+    "monte carlo",
+    "400"
+   ],
+   "acceptable_pages": [
+    5
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "amp_jssc2022_3151106_v01",
+   "value": "Input and feedback capacitors Cin = 12 pF and Cf = 120 fF (40-dB gain)",
+   "keywords": [
+    "cin",
+    "cf"
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_v02",
+   "value": "Pseudo resistor Rb = 100 Gohm",
+   "keywords": [
+    "rb",
+    "100 g"
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_v03",
+   "value": "DOZ switch size W/L = 220 nm/1 um and DOZ pulsewidth 10 ns (duty cycle 1/10k)",
+   "keywords": [
+    "doz",
+    "pulsewidth"
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_v04",
+   "value": "gm1 transconductance 160 uS; bias currents 6 uA (gm1 tail) and 0.4 uA (gm2)",
+   "keywords": [
+    "gm1",
+    "160"
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_v05",
+   "value": "3-T varactor tuning range 30 fF via control voltage VC",
+   "keywords": [
+    "varactor",
+    "30 ff"
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_v06",
+   "value": "Chopping frequency 10 kHz",
+   "keywords": [
+    "chopping",
+    "10 khz"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "amp_jssc2022_3151106_o01",
+   "value": "Desired noise floor of about 13 nV/rtHz with high power efficiency",
+   "keywords": [
+    "13 nv",
+    "noise floor"
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_o02",
+   "value": "Suppress chopping ripple with negligible noise, power and area overhead",
+   "keywords": [
+    "ripple",
+    "overhead"
+   ]
+  },
+  {
+   "gold_id": "amp_jssc2022_3151106_o03",
+   "value": "Boost CCIA input impedance (above 1 Gohm) and achieve a 5% gain error by keeping the DOZ pulse below 10 ns; 300-Hz bandwidth for ERG",
+   "keywords": [
+    "input impedance",
+    "gain error",
+    "300 hz"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "gain": "stated",
+  "bandwidth": "stated",
+  "input_noise": "stated",
+  "cmrr": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 48
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

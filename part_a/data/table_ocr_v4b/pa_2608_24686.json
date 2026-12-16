@@ -1,0 +1,17 @@
+{
+  "paper_id": "pa_2608_24686",
+  "version": "table_ocr_v4.3",
+  "pdf": "data/papers/pa_2608_24686.pdf",
+  "pdf_sha256": "bddccdbcedcc4a6d3d3dcdc964cd291a53832b708cfd8c07faa1eb3aad9abdcc",
+  "evidence": "data/prepared_v2/pa_2608_24686/structured.json",
+  "evidence_sha256": "330abde905a126e299a08a69c95c78ed293a76c24409696829efdc46e87daf3b",
+  "ocr": {
+    "engine": "easyocr",
+    "lang": "en",
+    "min_conf": 0.2,
+    "zoom": 3.0
+  },
+  "seconds": 0.0,
+  "prepared_at": "2026-12-13T02:22:48+00:00",
+  "tables": []
+}

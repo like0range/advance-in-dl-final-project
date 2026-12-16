@@ -1,0 +1,16 @@
+[
+  {
+    "paper_id": "osc_tcsi2011_zhang",
+    "schema_valid": true,
+    "stage_t_claims": 0,
+    "stage_t_new_facts": 0,
+    "stage_t_duplicates": 0
+  },
+  {
+    "paper_id": "circ_jssc2019_nagulu",
+    "schema_valid": true,
+    "stage_t_claims": 13,
+    "stage_t_new_facts": 5,
+    "stage_t_duplicates": 6
+  }
+]

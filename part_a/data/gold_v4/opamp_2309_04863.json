@@ -1,0 +1,367 @@
+{
+ "paper_id": "opamp_2309_04863",
+ "family": "op_amp",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 5,
+ "circuit_type": {
+  "family": "op_amp",
+  "value": "two-stage Miller-compensated operational amplifier",
+  "acceptable_pages": [
+   1,
+   2,
+   4
+  ]
+ },
+ "function": {
+  "value": "low-power high-gain op amp for biomedical signal (EEG/ECG) amplification",
+  "keywords": [
+   "low-power",
+   "op-amp",
+   "biomedical"
+  ]
+ },
+ "topology": {
+  "value": "two-stage Miller-compensated op amp (differential pair M1-M4, tail M5, CS second stage M6/M7, mirror M8) sized with gm/ID methodology",
+  "keywords": [
+   "two-stage",
+   "miller"
+  ],
+  "figure": "Fig. 6",
+  "acceptable_pages": [
+   1,
+   2,
+   4
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "input_noise",
+  "load_capacitance",
+  "unity_gain_bandwidth",
+  "dc_gain",
+  "phase_margin",
+  "input_common_mode_low",
+  "cmrr",
+  "slew_rate",
+  "power_consumption"
+ ],
+ "quantities": [
+  {
+   "gold_id": "opamp_2309_04863_q01",
+   "name": "process_node",
+   "value": 65,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "using TSMC 65nm technology has been proposed",
+   "note": ""
+  },
+  {
+   "gold_id": "opamp_2309_04863_q02",
+   "name": "supply_voltage",
+   "value": 0.9,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Supply Voltage (Vdd) 0.9V",
+   "note": "Table III, This work."
+  },
+  {
+   "gold_id": "opamp_2309_04863_q03",
+   "name": "input_noise",
+   "value": 8,
+   "unit": "nV/Hz**0.5",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "IRNV (Sn(f)) 8 nV/ Hz",
+   "note": "Listed in Table III as performance of this simulation-only op-amp; no explicit 8-nV/sqrt(Hz) design target is stated."
+  },
+  {
+   "gold_id": "opamp_2309_04863_q04",
+   "name": "load_capacitance",
+   "value": 4,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Load Capacitance (CL) 4 pF",
+   "note": ""
+  },
+  {
+   "gold_id": "opamp_2309_04863_q05",
+   "name": "unity_gain_bandwidth",
+   "value": 60,
+   "unit": "MHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a gain bandwidth product of 60 MHz",
+   "note": "GBW"
+  },
+  {
+   "gold_id": "opamp_2309_04863_q06",
+   "name": "dc_gain",
+   "value": 40.4,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Our op-amp boasts a DC gain of 40.4 dB",
+   "note": ""
+  },
+  {
+   "gold_id": "opamp_2309_04863_q07",
+   "name": "phase_margin",
+   "value": 61.3,
+   "unit": "deg",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Phase Margin (in degrees) 61.3◦",
+   "note": ""
+  },
+  {
+   "gold_id": "opamp_2309_04863_q08",
+   "name": "input_common_mode_low",
+   "value": 0.125,
+   "unit": "V",
+   "operator": "<=",
+   "accepted_operators": [
+    "<=",
+    "<",
+    "="
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Common Mode Input (low) ≤0.125 V",
+   "note": "Could be a spec; table lists it as performance."
+  },
+  {
+   "gold_id": "opamp_2309_04863_q10",
+   "name": "cmrr",
+   "value": 68,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "CMRR 68 dB",
+   "note": ""
+  },
+  {
+   "gold_id": "opamp_2309_04863_q11",
+   "name": "slew_rate",
+   "value": 18,
+   "unit": "V/us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Slew Rate 18 V/µs",
+   "note": ""
+  },
+  {
+   "gold_id": "opamp_2309_04863_q12",
+   "name": "power_consumption",
+   "value": 0.29,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a power dissipation of only 0.29 mW",
+   "note": ""
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "opamp_2309_04863_t01",
+   "value": "AC analysis (Bode plot) simulation with 4 pF load",
+   "keywords": [
+    "ac analysis",
+    "bode"
+   ],
+   "acceptable_pages": [
+    4,
+    5
+   ]
+  },
+  {
+   "gold_id": "opamp_2309_04863_t02",
+   "value": "gm/ID sizing-chart generation sweeping VGS/VSG 0.1-0.9 V and L 65-180 nm",
+   "keywords": [
+    "sweep",
+    "gm/id"
+   ],
+   "acceptable_pages": [
+    2
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "opamp_2309_04863_v01",
+   "value": "Miller compensation capacitor Cc",
+   "keywords": [
+    "compensation capacitor"
+   ]
+  },
+  {
+   "gold_id": "opamp_2309_04863_v02",
+   "value": "transistor widths and lengths M1-M8",
+   "keywords": [
+    "width",
+    "length"
+   ]
+  },
+  {
+   "gold_id": "opamp_2309_04863_v03",
+   "value": "gm/ID of devices (inversion level)",
+   "keywords": [
+    "gm/id"
+   ]
+  },
+  {
+   "gold_id": "opamp_2309_04863_v04",
+   "value": "bias currents ID1, ID5, ID6 / phase margin control parameter alpha",
+   "keywords": [
+    "current"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "opamp_2309_04863_o01",
+   "value": "design a low-noise, low-power amplifier for biomedical (EEG/ECG) signals (qualitative)",
+   "keywords": [
+    "low-noise",
+    "low-power"
+   ]
+  },
+  {
+   "gold_id": "opamp_2309_04863_o02",
+   "value": "phase margin of at least 60 degrees (less than 60 deg considered unstable)",
+   "keywords": [
+    "phase margin",
+    "60"
+   ]
+  }
+ ],
+ "checklist": {
+  "supply_voltage": "stated",
+  "process_node": "stated",
+  "load_capacitance": "stated",
+  "dc_gain": "stated",
+  "unity_gain_bandwidth": "stated",
+  "phase_margin": "stated",
+  "slew_rate": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "Simulation-only work. design_assets: devices nch_lvt_mac / pch_lvt_mac from the tsmcN65 library are named (p.1, p.4). Qualitative low-noise/low-power objectives and a phase-margin objective are stated. The >=5-V high common-mode claim conflicts with the 0.9-V supply and is excluded from the scored v4 quantities and scope; no replacement is inferred. IRNV 8 nV/rtHz is recorded as a simulation result because Table III lists it as performance and the paper states no explicit 8-nV requirement. Table II MOSFET dimensions are garbled in text and were not extracted.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 34
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

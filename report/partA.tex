@@ -1,0 +1,399 @@
+% ======================================================================
+% PART A  (target: 6-7 pages in the IEEE two-column conference format)
+% ======================================================================
+\section{Part A: From Analog-Circuit Papers to Evidence-Grounded Design Tasks}
+\label{sec:parta}
+
+\subsection{Motivation and strategy}
+The specification behind an analog circuit lives in its paper, not in machine-readable form. RoCktNet~\cite{rocktnet}
+turns schematic images into simulation-verified netlists and a Circuit Information Sheet (CIS), but its specification
+field is a regular expression over the abstract that keeps 8--12 unlabelled strings with no name, role or source. On
+our held-out papers these strings contain only 24.8\% of the reference values. A design agent such as
+AnalogCoder~\cite{analogcoder} needs more: what the circuit must achieve (objectives), what is fixed (constraints), how
+performance is measured (test conditions), and what the paper does \emph{not} state. Three properties make papers hard
+to read automatically: (i) the raw text layer interleaves the two columns line by line; (ii) the values of one paper
+are spread over about four pages of text, captions, plots and tables; and (iii) many comparison tables are images
+without a text layer. In addition, a language model asked for ``the specs'' produces fluent numbers that are not in the
+paper~\cite{factscore}.
+
+Part A therefore follows one design rule: \emph{the model proposes, code verifies and assembles}. A vision-language
+model (Qwen2.5-VL~\cite{qwen25vl}) proposes claims, each with a verbatim quote; deterministic code accepts only claims
+it can locate in the paper, converts units, assigns each item to objectives, constraints, test conditions, design
+variables or reported results, and lists every checklist item it did not find as ``not stated in source''. No model is
+trained or fine-tuned. Our contributions are: (1) a dataset of 38 papers with 1{,}657 manually verified reference items
+(Sec.~\ref{sec:a-data}); (2) a grounded six-stage extraction pipeline including a new table-OCR stage
+(Sec.~\ref{sec:a-method}); (3) a frozen evaluation against RoCktNet, a plain-text control, two model sizes and the
+pipeline with and without OCR, with paper-level confidence intervals and a full-precision replication
+(Secs.~\ref{sec:a-setup}--\ref{sec:a-results}); and (4) an error analysis with negative results, their causes, and
+fixes, two of which we implemented and tested after the frozen run (Sec.~\ref{sec:a-neg}).
+
+\emph{Related work.} AMSNet~\cite{amsnet} and Masala-CHAI~\cite{masalachai} build netlist datasets from schematics
+but record no design specifications. AnalogCoder~\cite{analogcoder} and AnalogGenie~\cite{analoggenie} design circuits
+but assume that the specification is given. Part A supplies that specification from the paper itself, in a schema that
+extends RoCktNet's CIS and can be checked against Part B's block graphs and an ngspice~\cite{ngspice} simulation.
+
+% ----------------------------------------------------------------------
+\subsection{Dataset generation}
+\label{sec:a-data}
+No public dataset pairs analog-circuit papers with design-task annotations, so we built one
+(Table~\ref{tab:a-data}, Fig.~\ref{fig:a-data}).
+
+\emph{Corpus.} We selected papers that state targets, operating conditions and measured results explicitly, as the
+course brief asks: 23 IEEE papers (JSSC, TCAS-I, TVLSI, including the three examples named in the brief) and 15 arXiv
+papers, covering 10 circuit families (LDO, LNA, power amplifier, bandgap reference, OTA, op-amp, DC-DC converter,
+oscillator, circulator, general amplifier). A manifest records the URL, version and SHA-256 of every PDF; IEEE PDFs are
+kept locally and not redistributed. Before any tuning the papers were split into 11 \emph{dev} papers (used for every
+prompt, code and threshold decision) and 27 \emph{held-out} papers (run once after the protocol was frozen). Three
+held-out papers had been opened during an early pilot; we report results with and without them.
+
+\begin{table}[t]
+\caption{Corpus and human-verified reference set.}
+\label{tab:a-data}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Dev & Held-out & Total\\
+\midrule
+Papers (IEEE + arXiv) & 11 (7+4) & 27 (16+11) & 38 (23+15)\\
+Numeric values & 202 & 499 & 701\\
+Test cond./design var./obj. & 42/50/27 & 94/122/67 & 136/172/94\\
+Checklist entries & 129 & 311 & 440\\
+All reference items$^{\dagger}$ & 483 & 1{,}174 & 1{,}657\\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize $^{\dagger}$Also counts circuit type, function and topology (3 per paper).}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_dataset.pdf}
+\caption{Dataset. (a) Papers per circuit family and split (grey: dev, blue: held-out). (b) Reference items per type.}
+\label{fig:a-data}
+\end{figure*}
+
+\emph{Reference schema.} Each paper has one JSON reference file with the same field families as the design task:
+(i) descriptive fields---circuit type, function and topology (with the figure that shows it), each with keywords and
+acceptable pages; (ii) numeric values---name, value or range, unit, operator ($=,\geq,\leq,\sim$), \emph{role}
+(implementation constraint, design requirement, test definition, or measured / simulated / unspecified result),
+condition patterns (e.g., ``at 20\,mA load''), acceptable pages, a 1\% relative tolerance and the evidence quote;
+(iii) text items---test conditions, design variables and stated objectives, each with keywords; and (iv) a
+\emph{family checklist} of what a designer needs for that circuit family (for an LDO: input range, output voltage,
+dropout, load range, quiescent current, PSRR, transient response, \dots), each marked stated or not stated. The
+checklist is how ``missing information'' is scored. Roles matter because the same voltage can be a requirement, a
+fixed condition or a measured result. Of the 701 values, 372 are measured results, 172 implementation constraints, 91
+simulated results, 36 test definitions, 15 unspecified results and only 15 explicit design requirements. Papers
+report far more results than requirements, which is why the pipeline never promotes a measured result to an
+objective.
+
+\emph{Annotation process.} (1) \emph{Drafting:} for each paper an AI assistant drafted candidate reference items
+from the PDF pages only; it never saw pipeline output, so the reference cannot inherit pipeline errors.
+(2) \emph{Manual verification:} a team member checked every item of every paper against the source PDF, including
+values that appear only in image tables and figures, corrected wrong items, removed unsupported ones and added missed
+ones; each file records reviewer, method and date, and is marked \texttt{human\_verified}. (3) \emph{Freeze:} the
+SHA-256 of every reference file is part of the frozen protocol; scoring refuses to run if any file changes. All results
+in this report are scored against this human-verified reference set.
+
+% ----------------------------------------------------------------------
+\subsection{Methodology: the extraction pipeline}
+\label{sec:a-method}
+The pipeline has six stages (Fig.~\ref{fig:a-pipe}). The model proposes claims in stages 2--4; deterministic code
+verifies and assembles them. Decoding is greedy, so every run is repeatable.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_pipeline.pdf}
+\caption{Part A pipeline. Blue boxes call Qwen2.5-VL; black boxes are deterministic code; the orange box is the
+table-OCR stage (Stage T) added in this work.}
+\label{fig:a-pipe}
+\end{figure*}
+
+\emph{1) Parse.} Docling~\cite{docling} converts the PDF into an evidence pack. Every source records its id, page,
+type (paragraph, caption, table, figure, list item), the section heading it sits under, and any ``Fig.~N'' or
+``TABLE~N'' label. Docling restores the reading order of two-column pages. As a control, the same model is also run on
+the plain PyMuPDF text layer, which is what RoCktNet reads.
+
+\emph{2) Numeric claims.} The model reads one page at a time (its text plus up to two figure or table images) and
+returns JSON claims with name, value, unit, operator, role, conditions and a verbatim quote. Page-level calls keep the
+context short and make every claim traceable to a page.
+
+\emph{3) Descriptive fields.} One call per paper over a compact context (title, abstract, introduction, conclusion,
+captions, table headers, section headings) returns circuit type, function, topology with its figure, design variables,
+test conditions, stated objectives and design assets, each with a quote.
+
+\emph{4) Table OCR (Stage T, new).} Many headline values appear only in the end-of-paper comparison table, often an
+image. Stage T (a) locates table regions from caption geometry with PyMuPDF (a ``TABLE~N'' caption above the table, or
+a ``Fig.~N \dots\ performance summary / comparison'' caption below it); (b) renders the region at $3\times$ zoom and
+reads it into rows and cells with EasyOCR~\cite{easyocr}, with logged digit repairs (e.g., \texttt{17.SmW}$\to$17.5\,mW);
+(c) finds the paper's own ``This work'' column and rejects tables without one, so values of competing designs never
+enter the task; and (d) gives the model the crop plus the OCR text of that column and asks for one claim per row. Each
+claim must have its value inside its OCR cell and its unit in the same row; a table cell is never a requirement; and a
+value equal to an existing fact (same SI value and unit within 1\%) is dropped as a duplicate. The evidence quote is
+the OCR row (``label $|$ cell''). Over the 38 papers Stage T found 61 candidate regions and accepted 24 tables.
+
+\emph{5) Grounding checks.} Code accepts a claim from stages 2--3 only if the quote occurs on the cited page
+(tolerant of hyphenation, spacing and ligatures), the value is printed in the quote, the unit is valid and adjacent,
+the value is not a citation number such as ``[12]'', and table values come from the own-design column. Rejected claims
+are kept in an audit file with the reason; their share is the \emph{unsupported-claim rate}.
+
+\emph{6) Assemble.} Code alone converts values to SI units and canonical names, merges duplicates conservatively,
+sorts items by role into objectives, constraints, test conditions, design variables and reported results (measured
+and simulated kept apart), and writes every checklist item that was not found as ``not stated in source''. The output
+is a design-task JSON validated against a JSON Schema, a Markdown brief for an LLM design agent, and the audit file.
+The task links to Part B through the topology figure id (Sec.~\ref{sec:integration}).
+
+% ----------------------------------------------------------------------
+\subsection{Experimental setup}
+\label{sec:a-setup}
+\emph{Systems.} We compare seven systems on the same papers and reference set: RoCktNet's original spec extraction
+(run with its own code); the \emph{plain-text} control (our prompts and checks on the raw text layer); \emph{structured}
+(our pipeline on Docling evidence); and \emph{structured + OCR} (final pipeline). The last three are run with
+Qwen2.5-VL-7B-Instruct (the proposal's main model) and Qwen2.5-VL-32B-Instruct, with identical prompts, evidence and
+decoding. Plain and structured differ only in the evidence, which isolates the effect of layout parsing.
+
+\emph{Metrics.} \emph{Value recall}: a reference value is found if any output value has the same SI value (1\%) and a
+compatible unit, ignoring names and roles---the only measure RoCktNet's unlabelled strings allow; it was fixed before
+any held-out run. \emph{Strict numeric P/R/F1}: predictions and references are paired one-to-one by maximum bipartite
+matching, and a pair counts only if name, role, operator, SI value and conditions all match. \emph{Text fields}: F1
+with normalised keyword matching. \emph{Missing information}: F1 of the ``not stated'' list against the checklist.
+\emph{Unsupported-claim rate}: share of raw model claims rejected by the grounding checks. Uncertainty is reported as
+95\% paper-level bootstrap intervals (10{,}000 resamples of the 27 papers) and paired sign tests over papers.
+
+\emph{Protocol.} Every prompt, threshold and code change was decided on the dev papers and logged with its dev result.
+For Stage T, the adoption rule was written before its dev result: adopt only if, for 32B on dev, value recall rises,
+strict F1 falls by at most 0.01 and the unsupported rate rises by at most 0.05. It passed (32B dev: recall
+0.634$\to$0.688, F1 0.340$\to$0.369; 7B passed too). We then hash-froze the reference files, code, prompts,
+configuration, OCR crops and model files; held-out inference and scoring refuse to run if any hash differs, and each
+held-out configuration was run once.
+
+\emph{Compute.} Stages 1--3 ran on the Northeastern Explorer cluster (one NVIDIA A100 80\,GB per job, bf16 weights,
+Hugging Face Transformers); the 32B model needed 6\,h\,10\,min for the 27 held-out papers with both inputs. The
+cluster then went down for the final week, so the frozen Stage T ran on a laptop GPU (Intel Arc 140V, 18\,GB shared)
+with llama.cpp~\cite{llamacpp}: 7B at 8 bits (Q8\_0) and 32B at 3 bits (IQ3\_XS, 13.7\,GB), because the 4-bit file did
+not fit. We verified that local scoring reproduces the cluster scores exactly. When the cluster returned we repeated
+Stage T with the bf16 weights (Sec.~\ref{sec:a-bf16}).
+
+% ----------------------------------------------------------------------
+\subsection{Results}
+\label{sec:a-results}
+All numbers come from the frozen run on the 27 held-out papers, scored against the human-verified reference set
+(Fig.~\ref{fig:a-main}, Table~\ref{tab:a-main}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig3_main_results.pdf}
+\caption{Held-out results for all seven systems (27 papers, 499 reference values). (a) Value recall; the dashed line
+marks RoCktNet. (b) Strict numeric F1 (RoCktNet's unlabelled strings cannot be scored strictly). (c) Share of model
+claims rejected by the grounding checks. Whiskers: 95\% paper-level bootstrap intervals.}
+\label{fig:a-main}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Held-out metrics (27 papers). VR: value recall [95\% CI]; P/R: strict numeric precision/recall; RL-F1:
+strict F1 without the role; MI: missing-information F1; Uns.: unsupported-claim rate.}
+\label{tab:a-main}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+System & VR & P & R & RL-F1 & MI & Uns.\\
+\midrule
+RoCktNet & .248 [.21,.29] & -- & -- & -- & -- & --\\
+7B plain & .146 [.09,.21] & .442 & .046 & .098 & .498 & .705\\
+7B struct. & .343 [.28,.41] & .396 & .114 & .215 & .671 & .454\\
+7B + OCR & .377 [.31,.44] & .375 & .120 & .225 & .704 & .496\\
+32B plain & .409 [.35,.48] & .375 & .120 & .270 & .731 & .617\\
+32B struct. & .637 [.58,.69] & .367 & .238 & .389 & .863 & .351\\
+\textbf{32B + OCR} & \textbf{.701} [.63,.76] & .364 & .271 & .409 & .885 & .355\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Headline.} The final system (32B, structured evidence, table OCR) finds 70.1\% of the 499 held-out reference
+values, $2.8\times$ RoCktNet's 24.8\%. The paired difference is $+0.453$ [0.382, 0.517], and the final system is ahead
+on all 27 papers (sign test $p=1.5\times10^{-8}$, Fig.~\ref{fig:a-perpaper}). Excluding the three pilot papers gives
+0.697 against 0.235. The dev papers show the same level (0.688 recall, 0.369 strict F1), so the tuning did not
+overfit the dev set.
+
+\emph{Structured evidence is the largest single gain.} With the same model, prompts and checks, replacing the raw text
+layer by Docling evidence raises value recall by $+0.228$ [0.148, 0.302] for 32B (0.409$\to$0.637; better on 22
+papers, worse on 3, $p=1.6\times10^{-4}$) and by $+0.196$ for 7B (0.146$\to$0.343). Strict F1 rises from 0.182 to
+0.289 (32B) and 0.083 to 0.177 (7B), and the unsupported rate falls from 0.617 to 0.351 (32B) and 0.705 to 0.454
+(7B). On plain text most claims fail the checks because the quoted sentence is broken across interleaved columns.
+
+\emph{Model size.} 32B nearly doubles 7B's value recall (0.701 vs.\ 0.377, ahead on 21 of 27 papers, $p=0.006$)
+with a lower unsupported rate. 7B + OCR still beats RoCktNet on pooled recall ($+0.128$ [0.057, 0.200]), but only on
+16 of 27 papers (8 worse, sign test $p=0.15$), so the 7B advantage is not uniform.
+
+\emph{Table OCR adds values without adding unsupported claims} (Fig.~\ref{fig:a-ocr}). For 32B, Stage T made 189
+claims from 16 accepted held-out tables; 64 new facts were kept (13 papers), 49 duplicates were dropped and 76 claims
+were rejected. Value recall rose by $+0.064$ [0.033, 0.098] (12 papers up, none down, $p=4.9\times10^{-4}$) while the
+unsupported rate barely moved (0.351$\to$0.355). The strict-F1 gain ($+0.021$ [$-$0.001, 0.048]) is \emph{not}
+significant: strict matching also requires the reference name and conditions, which table row labels often do not
+use (Sec.~\ref{sec:a-neg}). For 7B, Stage T
+added 29 facts in 5 papers (recall $+0.034$) but raised the unsupported rate by 0.04. The held-out gains match the dev
+decision made before the freeze.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_ocr_effect.pdf}
+\caption{Effect of table OCR on dev (where it was adopted) and held-out (frozen, run once), for value recall (a, b)
+and strict F1 (c, d).}
+\label{fig:a-ocr}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig5_per_paper.pdf}
+\caption{Value recall per held-out paper, sorted by the final system; $n$ = reference values in the paper. The
+highlighted row is the worked example (Sec.~\ref{sec:a-zhang}).}
+\label{fig:a-perpaper}
+\end{figure*}
+
+\emph{Breakdowns.} The gain holds across families: 32B + OCR reaches 0.88 on LNAs, 0.80 on LDOs, 0.75 on op-amps and
+0.73 on power amplifiers, against 0.24--0.29 for RoCktNet; the weakest families are bandgap references (0.51) and
+general amplifiers (0.48); in three of these seven papers the comparison table was rejected in the frozen run
+(Sec.~\ref{sec:a-neg}). By role, measured
+results (0.73), implementation constraints (0.71) and simulated results (0.71) are found best; test definitions are
+hardest (0.44 vs.\ 0.11 for RoCktNet); they are often stated only in figure captions.
+
+\emph{Descriptive fields} (Fig.~\ref{fig:a-fields}a). Structured evidence improves every field for the same 32B model.
+Final F1: circuit type 1.00, missing information 0.89, topology 0.80 (0.30 on plain text, because Docling attaches
+captions to the schematic), function 0.67, design variables 0.52, stated objectives 0.42 and test conditions 0.31.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig6_fields_and_errors.pdf}
+\caption{(a) F1 per descriptive field for the same 32B model on three inputs. (b) What happened to each of the 499
+held-out reference values in the final system.}
+\label{fig:a-fields}
+\end{figure*}
+
+% ----------------------------------------------------------------------
+\subsection{Full-precision replication of the table stage}
+\label{sec:a-bf16}
+When the cluster returned, we repeated Stage T on the identical frozen inputs with the bf16 weights that produced
+stages 1--3. A check script recomputed every frozen hash (reference files, inputs, crops, code, prompts, model
+revisions) before the run; only the inference backend changed. We expected full precision to help, because the frozen
+32B Stage T had run at 3 bits. It did not (Table~\ref{tab:a-variants}). For 32B on held-out, value recall is 0.689
+against 0.701 (paired $-0.012$ [$-0.025$, 0.000]; 1 paper better, 5 worse, 21 tied) and strict F1 is 0.293 against
+0.310 ($-0.017$ [$-0.041$, 0.007]); neither difference is significant. Only 10 of the 499 values change status (8 found
+only at 3 bits, 2 only at bf16), and bf16 Stage T kept almost the same number of new facts (62 vs.\ 64). For 7B
+(8 bits locally) the results are unchanged (0.379 vs.\ 0.377), and on dev 32B recall is identical (0.688). Two
+conclusions follow: the frozen result is not an artifact of the laptop setup, and the remaining errors are not caused
+by quantization. Our hypothesis for the small differences is that near-tied greedy decisions on a few table rows
+resolve differently between the two inference stacks; they are concentrated in five papers.
+
+\begin{table}[t]
+\caption{Stage T variants on the 27 held-out papers (32B, structured evidence). VR: value recall [95\% CI];
+Uns.: unsupported-claim rate; new: table facts added by Stage T.}
+\label{tab:a-variants}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Stage T variant & VR & F1 & Uns. & new\\
+\midrule
+none (structured only) & .637 [.58,.69] & .289 & .351 & --\\
+3-bit, llama.cpp (\textbf{frozen}) & .701 [.63,.76] & .310 & .355 & 64\\
+bf16, Transformers (replication) & .689 [.62,.75] & .293 & .353 & 62\\
+bf16 + table fixes (post-hoc) & .701 [.64,.76] & .294 & .353 & 75\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ----------------------------------------------------------------------
+\subsection{Case study: Prof.\ Zhang's switched-capacitor converter}
+\label{sec:a-zhang}
+Our worked example is the held-out JSSC 2016 paper by Tong, Lee, Zhang, Brooks and Wei~\cite{zhang16}: a fully
+integrated 4:1 symmetric-ladder switched-capacitor converter in 40\,nm CMOS that divides a 3.6\,V input into four
+stacked $\approx$0.9\,V layers, with hybrid feedback to lower ripple and reconfigurable flying capacitors that follow the
+load mismatch. Table~\ref{tab:a-zhang} shows an excerpt of the extracted task; every line carries its page, section,
+figure and quote in the JSON.
+
+\begin{table}[t]
+\caption{Excerpt of the extracted design task for the worked example (32B, final system).}
+\label{tab:a-zhang}
+\centering\footnotesize
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.74\columnwidth}@{}}
+\toprule
+Part & Extracted items (page)\\
+\midrule
+Circuit & 4-to-1 symmetric-ladder SC DC-DC converter; reconfigurable flying capacitance, hybrid feedback (p.\,1)\\
+Objectives & every layer $\geq$800\,mV (p.\,7); reduce ripple under mismatched loads; efficiency over a wide load range (p.\,2)\\
+Constraints & 3.6\,V input; 40\,nm process; 16 cores (p.\,2); 37.5\,pF unit / 4.5\,nF total flying capacitance (p.\,4); 250\,MHz interleaved switching (p.\,5)\\
+Test cond. & dynamic loads in several layers (Fig.~13); unbalanced load, higher current in Layer 1 (Fig.~14)\\
+Results & ripple 25\,mV (hybrid control off) / 18\,mV (on); efficiency 87\% (p.\,2, 7)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Accuracy.} The final system finds 12 of the 18 reference values (RoCktNet 6, 7B pipeline 9). Circuit type,
+function and topology match, and all three stated objectives are found. Only 2 of 18 values match \emph{strictly},
+almost always because of the name (the unit capacitance 37.5\,pF came back as \texttt{capacitor\_size\_per\_c}; the
+reference calls it \texttt{unit\_capacitance}). The test conditions are correct in substance but worded differently,
+so keyword scoring credits none of them. The checks rejected 23 of 60 raw claims, none of which reached the task.
+
+\emph{Why OCR did not help here (frozen run).} Four of the six misses (efficiency 65\%, output power 17.5\,mW, power
+density 21.1\,mW/mm$^2$, conversion ratio 4:1) appear only in ``Fig.~18. Performance summary and comparison to prior
+work'' on p.\,9. Stage T found that table, but its caption is left-aligned under a full-width image, so the crop took
+only the left column: OCR saw the two prior-work columns (VLSI'10, ISSCC'14) and no ``This work'' column, and the table
+was rejected as designed. None of the competitors' numbers (90\%, 2\,V, 0.25\,\textmu m) entered the task. The other
+misses are the area 0.829\,mm$^2$ (extracted but rejected because the PDF splits the unit as ``mm 2'') and the
+0.8--1\,V output range. Section~\ref{sec:a-neg} tests the crop fix.
+
+% ----------------------------------------------------------------------
+\subsection{Negative and unexpected results: causes and fixes}
+\label{sec:a-neg}
+\emph{Most remaining errors are labelling errors, not reading errors} (Fig.~\ref{fig:a-fields}b). Of the 499 held-out
+values, 27\% (135) match exactly; 43\% (215) are found but differ in one detail---name (93), role (51), conditions (39),
+value or range bounds (18) or operator (14); and 30\% (149) are never extracted (values only in plots, tables that were
+not cropped, quotes that failed the check). This explains the gap between 70\% value recall and 0.31 strict F1.
+\emph{Hypothesis:} the model has no shared vocabulary for specification names and infers roles from local wording.
+\emph{Fix:} a canonical name list per family drawn from the reference schema, constrained decoding to it, and
+section-based role rules (``Measurement results'' $\to$ measured). An upper bound from our counts: fixing every name and
+role mismatch would lift strict recall from 0.271 to at most 0.559.
+
+\emph{The plain-text control is worse than RoCktNet for 7B} (0.146 vs.\ 0.248). We expected an LLM to beat a regular
+expression on any input. \emph{Cause:} on the raw text layer 70.5\% of 7B claims are rejected, because quotes copied
+from interleaved columns do not occur verbatim on the page; RoCktNet's regex over the abstract has no such check. The
+fix is the structured evidence itself (0.343).
+
+\emph{A first OCR design hurt.} Our first attempt pasted OCR rows into every page's evidence. On dev it was neutral to
+negative: the changed context perturbed the model's other answers. Stage T was therefore made \emph{additive}: frozen
+Stage N/D outputs are reused unchanged and only separately checked table facts are added.
+
+\emph{OCR raised the unsupported rate for 7B} (+0.04) but not for 32B. Our hypothesis is that the smaller model more often
+pairs a number with the wrong row label, which the unit-in-row check then rejects. We recommend 32B for Stage T.
+
+\emph{Comparison tables rejected.} In the frozen run 37 of 61 candidate regions were rejected, including real
+comparison tables. Auditing the held-out rejections after the frozen run showed two mechanical causes:
+(a)~in three papers the header ``This work'' is printed on two lines, so OCR returns ``This'' and ``work'' in
+consecutive rows and the own column was not found; (b)~in the Zhang paper the crop was narrower than the table image.
+We fixed both (vertical header join; widening a crop to an embedded image that lies inside its vertical span). On the
+11 dev papers the fix changes no table; on held-out it turns 4 rejected tables into accepted ones, and Zhang's own
+column now contains the four missing values. Because these fixes were designed after inspecting held-out errors,
+we report them separately as post-hoc and keep the frozen result as the headline.
+
+The post-hoc run (bf16, Table~\ref{tab:a-variants}, last row) adds 6 reference values and loses none relative to the
+bf16 replication: value recall rises from 0.689 to 0.701 ($+0.012$ [0.000, 0.028]; 3 papers better, none worse) with an
+unchanged unsupported rate (0.353). On the Zhang paper it recovers the 0.8--1\,V output range, the 65\% efficiency and
+the 17.5\,mW output power (15 of 18 values). The power density 21.1\,mW/mm$^2$ is still missed because its unit was
+cut off in the OCR cell, and the unitless 4:1 ratio is not matched. Strict F1 barely moves (0.293$\to$0.294), again
+because the new table facts rarely carry the reference names.
+
+\emph{Limitations.} Strict scoring treats synonyms as errors and keyword scoring can miss a correct but differently
+worded item (Zhang's test conditions); about 36\% of the final numeric items match a reference strictly, and the rest
+include values with a wrong name or role and grounded values the reference does not list (it covers key specs, not
+every number). The corpus has 38 papers and one verifier; a second annotator would let us measure agreement. The
+closed loop---checking extracted objectives with ngspice on Part B's netlists---is specified and unit-tested on
+fixtures but has not been run end to end.
+
+\emph{Further improvements not run.} With more GPU time we would (1) apply the canonical-name and role fix above
+(re-running Stage 2 on 38 papers, an estimated 5 A100-hours for 32B); (2) read values from plots with a chart-to-table
+model, accepted only when OCR confirms the axis labels; (3) use higher-resolution pages and up to four images per call
+(the two-image limit was set by GPU memory); (4) handle transposed tables in which the own design is a row; and
+(5) LoRA-fine-tune the 7B model on name and role labelling, which needs more papers so that training does not
+consume the test set. Two cheap fixes need no GPU: normalising split units such as ``mm 2'' in the quote check (this
+recovers Zhang's area), and a synonym-aware score for text fields.

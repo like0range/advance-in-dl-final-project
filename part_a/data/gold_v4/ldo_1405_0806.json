@@ -1,0 +1,382 @@
+{
+ "paper_id": "ldo_1405_0806",
+ "family": "ldo",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 6,
+ "circuit_type": {
+  "family": "ldo",
+  "value": "capacitor-less low-dropout regulator (bipolar, NPN pass transistor) with transient enhancement",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   6
+  ]
+ },
+ "function": {
+  "value": "output-capacitor-free low-dropout regulation for SoC",
+  "keywords": [
+   "capacitor-less",
+   "regulator",
+   "dropout"
+  ]
+ },
+ "topology": {
+  "value": "multi-level (multi-stage) current amplifier LDO with 4 pF Miller compensation, NPN pass transistor, bandgap-based error amplifier and capacitively coupled transient enhancement path",
+  "keywords": [
+   "multi",
+   "miller",
+   "transient enhancement"
+  ],
+  "figure": "Fig. 3",
+  "acceptable_pages": [
+   2,
+   3,
+   4
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "compensation_capacitance",
+  "load_current",
+  "phase_margin",
+  "dc_gain",
+  "quiescent_current",
+  "undershoot",
+  "settling_time",
+  "input_voltage",
+  "load_step_edge_time",
+  "output_parasitic_capacitance",
+  "process_voltage_rating"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ldo_1405_0806_q01",
+   "name": "process_voltage_rating",
+   "value": 20,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "simulated based on 20V Bipolar process using Cadence software",
+   "note": "Process identified by voltage rating (20 V bipolar), not a feature size."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q02",
+   "name": "compensation_capacitance",
+   "value": 4,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "with a 4pF Miller capacitor in Multi-level current amplifier",
+   "note": "Total on-chip capacitance."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q03",
+   "name": "load_current",
+   "value": [
+    1,
+    200
+   ],
+   "unit": "mA",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "For a full load range from 1mA to 200mA",
+   "note": "Simulations/transient use 1 mA to 100 mA."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q04",
+   "name": "phase_margin",
+   "value": 50,
+   "unit": "deg",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">="
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "full load"
+   ],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a more than 50 phase margin is guaranteed in full load",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_1405_0806_q05",
+   "name": "phase_margin",
+   "value": 64,
+   "unit": "deg",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "100\\s*ma"
+   ],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the loop gain is 58dB and phase margin is 64",
+   "note": "At 100 mA load."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q06",
+   "name": "dc_gain",
+   "value": 58,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "100\\s*ma"
+   ],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the loop gain is 58dB",
+   "note": "Loop gain at 100 mA load."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q07",
+   "name": "quiescent_current",
+   "value": 45,
+   "unit": "uA",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the static current of the circuit is about 45uA",
+   "note": "Simulated at 100 mA load across input voltages."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q08",
+   "name": "undershoot",
+   "value": 40,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "1\\s*ma.{0,10}100\\s*ma|light to heavy"
+   ],
+   "acceptable_pages": [
+    1,
+    5,
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "When the load changes from light to heavy, the peak voltage is 40mV",
+   "note": "Called 'peak voltage'; light-to-heavy step 1 mA to 100 mA."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q09",
+   "name": "settling_time",
+   "value": 30,
+   "unit": "us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "voltage peak is 40mV, the recovery time is 30 us",
+   "note": "Recovery time."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q10",
+   "name": "input_voltage",
+   "value": -15,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "load transient response curve at VIN is -15V",
+   "note": "Negative input (as printed)."
+  },
+  {
+   "gold_id": "ldo_1405_0806_q11",
+   "name": "load_step_edge_time",
+   "value": 10,
+   "unit": "us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "when the load current changes from 1mA to 100mA in 10us",
+   "note": ""
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ldo_1405_0806_t01",
+   "value": "AC loop gain/phase simulation at 100 mA load",
+   "keywords": [
+    "ac",
+    "100 ma",
+    "phase"
+   ],
+   "acceptable_pages": [
+    5
+   ]
+  },
+  {
+   "gold_id": "ldo_1405_0806_t02",
+   "value": "static current versus input voltage at 100 mA load",
+   "keywords": [
+    "static current",
+    "input voltage"
+   ],
+   "acceptable_pages": [
+    5
+   ]
+  },
+  {
+   "gold_id": "ldo_1405_0806_t03",
+   "value": "load transient simulation 1 mA to 100 mA in 10 us at VIN = -15 V",
+   "keywords": [
+    "load",
+    "transient",
+    "100 ma"
+   ],
+   "acceptable_pages": [
+    5,
+    6
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ldo_1405_0806_v01",
+   "value": "Miller compensation capacitor Cm",
+   "keywords": [
+    "miller",
+    "cm"
+   ]
+  },
+  {
+   "gold_id": "ldo_1405_0806_v02",
+   "value": "transient enhancement coupling capacitor C1",
+   "keywords": [
+    "c1",
+    "couple"
+   ]
+  },
+  {
+   "gold_id": "ldo_1405_0806_v03",
+   "value": "transient enhancement resistors (static current)",
+   "keywords": [
+    "resist",
+    "static current"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ldo_1405_0806_o01",
+   "value": "Achieve full-load stability and fast transient response with reduced on-chip capacitance for SoC integration.",
+   "keywords": [
+    "stability",
+    "transient",
+    "on-chip"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "not_stated",
+  "input_voltage": "stated",
+  "output_voltage": "not_stated",
+  "dropout_voltage": "not_stated",
+  "load_current": "stated",
+  "quiescent_current": "stated",
+  "psrr": "not_stated",
+  "load_capacitance": "not_stated",
+  "undershoot": "stated",
+  "settling_time": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "All performance results are simulation (Cadence, 20 V bipolar process); a chip micrograph is shown but no measured results. Output voltage and dropout never quantified. Input voltage only given as VIN = -15 V for the transient test (sign as printed). The 40 mV 'peak voltage' is mapped to undershoot (light-to-heavy step). Load range 1-200 mA claimed in the introduction, but tests use 1-100 mA. Qualitative stability, transient-response, integration and low-power objectives are stated. The 20-V process designation is a voltage class, not a process-node feature size.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 35
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

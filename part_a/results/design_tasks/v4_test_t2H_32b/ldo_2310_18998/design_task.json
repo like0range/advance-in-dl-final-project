@@ -1,0 +1,1060 @@
+{
+  "schema_version": "2.0",
+  "task_id": "ldo_2310_18998",
+  "source": {
+    "paper_id": "ldo_2310_18998",
+    "title": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+    "pdf_sha256": "7bf8291087fdb5b9fea2ba06b81160faddf3bf0001d62092dd45df89339d40ba",
+    "pages_processed": 5
+  },
+  "circuit_type": {
+    "family": "ldo",
+    "value": "capacitor-less analog LDO",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_3",
+        "page": 1,
+        "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+        "ref_label": null,
+        "quote": "This paper presents an output capacitor-less lowdropout regulator (LDO) with a bias switching scheme for biomedical applications with dual-range load currents."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-dropout regulator with dual-range load current capability",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_10",
+        "page": 1,
+        "section": "I. INTRODUCTION",
+        "ref_label": null,
+        "quote": "To address this issue, we present a capacitorless LDO with a new bias switching scheme. Our approach supports both high- and low-current regulation modes to provide a reliable supply voltage for integrated circuits operating under varying load currents (e.g., biomedical and IoT)."
+      }
+    ]
+  },
+  "topology_ref": null,
+  "objectives": [
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "minimal settling time",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_9",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Ideally, the LDO should provide minimal settling time, low quiescent current and small voltage fluctuations, and occupy a compact area [9], [10]."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "low quiescent current",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_9",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Ideally, the LDO should provide minimal settling time, low quiescent current and small voltage fluctuations, and occupy a compact area [9], [10]."
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "field": "design_objective",
+      "value": "small voltage fluctuations",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_9",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Ideally, the LDO should provide minimal settling time, low quiescent current and small voltage fluctuations, and occupy a compact area [9], [10]."
+        }
+      ]
+    },
+    {
+      "id": "ob4",
+      "field": "design_objective",
+      "value": "compact area",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_9",
+          "page": 1,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "Ideally, the LDO should provide minimal settling time, low quiescent current and small voltage fluctuations, and occupy a compact area [9], [10]."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "process_node",
+      "operator": "=",
+      "value": 65,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_3",
+          "page": 1,
+          "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+          "ref_label": null,
+          "quote": "The LDO was implemented in a 65nm CMOS process"
+        },
+        {
+          "source_id": "d_texts_29",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The proposed capacitor-less analog regulator was fabricated in a 65nm TSMC LP process"
+        },
+        {
+          "source_id": "d_texts_41",
+          "page": 4,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "The design was fabricated in 65nm CMOS process"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 1.5,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_3",
+          "page": 1,
+          "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+          "ref_label": null,
+          "quote": "with 1.5V input"
+        },
+        {
+          "source_id": "d_texts_21",
+          "page": 2,
+          "section": "A. Bias Switching for Dual-Range Load Currents",
+          "ref_label": "Fig. 3",
+          "quote": "with VIN=1.5V"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "name": "output_voltage",
+      "operator": "=",
+      "value": 1.2,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_3",
+          "page": 1,
+          "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+          "ref_label": null,
+          "quote": "and 1.2V output voltages"
+        },
+        {
+          "source_id": "d_texts_19",
+          "page": 2,
+          "section": "A. Bias Switching for Dual-Range Load Currents",
+          "ref_label": null,
+          "quote": "the LDO regulates the output voltage to 1.2V"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "name": "load_current_range_low_mode",
+      "operator": "range",
+      "value": [
+        0,
+        500
+      ],
+      "unit": "µA",
+      "conditions": "low current mode",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_19",
+          "page": 2,
+          "section": "A. Bias Switching for Dual-Range Load Currents",
+          "ref_label": null,
+          "quote": "the load current remains within the 0-500 µ A range"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q13",
+      "name": "load_current_range_high_mode",
+      "operator": "range",
+      "value": [
+        5,
+        15
+      ],
+      "unit": "mA",
+      "conditions": "high current mode",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_22",
+          "page": 2,
+          "section": "A. Bias Switching for Dual-Range Load Currents",
+          "ref_label": null,
+          "quote": "which can range from 5 to 15mA"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q14",
+      "name": "area",
+      "operator": "=",
+      "value": 0.165,
+      "unit": "mm^2",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_29",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The active chip area is 0.165mm 2 including the on-chip compensation(CC = 40pF) and the load capacitors (CLOAD = 160pF"
+        },
+        {
+          "source_id": "d_texts_41",
+          "page": 4,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "occupying an active area of 0.165mm 2"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "name": "load_capacitance",
+      "operator": "=",
+      "value": 160,
+      "unit": "pF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_29",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "CLOAD = 160pF"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "name": "current_ratio",
+      "operator": "=",
+      "value": [
+        1,
+        4
+      ],
+      "unit": "",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_27",
+          "page": 3,
+          "section": "B. Stability Analysis",
+          "ref_label": null,
+          "quote": "the circuit employs a current ratio of I1:I2 equal to 1:4"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ],
+      "review_flags": [
+        "interval_operator_needs_review"
+      ]
+    },
+    {
+      "id": "q22",
+      "name": "quiescent_current",
+      "operator": "=",
+      "value": 3,
+      "unit": "µA",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_41",
+          "page": 4,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "The proposed LDO operates with quiescent currents of 3 µ A and 50-110 µ A in low and high current modes, respectively"
+        }
+      ],
+      "source_name": "quiescent_current_low_mode",
+      "normalization": [
+        "name quiescent_current_low_mode normalised to quiescent_current"
+      ]
+    },
+    {
+      "id": "q23",
+      "name": "quiescent_current",
+      "operator": "range",
+      "value": [
+        50,
+        110
+      ],
+      "unit": "µA",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_41",
+          "page": 4,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "The proposed LDO operates with quiescent currents of 3 µ A and 50-110 µ A in low and high current modes, respectively"
+        }
+      ],
+      "source_name": "quiescent_current_high_mode",
+      "normalization": [
+        "name quiescent_current_high_mode normalised to quiescent_current"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "AC open-loop response with 10 pF load",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_21",
+          "page": 2,
+          "section": "A. Bias Switching for Dual-Range Load Currents",
+          "ref_label": "Fig. 3",
+          "quote": "Fig. 3. The simulated frequency response of the feedback loops for No load and 15mA load current, with VIN=1.5V and VOUT=1.2V."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "measured PSR at different load currents",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_4",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": "Fig. 5",
+          "quote": "Fig. 5. The measured PSR of the proposed LDO at different load currents."
+        }
+      ]
+    },
+    {
+      "id": "tc3",
+      "field": "test_condition",
+      "value": "measured transient response for load current stepping from 0 to 15mA",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_5",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": "Fig. 6",
+          "quote": "Fig. 6. The measured transient response for VIN=1.5V, VOUT=1.2V, and the load current stepping from 0 to 15mA during mode switching."
+        }
+      ]
+    },
+    {
+      "id": "tc4",
+      "field": "test_condition",
+      "value": "measured quiescent currents for dual-range vs. conventional LDO architectures",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_pictures_6",
+          "page": 4,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": "Fig. 7",
+          "quote": "Fig. 7. The measured quiescent currents for the dual-range versus the conventional LDO architectures."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "on-chip compensation capacitor (CC)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_3",
+          "page": 1,
+          "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+          "ref_label": null,
+          "quote": "Two feedback loops and an on-chip compensation capacitor (CC) maintain the stability of the regulator under various load conditions."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "on-chip load capacitor (CLOAD)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_13",
+          "page": 2,
+          "section": "I. INTRODUCTION",
+          "ref_label": null,
+          "quote": "An output-pole-dominant configuration has been implemented using an on-chip load capacitance to effectively suppress the output noise and glitches, while extending the lower end of the load current range."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "65nm TSMC LP process",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_29",
+          "page": 3,
+          "section": "III. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "The proposed capacitor-less analog regulator was fabricated in a 65nm TSMC LP process, as depicted in Fig. 4."
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "VIN",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_16",
+          "page": 2,
+          "section": "II. CIRCUIT IMPLEMENTATION",
+          "ref_label": null,
+          "quote": "The circuit consists of three primary stages: 1) a low-high current mode-controlling bias circuit; 2) a two-stage error amplifier for the comparison stage; and 3) a PMOS output voltage switch with a gate buffer and a load capacitance CLOAD."
+        }
+      ]
+    },
+    {
+      "id": "pt2",
+      "field": "port",
+      "value": "VOUT",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_16",
+          "page": 2,
+          "section": "II. CIRCUIT IMPLEMENTATION",
+          "ref_label": null,
+          "quote": "The circuit consists of three primary stages: 1) a low-high current mode-controlling bias circuit; 2) a two-stage error amplifier for the comparison stage; and 3) a PMOS output voltage switch with a gate buffer and a load capacitance CLOAD."
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q4",
+        "name": "quiescent_current",
+        "operator": "=",
+        "value": 3,
+        "unit": "µA",
+        "conditions": "0-500 µA load current range",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+            "ref_label": null,
+            "quote": "The measured quiescent current is as low as 3 µ A and 50 µ A for the 0-500 µ A and 5-15mA load current ranges, respectively"
+          }
+        ],
+        "source_name": "quiescent_current_low_range",
+        "normalization": [
+          "name quiescent_current_low_range normalised to quiescent_current"
+        ]
+      },
+      {
+        "id": "q5",
+        "name": "quiescent_current",
+        "operator": "=",
+        "value": 50,
+        "unit": "µA",
+        "conditions": "5-15mA load current range",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+            "ref_label": null,
+            "quote": "The measured quiescent current is as low as 3 µ A and 50 µ A for the 0-500 µ A and 5-15mA load current ranges, respectively"
+          }
+        ],
+        "source_name": "quiescent_current_high_range",
+        "normalization": [
+          "name quiescent_current_high_range normalised to quiescent_current"
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "load_current_switch_time",
+        "operator": "=",
+        "value": 80,
+        "unit": "ns",
+        "conditions": "switching from 0 to 15mA",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+            "ref_label": null,
+            "quote": "An undershoot voltage of 100mV is observed when the load current switches from 0 to 15mA within 80ns"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "name": "undershoot",
+        "operator": "=",
+        "value": 100,
+        "unit": "mV",
+        "conditions": "switching from 0 to 15mA within 80ns",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+            "ref_label": null,
+            "quote": "An undershoot voltage of 100mV is observed when the load current switches from 0 to 15mA within 80ns"
+          }
+        ],
+        "source_name": "voltage_undershoot",
+        "normalization": [
+          "name voltage_undershoot normalised to undershoot"
+        ]
+      },
+      {
+        "id": "q8",
+        "name": "current_efficiency",
+        "operator": "=",
+        "value": 99.98,
+        "unit": "%",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+            "ref_label": null,
+            "quote": "with a maximum current efficiency of 99.98%"
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "name": "quiescent_current",
+        "operator": "=",
+        "value": 3,
+        "unit": "µA",
+        "conditions": "low current mode",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_19",
+            "page": 2,
+            "section": "A. Bias Switching for Dual-Range Load Currents",
+            "ref_label": null,
+            "quote": "the measured quiescent current of the regulator is only 3 µ A"
+          },
+          {
+            "source_id": "d_texts_29",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "This dual-current LDO consumes 3 µ A of quiescent current in the low current mode"
+          }
+        ],
+        "source_name": "quiescent_current_low_mode",
+        "normalization": [
+          "name quiescent_current_low_mode normalised to quiescent_current"
+        ]
+      },
+      {
+        "id": "q12",
+        "name": "quiescent_current",
+        "operator": "range",
+        "value": [
+          50,
+          110
+        ],
+        "unit": "µA",
+        "conditions": "high current mode",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_22",
+            "page": 2,
+            "section": "A. Bias Switching for Dual-Range Load Currents",
+            "ref_label": null,
+            "quote": "The quiescent current in the high current mode varies within 50-110 µ A"
+          }
+        ],
+        "source_name": "quiescent_current_high_mode",
+        "normalization": [
+          "name quiescent_current_high_mode normalised to quiescent_current"
+        ]
+      },
+      {
+        "id": "q16",
+        "name": "quiescent_current",
+        "operator": "range",
+        "value": [
+          50,
+          110
+        ],
+        "unit": "µA",
+        "conditions": "load current ranging from 5mA to 15mA",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_32",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "the measured quiescent current varies between 50 µ A and 110 µ A, depending on the load current that ranges from 5mA to 15mA"
+          }
+        ],
+        "source_name": "quiescent_current_range",
+        "normalization": [
+          "name quiescent_current_range normalised to quiescent_current"
+        ]
+      },
+      {
+        "id": "q17",
+        "name": "psrr",
+        "operator": "=",
+        "value": 40,
+        "unit": "dB",
+        "conditions": "up to 10kHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_33",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The results demonstrate that the LDO can effectively attenuate supply noise by 40dB up to 10kHz"
+          }
+        ],
+        "source_name": "psr_at_10khz",
+        "normalization": [
+          "name psr_at_10khz normalised to psrr"
+        ]
+      },
+      {
+        "id": "q18",
+        "name": "psrr",
+        "operator": ">=",
+        "value": 32,
+        "unit": "dB",
+        "conditions": "both low and high current modes",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_33",
+            "page": 3,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The regulator achieves over 32dB of suppression up to 10MHz in both low and high current modes"
+          }
+        ],
+        "source_name": "psr_at_10mhz",
+        "normalization": [
+          "name psr_at_10mhz normalised to psrr"
+        ]
+      },
+      {
+        "id": "q25",
+        "name": "psrr",
+        "operator": "<",
+        "value": 40,
+        "unit": "dB",
+        "conditions": "up to 10kHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_41",
+            "page": 4,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "The measured PSR is less than 40dB up to 10kHz"
+          }
+        ],
+        "source_name": "power_supply_rejection_ratio",
+        "normalization": [
+          "name power_supply_rejection_ratio normalised to psrr"
+        ]
+      }
+    ],
+    "simulated": [
+      {
+        "id": "q19",
+        "name": "unity_gain_bandwidth",
+        "operator": "=",
+        "value": 4.5,
+        "unit": "MHz",
+        "conditions": "low current mode",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_27",
+            "page": 3,
+            "section": "B. Stability Analysis",
+            "ref_label": null,
+            "quote": "Overall, the regulator's stability is guaranteed with unity-gain bandwidths of 4.5MHz and 165MHz for the low and high current modes, respectively"
+          }
+        ],
+        "source_name": "unity_gain_bandwidth_low_mode",
+        "normalization": [
+          "name unity_gain_bandwidth_low_mode normalised to unity_gain_bandwidth"
+        ]
+      },
+      {
+        "id": "q20",
+        "name": "unity_gain_bandwidth",
+        "operator": "=",
+        "value": 165,
+        "unit": "MHz",
+        "conditions": "high current mode",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_27",
+            "page": 3,
+            "section": "B. Stability Analysis",
+            "ref_label": null,
+            "quote": "Overall, the regulator's stability is guaranteed with unity-gain bandwidths of 4.5MHz and 165MHz for the low and high current modes, respectively"
+          }
+        ],
+        "source_name": "unity_gain_bandwidth_high_mode",
+        "normalization": [
+          "name unity_gain_bandwidth_high_mode normalised to unity_gain_bandwidth"
+        ]
+      }
+    ],
+    "unspecified": [
+      {
+        "id": "q9",
+        "name": "fom",
+        "operator": "=",
+        "value": 0.21,
+        "unit": "ps",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_3",
+            "page": 1,
+            "section": "A 0.21-ps FOM Capacitor-Less Analog LDO with Dual-Range Load Current for Biomedical Applications",
+            "ref_label": null,
+            "quote": "Our design achieved a low Figure-of-Merit of 0.21ps"
+          },
+          {
+            "source_id": "d_texts_41",
+            "page": 4,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "This dual-range regulator achieved an outstanding FOM of 0.21ps"
+          }
+        ]
+      },
+      {
+        "id": "q24",
+        "name": "transient_response_time",
+        "operator": "=",
+        "value": 1.07,
+        "unit": "ns",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_39",
+            "page": 4,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "with a low measured response time of 1.07ns"
+          }
+        ]
+      },
+      {
+        "id": "q26",
+        "name": "output_voltages_overshoot",
+        "operator": "=",
+        "value": 60,
+        "unit": "mV",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_38",
+            "page": 4,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "overshoot voltages of 100mV and 60mV were observed"
+          }
+        ]
+      },
+      {
+        "id": "q27",
+        "name": "output_voltages_undershoot",
+        "operator": "=",
+        "value": 100,
+        "unit": "mV",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_38",
+            "page": 4,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "overshoot voltages of 100mV and 60mV were observed"
+          }
+        ]
+      },
+      {
+        "id": "q28",
+        "name": "rising_edge_time",
+        "operator": "=",
+        "value": 80,
+        "unit": "ns",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_38",
+            "page": 4,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "with the rising and falling edge times of 80ns, respectively"
+          }
+        ]
+      },
+      {
+        "id": "q29",
+        "name": "falling_edge_time",
+        "operator": "=",
+        "value": 80,
+        "unit": "ns",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_38",
+            "page": 4,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "with the rising and falling edge times of 80ns, respectively"
+          }
+        ]
+      },
+      {
+        "id": "q30",
+        "name": "settling_time",
+        "operator": "<",
+        "value": 500,
+        "unit": "ns",
+        "conditions": "transition from low to high current mode",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_38",
+            "page": 4,
+            "section": "III. MEASUREMENT RESULTS",
+            "ref_label": null,
+            "quote": "The output voltage settles in less than 500ns during the transition from low to high current mode"
+          }
+        ],
+        "source_name": "settle_time",
+        "normalization": [
+          "name settle_time normalised to settling_time"
+        ]
+      },
+      {
+        "id": "q31",
+        "name": "dropout_voltage",
+        "operator": "=",
+        "value": 300,
+        "unit": "mV",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "pdf_p4_t0_ocr4",
+            "page": 4,
+            "section": null,
+            "ref_label": "TABLE I",
+            "quote": "Dropout (mV) | 300"
+          }
+        ]
+      },
+      {
+        "id": "q32",
+        "name": "load_current",
+        "operator": "=",
+        "value": 15,
+        "unit": "mA",
+        "conditions": "maximum",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "pdf_p4_t0_ocr4",
+            "page": 4,
+            "section": null,
+            "ref_label": "TABLE I",
+            "quote": "LAx (mA) | 15"
+          }
+        ]
+      },
+      {
+        "id": "q33",
+        "name": "psrr",
+        "operator": "range",
+        "value": [
+          -43,
+          -8
+        ],
+        "unit": "dB",
+        "conditions": "at 10kHz",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "pdf_p4_t0_ocr4",
+            "page": 4,
+            "section": null,
+            "ref_label": "TABLE I",
+            "quote": "PSR @(frequency) | -43dB -8dB (10kHz)"
+          }
+        ]
+      },
+      {
+        "id": "q34",
+        "name": "total_capacitance",
+        "operator": "=",
+        "value": 200,
+        "unit": "pF",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "pdf_p4_t0_ocr4",
+            "page": 4,
+            "section": null,
+            "ref_label": "TABLE I",
+            "quote": "Total Capacitance | 200pF"
+          }
+        ]
+      }
+    ]
+  },
+  "missing_information": [
+    {
+      "item": "topology_ref",
+      "status": "not_stated",
+      "note": "No topology statement with evidence."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "26a58a27901a902d1fbfe9444079f31b74fac9b86c60a5a165913e62c0e884c5",
+    "generated_at": "2026-12-16T03:19:58+00:00",
+    "stage_c": "v2"
+  }
+}

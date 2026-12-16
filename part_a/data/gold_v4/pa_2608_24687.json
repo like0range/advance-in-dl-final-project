@@ -1,0 +1,493 @@
+{
+ "paper_id": "pa_2608_24687",
+ "family": "pa",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 4,
+ "circuit_type": {
+  "family": "pa",
+  "value": "two-stage cascode W-/D-band SiGe HBT power amplifier",
+  "acceptable_pages": [
+   1,
+   3,
+   4
+  ]
+ },
+ "function": {
+  "value": "wideband power amplification for upper W-band and lower D-band transmitters",
+  "keywords": [
+   "power amplifier",
+   "wideband",
+   "d-band"
+  ]
+ },
+ "topology": {
+  "value": "two-stage cascode HBT PA with compensation transmission line between common-emitter and common-base devices and band-pass-filter-based (Norton-transformed) output and inter-stage matching networks",
+  "keywords": [
+   "two-stage",
+   "cascode",
+   "band pass filter",
+   "matching"
+  ],
+  "figure": "Fig. 3",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "operating_frequency",
+  "bandwidth",
+  "gain",
+  "saturated_output_power",
+  "power_added_efficiency",
+  "area",
+  "base_bias_voltage",
+  "transistor_size"
+ ],
+ "quantities": [
+  {
+   "gold_id": "pa_2608_24687_q01",
+   "name": "process_node",
+   "value": 130,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "implemented in Infineon Technologies' 130-nm SiGe BiCMOS process",
+   "note": "B11HFC; HBT ft/fmax 250/370 GHz."
+  },
+  {
+   "gold_id": "pa_2608_24687_q02",
+   "name": "supply_voltage",
+   "value": 4,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "4 V",
+   "note": "Only from schematic labels in Fig. 3(a) (collector supply 4 V; 2.8 V / 2.85 V appear to be cascode base biases). Not stated in running text; reviewer to confirm."
+  },
+  {
+   "gold_id": "pa_2608_24687_q03",
+   "name": "bandwidth",
+   "value": [
+    71,
+    133
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "3-?\\s*db"
+   ],
+   "acceptable_pages": [
+    1,
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The measured 3-dB small-signal bandwidth spans 71-133 GHz",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2608_24687_q04",
+   "name": "bandwidth",
+   "value": [
+    75,
+    128
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1-?\\s*db"
+   ],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "3-dB and 1-dB gain bandwidths of 71-133 GHz and 75-128 GHz",
+   "note": "1-dB gain bandwidth (gain flat within 1 dB)."
+  },
+  {
+   "gold_id": "pa_2608_24687_q05",
+   "name": "gain",
+   "value": 16.7,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "peak|highest|max"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "achieves a peak small-signal gain of 16.7 dB",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2608_24687_q06",
+   "name": "gain",
+   "value": 15.7,
+   "unit": "dB",
+   "operator": "~",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "75\\s*(-|to|–)\\s*128"
+   ],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "relatively flat gain of approximately 15.7 dB over 75-128 GHz",
+   "note": "Less than 1 dB fluctuation."
+  },
+  {
+   "gold_id": "pa_2608_24687_q07",
+   "name": "saturated_output_power",
+   "value": [
+    8.8,
+    11.7
+   ],
+   "unit": "dBm",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "90\\s*(-|to|–)\\s*130"
+   ],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The measured saturated output power is 8.8-11.7 dBm",
+   "note": "Across 90-130 GHz."
+  },
+  {
+   "gold_id": "pa_2608_24687_q08",
+   "name": "saturated_output_power",
+   "value": 11.7,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "peak|highest|max"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "demonstrating a peak saturated output power of 11.7 dBm",
+   "note": "Highest in-band value."
+  },
+  {
+   "gold_id": "pa_2608_24687_q09",
+   "name": "power_added_efficiency",
+   "value": [
+    7.2,
+    11.1
+   ],
+   "unit": "%",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "90\\s*(-|to|–)\\s*130"
+   ],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the measured peak power-added efficiency (PAE) is 7.2-11.1%",
+   "note": "Peak PAE across 90-130 GHz."
+  },
+  {
+   "gold_id": "pa_2608_24687_q10",
+   "name": "power_added_efficiency",
+   "value": 11.1,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "peak|highest|max"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a peak PAE of 11.1%",
+   "note": "Highest in-band value."
+  },
+  {
+   "gold_id": "pa_2608_24687_q11",
+   "name": "operating_frequency",
+   "value": [
+    90,
+    130
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "designed to achieve wideband operation, high gain, and high efficiency across the 90-130 GHz frequency range",
+   "note": "Design target range; large-signal measurements also reported over 90-130 GHz (p4)."
+  },
+  {
+   "gold_id": "pa_2608_24687_q12",
+   "name": "area",
+   "value": 0.5,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The PA occupies an active area of 0.5 mm2, including the RF and DC probe pads",
+   "note": "Chip size 1030 x 490 um2 (Fig. 3 caption)."
+  },
+  {
+   "gold_id": "pa_2608_24687_q13",
+   "name": "base_bias_voltage",
+   "value": 0.8,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "driver"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The driver stage is biased close to Class-B operation with a base bias voltage of 0.8 V",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2608_24687_q14",
+   "name": "base_bias_voltage",
+   "value": 0.85,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "output stage"
+   ],
+   "acceptable_pages": [
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the output stage is biased in Class-AB operation with a base bias voltage of 0.85 V",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2608_24687_q15",
+   "name": "transistor_size",
+   "value": 10,
+   "unit": "um",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "A transistor size of 10 um is selected to provide sufficient output power",
+   "note": "hs1npn HBT emitter size."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "pa_2608_24687_t01",
+   "value": "on-wafer small-signal S-parameter measurement with PNA-X and E-band (WR12), F-band (WR8) and D-band (WR6) frequency extenders compared to EM simulation",
+   "keywords": [
+    "small-signal",
+    "extenders",
+    "s-parameters"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24687_t02",
+   "value": "large-signal continuous-wave measurement of Psat and peak PAE from 90 to 130 GHz using F-band extender and VDI Erickson power meter",
+   "keywords": [
+    "large-signal",
+    "power meter",
+    "90"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24687_t03",
+   "value": "load-pull simulation of the cascode core at 90, 110 and 130 GHz",
+   "keywords": [
+    "load-pull",
+    "110 ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    2
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "pa_2608_24687_v01",
+   "value": "HBT transistor size",
+   "keywords": [
+    "transistor size"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24687_v02",
+   "value": "compensation transmission line between common-emitter and common-base transistors",
+   "keywords": [
+    "compensation",
+    "transmission line"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24687_v03",
+   "value": "BPF-based matching network element values (L1, C1, L2, C2, Norton transformer ratio)",
+   "keywords": [
+    "matching network",
+    "bpf"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24687_v04",
+   "value": "base bias voltages of driver and output stages",
+   "keywords": [
+    "base bias"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "pa_2608_24687_o01",
+   "value": "wideband operation with high gain and high efficiency across 90-130 GHz",
+   "keywords": [
+    "90",
+    "130 ghz",
+    "wideband"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24687_o02",
+   "value": "output matching network impedance must lie within the load-pull optimum region across the operating band, transforming Ropt-Cdev to 50 ohm",
+   "keywords": [
+    "load-pull",
+    "50",
+    "matching"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "saturated_output_power": "stated",
+  "p1db": "not_stated",
+  "power_added_efficiency": "stated",
+  "gain": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "All performance results are measurements. Supply voltage appears only as schematic labels (4 V) in Fig. 3(a); reviewer may prefer not_stated. Design objectives are qualitative except the 90-130 GHz target range; target output power/efficiency are referred to but not quantified. design_assets marked stated because Infineon B11HFC process and hs1npn HBT device are named; no PDK files or netlist provided. Table 1 'This Work': BW 71-133 GHz, gain 16.7 dB, PAE 11.1%, PSAT 11.7 dBm (highest in-band values). No P1dB reported.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 38
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

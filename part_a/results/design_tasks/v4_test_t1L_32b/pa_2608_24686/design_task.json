@@ -1,0 +1,518 @@
+{
+  "schema_version": "2.0",
+  "task_id": "pa_2608_24686",
+  "source": {
+    "paper_id": "pa_2608_24686",
+    "title": "An Ultra-Compact Differential V-Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+    "pdf_sha256": "bddccdbcedcc4a6d3d3dcdc964cd291a53832b708cfd8c07faa1eb3aad9abdcc",
+    "pages_processed": 4
+  },
+  "circuit_type": {
+    "family": "pa",
+    "value": "two-stage cascode power amplifier (PA)",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_7",
+        "page": 1,
+        "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+        "ref_label": null,
+        "quote": "This paper presents a compact, fully differential, two-stage millimeter-wave (mm-wave) cascode power amplifier (PA) designed and implemented in a 22nm FD-SOI CMOS process (22FDX+)."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "compact, fully differential, two-stage V-band cascode power amplifier for high output power and efficiency",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_7",
+        "page": 1,
+        "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+        "ref_label": null,
+        "quote": "This paper presents a compact, fully differential, two-stage millimeter-wave (mm-wave) cascode power amplifier (PA) designed and implemented in a 22nm FD-SOI CMOS process (22FDX+)."
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "fully differential two-stage cascode topology with EDMOS transistors, transformer baluns, and optimized device core",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_7",
+        "page": 1,
+        "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+        "ref_label": null,
+        "quote": "The PA employs the newly introduced extended-drain MOS (EDMOS) device in 22FDX+, together with a carefully engineered device core and transformer baluns."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q10",
+      "name": "optimal_load_resistance_r_opt",
+      "operator": "=",
+      "value": 50,
+      "unit": "Ω",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_76",
+          "page": 2,
+          "section": "B. Transformer and Balun Design",
+          "ref_label": null,
+          "quote": "R opt and C par are used as simulation targets. In this design, they are 50 Ω and 90 fF , respectively"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "name": "optimal_load_capacitance_c_par",
+      "operator": "=",
+      "value": 90,
+      "unit": "fF",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_76",
+          "page": 2,
+          "section": "B. Transformer and Balun Design",
+          "ref_label": null,
+          "quote": "R opt and C par are used as simulation targets. In this design, they are 50 Ω and 90 fF , respectively"
+        }
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "high output power and efficiency within a compact core area",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_193",
+          "page": 4,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "The design employs EDMOS transistors, a carefully engineered device core, and transformer-balun co-design with device and pad parasitics to achieve high output power and efficiency within a compact core area."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "high power density",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_193",
+          "page": 4,
+          "section": "V. CONCLUSION",
+          "ref_label": null,
+          "quote": "With a power density of 2.6 W/mm² based on P_sat, this work achieves one of the highest reported power-density values among CMOS cascode PA configurations."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q5",
+      "name": "gate_finger_width",
+      "operator": "=",
+      "value": 1,
+      "unit": "µm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_57",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "unit EDMOS transistors with a gate finger width of 1 µ m"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q6",
+      "name": "gate_length",
+      "operator": "=",
+      "value": 24,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_57",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "a gate length of 24 nm"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q7",
+      "name": "neutralization_capacitor_c_n",
+      "operator": "=",
+      "value": 58,
+      "unit": "fF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_74",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "C n = 58 fF is selected to optimize gain and stability"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q8",
+      "name": "compensating_inductor_l_s",
+      "operator": "=",
+      "value": 8,
+      "unit": "nH",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_74",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "L s = 8 nH is chosen to improve AM-PM performance"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q9",
+      "name": "neutralization_capacitor_common_source_driver",
+      "operator": "=",
+      "value": 31,
+      "unit": "fF",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_74",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "a neutralization capacitor of 31 fF is employed"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "q1",
+      "name": "operating_frequency",
+      "operator": "=",
+      "value": 50,
+      "unit": "GHz",
+      "conditions": "",
+      "role": "test_definition",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_7",
+          "page": 1,
+          "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+          "ref_label": null,
+          "quote": "At 50 GHz, the prototype achieves 18.8 dBm saturated output power (PSAT), 18.1 dBm 1-dB compression output power (P1dB), and 21% power-added efficiency (PAE) at P1dB."
+        }
+      ]
+    },
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "small-signal S-parameter measurements using Keysight PNA-X",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_117",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Small-signal measurements are performed using a Keysight PNA-X, while continuous-wave (CW) large-signal measurements are conducted using an external signal generator and power meter."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "large-signal CW measurements using external signal generator and power meter",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_117",
+          "page": 3,
+          "section": "IV. MEASUREMENT RESULTS",
+          "ref_label": null,
+          "quote": "Continuous-wave (CW) large-signal measurements are conducted using an external signal generator and power meter."
+        }
+      ]
+    },
+    {
+      "id": "tc3",
+      "field": "test_condition",
+      "value": "frequency sweep from 46 to 54 GHz",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_191",
+          "page": 4,
+          "section": "B. Large-Signal CW Measurements",
+          "ref_label": null,
+          "quote": "Fig. 9 shows the measured PA performance across frequency. From 46 to 54 GHz, P_1dB remains above 16.5 dBm, and the PAE at P_1dB remains above 17.6%."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "unit EDMOS transistor dimensions (gate finger width, gate length, number of gate fingers)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_57",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "Based on this initial analysis, the best tradeoff between output power and gain is obtained using unit EDMOS transistors with a gate finger width of 1 μm, a gate length of 24 nm, 16 gate fingers, and 2 vertical gate fingers."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "number of unit EDMOS devices in common-source and common-gate stages",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_57",
+          "page": 2,
+          "section": "A. Device Core Selection and Design",
+          "ref_label": null,
+          "quote": "As demonstrated in Fig. 3(b), 16 unit devices are combined to form the common-source devices, while another 16 unit devices are combined to form the common-gate devices in the differential cascode stage."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "22nm FD-SOI CMOS process (22FDX+)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_7",
+          "page": 1,
+          "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+          "ref_label": null,
+          "quote": "This paper presents a compact, fully differential, two-stage millimeter-wave (mm-wave) cascode power amplifier (PA) designed and implemented in a 22nm FD-SOI CMOS process (22FDX+)."
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "RF_in",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_114",
+          "page": 3,
+          "section": "III. CIRCUIT IMPLEMENTATION",
+          "ref_label": null,
+          "quote": "Fig. 5 shows the schematic of the designed PA, including the dimensions of the input, inter-stage, and output transformer baluns."
+        }
+      ]
+    },
+    {
+      "id": "pt2",
+      "field": "port",
+      "value": "RF_out",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_114",
+          "page": 3,
+          "section": "III. CIRCUIT IMPLEMENTATION",
+          "ref_label": null,
+          "quote": "Fig. 5 shows the schematic of the designed PA, including the dimensions of the input, inter-stage, and output transformer baluns."
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q2",
+        "name": "saturated_output_power",
+        "operator": "=",
+        "value": 18.8,
+        "unit": "dBm",
+        "conditions": "50 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_7",
+            "page": 1,
+            "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+            "ref_label": null,
+            "quote": "At 50 GHz, the prototype achieves 18.8 dBm saturated output power (PSAT), 18.1 dBm 1-dB compression output power (P1dB), and 21% power-added efficiency (PAE) at P1dB."
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "name": "p1db",
+        "operator": "=",
+        "value": 18.1,
+        "unit": "dBm",
+        "conditions": "50 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_7",
+            "page": 1,
+            "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+            "ref_label": null,
+            "quote": "At 50 GHz, the prototype achieves 18.8 dBm saturated output power (PSAT), 18.1 dBm 1-dB compression output power (P1dB), and 21% power-added efficiency (PAE) at P1dB."
+          }
+        ],
+        "source_name": "p1db_compression_point",
+        "normalization": [
+          "name p1db_compression_point normalised to p1db"
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "power_added_efficiency",
+        "operator": "=",
+        "value": 21,
+        "unit": "%",
+        "conditions": "50 GHz, at P1dB",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_7",
+            "page": 1,
+            "section": "An Ultra-Compact Differential V -Band Power Amplifier Using EDMOS Transistors With 18.1 dBm P1dB and 21% PAE in 22nm FD-SOI CMOS",
+            "ref_label": null,
+            "quote": "At 50 GHz, the prototype achieves 18.8 dBm saturated output power (PSAT), 18.1 dBm 1-dB compression output power (P1dB), and 21% power-added efficiency (PAE) at P1dB."
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "name": "pa_efficiency_at_p1db",
+        "operator": "=",
+        "value": 21,
+        "unit": "%",
+        "conditions": "50 GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_193",
+            "page": 4,
+            "section": "V. CONCLUSION",
+            "ref_label": null,
+            "quote": "and a PAE of 21% at P 1dB"
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "name": "p1db_compression_point_frequency_range",
+        "operator": "range",
+        "value": [
+          46,
+          54
+        ],
+        "unit": "GHz",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_191",
+            "page": 4,
+            "section": "B. Large-Signal CW Measurements",
+            "ref_label": null,
+            "quote": "From 46 to 54 GHz , P 1dB remains above 16 5 dBm"
+          }
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "process_node",
+      "status": "not_stated",
+      "note": "No supported statement of process_node was extracted from the processed pages."
+    },
+    {
+      "item": "supply_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of supply_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "gain",
+      "status": "not_stated",
+      "note": "No supported statement of gain was extracted from the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "22cbffe385870ec6b9bef68552b897e421abcba919726a43af73e70beb6a8990",
+    "generated_at": "2026-12-14T03:27:28+00:00",
+    "stage_c": "v2"
+  }
+}

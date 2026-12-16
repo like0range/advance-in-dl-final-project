@@ -1,0 +1,570 @@
+{
+ "paper_id": "pa_2608_24686",
+ "family": "pa",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 4,
+ "circuit_type": {
+  "family": "pa",
+  "value": "two-stage fully differential V-band cascode power amplifier using EDMOS transistors",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "function": {
+  "value": "compact high-power-density mm-wave (V-band, 50 GHz) power amplification",
+  "keywords": [
+   "power amplifier",
+   "v-band",
+   "differential"
+  ]
+ },
+ "topology": {
+  "value": "two-stage fully differential PA: common-source EDMOS driver stage plus cascode EDMOS power stage, with capacitive neutralization and coupled-line transformer baluns at input, inter-stage and output",
+  "keywords": [
+   "two-stage",
+   "cascode",
+   "edmos",
+   "transformer balun"
+  ],
+  "figure": "Fig. 5",
+  "acceptable_pages": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "operating_frequency",
+  "gain",
+  "bandwidth",
+  "saturated_output_power",
+  "p1db",
+  "power_added_efficiency",
+  "area",
+  "power_density",
+  "neutralization_capacitance",
+  "optimal_load_resistance",
+  "parasitic_capacitance"
+ ],
+ "quantities": [
+  {
+   "gold_id": "pa_2608_24686_q01",
+   "name": "process_node",
+   "value": 22,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "implemented in a 22nm FD-SOI CMOS process (22FDX+)",
+   "note": "GlobalFoundries 22nm FDX+."
+  },
+  {
+   "gold_id": "pa_2608_24686_q02",
+   "name": "supply_voltage",
+   "value": 2.4,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "power stage|cascode|vds,\\s*pa"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "have a total gate width of 256 um and operate from a 2.4 V supply",
+   "note": "Cascode power-stage supply."
+  },
+  {
+   "gold_id": "pa_2608_24686_q03",
+   "name": "supply_voltage",
+   "value": 1.2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "driver"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "a total gate width of 128 um and operates from a 1.2 V supply",
+   "note": "Common-source driver-stage supply."
+  },
+  {
+   "gold_id": "pa_2608_24686_q04",
+   "name": "operating_frequency",
+   "value": 50,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "At 50 GHz, the prototype achieves 18.8 dBm saturated output power",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2608_24686_q05",
+   "name": "gain",
+   "value": 16.2,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "At the center frequency, the PA achieves a small-signal gain of 16.2 dB",
+   "note": "Small-signal gain at 50 GHz."
+  },
+  {
+   "gold_id": "pa_2608_24686_q06",
+   "name": "gain",
+   "value": 21,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "class-?ab"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "When biased closer to class-AB operation, the measured small-signal gain can increase to 21 dB",
+   "note": "Alternative bias condition, with slight efficiency/AM-AM degradation."
+  },
+  {
+   "gold_id": "pa_2608_24686_q07",
+   "name": "bandwidth",
+   "value": [
+    47.1,
+    53.8
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The measured 3-dB small-signal bandwidth spans from 47.1 to 53.8 GHz",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2608_24686_q08",
+   "name": "saturated_output_power",
+   "value": 18.8,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The PA achieves 18.8 dBm saturated output power (Psat)",
+   "note": "At 50 GHz."
+  },
+  {
+   "gold_id": "pa_2608_24686_q09",
+   "name": "p1db",
+   "value": 18.1,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "18.1 dBm 1-dB compression output power (P1dB)",
+   "note": "Output P1dB at 50 GHz."
+  },
+  {
+   "gold_id": "pa_2608_24686_q10",
+   "name": "power_added_efficiency",
+   "value": 21,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "p1db|1-db"
+   ],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "21% power-added efficiency (PAE) at P1dB",
+   "note": "PAE at P1dB, 50 GHz."
+  },
+  {
+   "gold_id": "pa_2608_24686_q11",
+   "name": "p1db",
+   "value": 16.5,
+   "unit": "dBm",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "46\\s*(to|-)\\s*54"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "From 46 to 54 GHz, P1dB remains above 16.5 dBm",
+   "note": ""
+  },
+  {
+   "gold_id": "pa_2608_24686_q12",
+   "name": "power_added_efficiency",
+   "value": 17.6,
+   "unit": "%",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "46\\s*(to|-)\\s*54"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the PAE at P1dB remains above 17.6%",
+   "note": "PAE at P1dB over 46-54 GHz."
+  },
+  {
+   "gold_id": "pa_2608_24686_q13",
+   "name": "area",
+   "value": 0.028,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    3,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "The prototype occupies a compact core area of 0.028 mm2",
+   "note": "Core area."
+  },
+  {
+   "gold_id": "pa_2608_24686_q14",
+   "name": "power_density",
+   "value": 2.6,
+   "unit": "W/mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "psat"
+   ],
+   "acceptable_pages": [
+    1,
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "achieves a power density of 2.6 W/mm2",
+   "note": "Based on Psat/core area; 2.2 W/mm2 based on P1dB (table)."
+  },
+  {
+   "gold_id": "pa_2608_24686_q15",
+   "name": "neutralization_capacitance",
+   "value": 58,
+   "unit": "fF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "cascode|power stage"
+   ],
+   "acceptable_pages": [
+    2,
+    3
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Cn = 58 fF is selected to optimize gain and stability",
+   "note": "Power stage; driver stage uses 31 fF; compensating inductor Ls = 8 nH (as printed)."
+  },
+  {
+   "gold_id": "pa_2608_24686_q16",
+   "name": "optimal_load_resistance",
+   "value": 50,
+   "unit": "ohm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the extracted Ropt and Cpar are used as simulation targets. In this design, they are 50 Ω and 90 fF",
+   "note": "Internal load-pull target for output balun synthesis; reviewer to confirm whether this counts as a design requirement."
+  },
+  {
+   "gold_id": "pa_2608_24686_q17",
+   "name": "parasitic_capacitance",
+   "value": 90,
+   "unit": "fF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "they are 50 Ω and 90 fF, respectively",
+   "note": "Cpar target for output balun synthesis."
+  },
+  {
+   "gold_id": "pa_2608_24686_qa18",
+   "name": "power_density",
+   "value": 2.2,
+   "unit": "W/mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "p1db"
+   ],
+   "acceptable_pages": [
+    4
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "Power Density Based on Psat / P1dB (W/mm2) 2.6 / 2.2",
+   "note": "Table 1 This Work; P1dB-based power density."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "pa_2608_24686_t01",
+   "value": "on-wafer probe small-signal S-parameter measurement with Keysight PNA-X (35-65 GHz) compared with simulation",
+   "keywords": [
+    "s-parameter",
+    "pna-x",
+    "probe"
+   ],
+   "acceptable_pages": [
+    3
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24686_t02",
+   "value": "continuous-wave large-signal measurement at 50 GHz (PAE and gain versus output power) with signal generator and power meter",
+   "keywords": [
+    "continuous-wave",
+    "50 ghz",
+    "power meter"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24686_t03",
+   "value": "Psat, P1dB and PAE at P1dB measured versus frequency from 46 to 54 GHz",
+   "keywords": [
+    "46",
+    "54 ghz",
+    "p1db"
+   ],
+   "acceptable_pages": [
+    3,
+    4
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "pa_2608_24686_v01",
+   "value": "neutralization capacitor Cn",
+   "keywords": [
+    "neutralization",
+    "cn"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24686_v02",
+   "value": "compensating inductor Ls (AM-PM)",
+   "keywords": [
+    "compensating inductor",
+    "ls"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24686_v03",
+   "value": "EDMOS unit device size and number of combined units (transistor core size)",
+   "keywords": [
+    "edmos",
+    "device",
+    "size"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24686_v04",
+   "value": "input, inter-stage and output coupled-line transformer balun dimensions",
+   "keywords": [
+    "balun",
+    "transformer"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24686_v05",
+   "value": "gate bias voltages (Vgs) and drain supplies of driver and power stages",
+   "keywords": [
+    "bias",
+    "supply"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "pa_2608_24686_o01",
+   "value": "output balun must present load-pull targets Ropt = 50 ohm and Cpar = 90 fF to the cascode power stage",
+   "keywords": [
+    "ropt",
+    "50",
+    "90 ff"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24686_o02",
+   "value": "input transformer matches driver small-signal input impedance to 50 ohm",
+   "keywords": [
+    "input",
+    "50"
+   ]
+  },
+  {
+   "gold_id": "pa_2608_24686_o03",
+   "value": "driver-stage output P1dB (after transformer loss) must remain higher than the input P1dB of the cascode power stage",
+   "keywords": [
+    "driver",
+    "p1db"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "saturated_output_power": "stated",
+  "p1db": "stated",
+  "power_added_efficiency": "stated",
+  "gain": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "All results measured (probe station). Design objectives are internal design-procedure targets (Ropt/Cpar, 50-ohm input match, driver P1dB margin), not system-level specs; reviewer may prefer not_stated. design_assets marked stated because GlobalFoundries 22FDX+ (with EDMOS devices) is named and Fig. 5 gives device sizes/bias; no PDK files or netlist provided. Bias values from Fig. 5 text: Vgs,DA=0.3 V, Vds,DA=1.2 V, Vgs1,PA=0.3 V, Vgs2,PA=1.5 V, Vds,PA=2.4 V. Ls = 8 nH as printed (unusually large for 50 GHz, may be an extraction/typo issue).",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 43
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

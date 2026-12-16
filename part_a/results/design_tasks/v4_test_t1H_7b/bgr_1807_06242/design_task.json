@@ -1,0 +1,180 @@
+{
+  "schema_version": "2.0",
+  "task_id": "bgr_1807_06242",
+  "source": {
+    "paper_id": "bgr_1807_06242",
+    "title": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ °C over -260~125 °C Temperature Range and -50 dB PSRR",
+    "pdf_sha256": "7421deb6f2a28154cd913f6364ba6f7057f3e9b4e9376b176691a4b8fc4ec62d",
+    "pages_processed": 5
+  },
+  "circuit_type": {
+    "family": "bandgap",
+    "value": "High-Order Compensated Op-amp-less Bandgap Reference",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_0",
+        "page": 1,
+        "section": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR",
+        "ref_label": null,
+        "quote": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ ºC over -260~125 ºC Temperature Range and -50 dB PSRR"
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "A high-order compensated bandgap reference with improved temperature coefficient and power supply rejection ratio.",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_0",
+        "page": 1,
+        "section": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR",
+        "ref_label": null,
+        "quote": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ ºC over -260~125 ºC Temperature Range and -50 dB PSRR"
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "Curvature compensation circuit using temperature characteristics of transistor's current gain β.",
+    "figure": "Fig. 7",
+    "figure_source_id": "d_pictures_6",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_pictures_6",
+        "page": 3,
+        "section": "IV. CURVATURE COMPENSATION",
+        "ref_label": "Fig. 7",
+        "quote": "Fig. 7. Proposed curvature compensation circuit."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [],
+  "constraints": [],
+  "test_conditions": [],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "Transistor sizes and their ratio.",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_56",
+          "page": 1,
+          "section": "II. LIMITATION OF FIRST ORDER COMPENSATION",
+          "ref_label": null,
+          "quote": "The two transistor sizes in the circuit have a ratio of c , which leads to a slight difference Δ V BE. Δ V BE is equal to ln( c  k ) B Tq."
+        }
+      ]
+    }
+  ],
+  "design_assets": [],
+  "ports": [],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q1",
+        "name": "psrr",
+        "operator": "=",
+        "value": -50,
+        "unit": "dB",
+        "conditions": "1MHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_2",
+            "page": 1,
+            "section": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR",
+            "ref_label": null,
+            "quote": "With the proposed PSRR improvement technique, the BGR reaches PSRR of -50dB at 1MHz, and -38dB at 1GHz, respectively."
+          }
+        ],
+        "source_name": "power_supply_rejection_ratio",
+        "normalization": [
+          "name power_supply_rejection_ratio normalised to psrr"
+        ]
+      },
+      {
+        "id": "q2",
+        "name": "psrr",
+        "operator": "=",
+        "value": -38,
+        "unit": "dB",
+        "conditions": "1GHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_2",
+            "page": 1,
+            "section": "A High-Order Compensated Op-amp-less Bandgap Reference with 39 ppm/ º C over -260~125 º C Temperature Range and -50 dB PSRR",
+            "ref_label": null,
+            "quote": "With the proposed PSRR improvement technique, the BGR reaches PSRR of -50dB at 1MHz, and -38dB at 1GHz, respectively."
+          }
+        ],
+        "source_name": "power_supply_rejection_ratio",
+        "normalization": [
+          "name power_supply_rejection_ratio normalised to psrr"
+        ]
+      }
+    ],
+    "simulated": [],
+    "unspecified": []
+  },
+  "missing_information": [
+    {
+      "item": "process_node",
+      "status": "not_stated",
+      "note": "No supported statement of process_node was extracted from the processed pages."
+    },
+    {
+      "item": "supply_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of supply_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "output_voltage",
+      "status": "not_stated",
+      "note": "No supported statement of output_voltage was extracted from the processed pages."
+    },
+    {
+      "item": "temperature_coefficient",
+      "status": "not_stated",
+      "note": "No supported statement of temperature_coefficient was extracted from the processed pages."
+    },
+    {
+      "item": "power_consumption",
+      "status": "not_stated",
+      "note": "No supported statement of power_consumption was extracted from the processed pages."
+    },
+    {
+      "item": "design_objectives",
+      "status": "reported_only_no_target",
+      "note": "No numeric design target is stated as a requirement; values in reported_results are outcomes, not targets."
+    },
+    {
+      "item": "test_conditions",
+      "status": "not_stated",
+      "note": "No test conditions stated in the processed pages."
+    },
+    {
+      "item": "design_assets",
+      "status": "not_stated",
+      "note": "No PDK, device models or netlist stated in the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "model_revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+    "method": "structured",
+    "config_sha256": "b9a120339a3d67b1c19233867d4acfa91efb89b773fd973e987ac1fb937be99f",
+    "generated_at": "2026-12-16T02:56:18+00:00",
+    "stage_c": "v2"
+  }
+}

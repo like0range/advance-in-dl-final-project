@@ -1,0 +1,583 @@
+{
+  "schema_version": "2.0",
+  "task_id": "ota_1409_0171",
+  "source": {
+    "paper_id": "ota_1409_0171",
+    "title": "OTA based 200 GΩ resistance on 700 μm2 in 180 nm CMOS for neuromorphic applications",
+    "pdf_sha256": "9bc2879897b4c251d847a06a40027dc38011c9484aee9fe39af21257e57360d8",
+    "pages_processed": 8
+  },
+  "circuit_type": {
+    "family": "ota",
+    "value": "low-transconductance operational transconductance amplifier (OTA)",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_4",
+        "page": 1,
+        "section": "Abstract",
+        "ref_label": null,
+        "quote": "We present a silicon verified operational transconductance amplifier that achieves a g m of 5 pS in only 700 µm 2"
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-transconductance OTA for generating exponentially decaying voltage traces in neuromorphic applications",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_20",
+        "page": 1,
+        "section": "1. Introduction",
+        "ref_label": null,
+        "quote": "In this paper we present a transconductance amplifier designed in 180 nm CMOS that is targeted at producing exponentially decaying voltage traces for use in a novel learning rule [10] and for driving a particular type of memristor [11]"
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "series-parallel current mirrors, current splitting, and source degeneration",
+    "figure": "Fig. 1",
+    "figure_source_id": "d_pictures_0",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_27",
+        "page": 2,
+        "section": "2. Circuit",
+        "ref_label": null,
+        "quote": "A combination of three techniques is used to achieve very low transconductance in a compact area: current splitting, source degeneration and current downscaling via extremely sized current mirrors. Figure 1 shows the resulting OTA."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q3",
+      "name": "transconductance",
+      "operator": "~",
+      "value": 10,
+      "unit": "pS",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_8",
+          "page": 1,
+          "section": "1. Introduction",
+          "ref_label": null,
+          "quote": "To achieve time constants in the above range, large capacitances and low transconductances are needed. Circuit area limits capacitances to ≤ 1 pF, requiring transconductances on the order of 10 pS [4, 5]"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "name": "transconductance_max",
+      "operator": "=",
+      "value": 10,
+      "unit": "pS",
+      "conditions": "",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_121",
+          "page": 5,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "Variation of transconductance is depicted in Fig. 7, showing a maximum transconductance of about 10 pS."
+        }
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "very low transconductance (5 pS) in a small area (700 µm²)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "Abstract",
+          "ref_label": null,
+          "quote": "We present a silicon verified operational transconductance amplifier that achieves a g m of 5 pS in only 700 µm 2 , a factor of 10-100 less area than current examples."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "wide voltage swing at input and output",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_26",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "the OTA has to exhibit a wide voltage swing at input and output, thus allowing a large voltage range for the neuron state variables and memristor drive waveforms."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "process_node",
+      "operator": "=",
+      "value": 180,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_20",
+          "page": 1,
+          "section": "1. Introduction",
+          "ref_label": null,
+          "quote": "In this paper we present a transconductance amplifier designed in 180 nm CMOS"
+        },
+        {
+          "source_id": "d_texts_64",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "The presented OTA circuit was fabricated in a 180 nm CMOS process"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "transconductance",
+      "operator": "=",
+      "value": 5,
+      "unit": "pS",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "Abstract",
+          "ref_label": null,
+          "quote": "We present a silicon verified operational transconductance amplifier that achieves a g m of 5 pS"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q4",
+      "name": "area_reduction_factor",
+      "operator": "range",
+      "value": [
+        10,
+        100
+      ],
+      "unit": "",
+      "conditions": "",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_21",
+          "page": 1,
+          "section": "1. Introduction",
+          "ref_label": null,
+          "quote": "while occupying a factor of 10-100 less circuit area than previous work"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    },
+    {
+      "id": "q8",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 1.8,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_64",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "using 1.8 V supply voltage"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "name": "core_transistor_supply_voltage",
+      "operator": "=",
+      "value": 1.8,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_64",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "1.8 V core (i.e. digital) transistors"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "name": "gm_total",
+      "operator": "=",
+      "value": 5,
+      "unit": "pS",
+      "conditions": "N_CScale = 1900",
+      "role": "implementation",
+      "status": "ambiguous",
+      "evidence": [
+        {
+          "source_id": "d_texts_64",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "for a nominal g m,total of 5 pS"
+        }
+      ],
+      "normalization": [
+        "role design_requirement reassigned to implementation: no requirement wording in quote"
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "Monte Carlo analysis of transconductance and offset variations",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_121",
+          "page": 5,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "We carried out a monte carlo analysis that shows that the main contributor to the transconductance deviations are the current source transistors (M5-M7) and the output current mirror (M16, M17) followed by the series-parallel current mirrors."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "Exponential decay waveform generation with square wave input",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_116",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "Fig. 6 shows such a curve stimulated by a square wave at the input of the OTA. The exponential fit indicates that the nonlinearity has no significant influence on the waveform of the decay."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "bias current (Ibias)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_31",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "To keep M1 - M7 in strong inversion the circuit was designed to operate from I bias = 1 µA to I bias = 10 µA ."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "current scaling factor (NCScale)",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_29",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "Due to the low current values after current splitting, the series-parallel current mirror (M10, M13-M15) as well as the output current mirror (M16, M17) operate in the weak inversion region."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "180 nm CMOS process",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_64",
+          "page": 4,
+          "section": "4. Results",
+          "ref_label": null,
+          "quote": "The presented OTA circuit was fabricated in a 180 nm CMOS process using 1.8 V supply voltage and 1.8 V core (i.e. digital) transistors."
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "id": "pt1",
+      "field": "port",
+      "value": "VIN",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_29",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "The input differential pair M1 and M2 in Fig. 1 has an overall W L ratio of 61 20 ."
+        }
+      ]
+    },
+    {
+      "id": "pt2",
+      "field": "port",
+      "value": "VOUT",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_33",
+          "page": 2,
+          "section": "2. Circuit",
+          "ref_label": null,
+          "quote": "The output current of the current mirrors M14 and M15 is neglected because of the large current mirror scaling factor."
+        }
+      ]
+    }
+  ],
+  "reported_results": {
+    "measured": [
+      {
+        "id": "q7",
+        "name": "rms_noise_measured",
+        "operator": "=",
+        "value": 950,
+        "unit": "µV",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_43",
+            "page": 3,
+            "section": "3. Noise",
+            "ref_label": null,
+            "quote": "From the spectrum, an RMS output noise amplitude of 950 µV was calculated for the OTA, which agrees well with the noise simulation at 353 K."
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "name": "load_capacitance",
+        "operator": "=",
+        "value": 250,
+        "unit": "fF",
+        "conditions": "exponential decay waveform generation",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_116",
+            "page": 4,
+            "section": "4. Results",
+            "ref_label": null,
+            "quote": "In this case the load capacitance is about 250 fF."
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "name": "time_constant",
+        "operator": "=",
+        "value": 50,
+        "unit": "ms",
+        "conditions": "gm = 5 pS",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_116",
+            "page": 4,
+            "section": "4. Results",
+            "ref_label": null,
+            "quote": "With a gm of 5 pS as mentioned before time constants on the order of 50 ms can be achieved."
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "name": "output_noise",
+        "operator": "=",
+        "value": 950,
+        "unit": "µV_RMS",
+        "conditions": "frequency band of 1 Hz to 1 kHz",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_120",
+            "page": 5,
+            "section": "4. Results",
+            "ref_label": null,
+            "quote": "The measured output noise of the OTA is 950 µV RMS in a frequency band of 1 Hz to 1 kHz."
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "name": "ota_noise_level",
+        "operator": "=",
+        "value": 950,
+        "unit": "µV_RMS",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_159",
+            "page": 6,
+            "section": "4. Results",
+            "ref_label": null,
+            "quote": "The measured OTA noise level of 950 µV RMS translates to a noise density of 30 µ V / √ Hz which is comparable with the output noise of [6] with 32 µ V / √ Hz, [20] with 72 µ V / √ Hz and [15] with 56 µ V / √ Hz"
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 2.7,
+        "unit": "µW",
+        "conditions": "",
+        "role": "reported_measurement",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_159",
+            "page": 6,
+            "section": "4. Results",
+            "ref_label": null,
+            "quote": "Due to the above-threshold operation of most of the circuit, the power consumption at 2.7 µ Wis somewhat high, but still within the comparison range"
+          }
+        ]
+      }
+    ],
+    "simulated": [
+      {
+        "id": "q5",
+        "name": "rms_noise_simulated_room_temperature",
+        "operator": "=",
+        "value": 391,
+        "unit": "µV",
+        "conditions": "300 K",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_42",
+            "page": 3,
+            "section": "3. Noise",
+            "ref_label": null,
+            "quote": "For room temperature (300 K), nominal simulation yields 391 µV RMS"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "rms_noise_simulated_operating_temperature",
+        "operator": "=",
+        "value": 925,
+        "unit": "µV",
+        "conditions": "353 K",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_42",
+            "page": 3,
+            "section": "3. Noise",
+            "ref_label": null,
+            "quote": "For a reasonable die operating temperature of 353 K, simulation yields 925 µV RMS"
+          }
+        ]
+      }
+    ],
+    "unspecified": [
+      {
+        "id": "q15",
+        "name": "transconductance",
+        "operator": "=",
+        "value": 5,
+        "unit": "pS",
+        "conditions": "",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_162",
+            "page": 6,
+            "section": "5. Conclusion",
+            "ref_label": null,
+            "quote": "The combination of 5 pS transconductance and 700 µm 2 circuit area is unique in the literature"
+          }
+        ]
+      }
+    ]
+  },
+  "missing_information": [
+    {
+      "item": "dc_gain",
+      "status": "not_stated",
+      "note": "No supported statement of dc_gain was extracted from the processed pages."
+    },
+    {
+      "item": "unity_gain_bandwidth",
+      "status": "not_stated",
+      "note": "No supported statement of unity_gain_bandwidth was extracted from the processed pages."
+    },
+    {
+      "item": "phase_margin",
+      "status": "not_stated",
+      "note": "No supported statement of phase_margin was extracted from the processed pages."
+    },
+    {
+      "item": "slew_rate",
+      "status": "not_stated",
+      "note": "No supported statement of slew_rate was extracted from the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "1657282132cfea110eb59f2001e164b9456092bc3069ef84ad03d7d30e05ac89",
+    "generated_at": "2026-12-14T03:27:28+00:00",
+    "stage_c": "v2"
+  }
+}

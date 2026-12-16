@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "block_graph.schema.json",
+  "title": "Part B functional block-diagram graph (proposed team interface)",
+  "description": "Extends the course brief's ground-truth example (blocks, signal_edges, power_rails) with ports, boxes, hierarchy and the source figure, so Part A can link a graph to the figure its design task cites. Nicholas Ofoe fills blocks/ports; Yichang Wu fills signal_edges. Fields marked optional may be omitted.",
+  "type": "object",
+  "required": ["schema_version", "source_figure", "blocks", "signal_edges", "power_rails"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "source_figure": {
+      "type": "object", "required": ["paper_id", "figure_id"],
+      "properties": {
+        "paper_id": {"type": "string"}, "figure_id": {"type": "string", "description": "Part A source_id of the figure crop, e.g. d_pictures_2"},
+        "ref_label": {"type": ["string", "null"], "description": "e.g. Fig. 2"}, "page": {"type": ["integer", "null"]},
+        "image_path": {"type": ["string", "null"]}
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "label"],
+        "properties": {
+          "id": {"type": "string"}, "label": {"type": "string"},
+          "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "x1,y1,x2,y2 in image pixels"},
+          "parent": {"type": ["string", "null"]}, "score": {"type": "number"}
+        }
+      }
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id"],
+        "properties": {
+          "id": {"type": "string"}, "block_id": {"type": ["string", "null"]},
+          "label": {"type": ["string", "null"]}, "xy": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+          "external": {"type": "boolean"}
+        }
+      }
+    },
+    "signal_edges": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["from", "to"],
+        "properties": {
+          "from": {"type": "string", "description": "block id or external port id"},
+          "to": {"type": "string"}, "from_port": {"type": ["string", "null"]}, "to_port": {"type": ["string", "null"]},
+          "direction_resolved": {"type": "boolean", "default": true}, "kind": {"enum": ["signal", "feedback", "control"]}
+        }
+      }
+    },
+    "power_rails": {"type": "array", "items": {"type": "string"}}
+  }
+}

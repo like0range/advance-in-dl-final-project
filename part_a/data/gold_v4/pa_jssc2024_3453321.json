@@ -1,0 +1,694 @@
+{
+ "paper_id": "pa_jssc2024_3453321",
+ "family": "pa",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-16; no pipeline output seen",
+ "pages_considered": 15,
+ "circuit_type": {
+  "family": "pa",
+  "value": "mmWave four-way Doherty power amplifier",
+  "acceptable_pages": [
+   1,
+   2,
+   12,
+   14
+  ]
+ },
+ "function": {
+  "value": "47-GHz (5G band n262) power amplifier that enhances back-off efficiency up to 12-dB back-off when amplifying high-PAPR 5G NR OFDM signals with up to 2000-MHz modulation bandwidth.",
+  "keywords": [
+   "back-off efficiency",
+   "5g",
+   "ofdm"
+  ]
+ },
+ "topology": {
+  "value": "Symmetric four-way Doherty PA whose output network realizes four-way load modulation with only three transformers (last two peaking paths share one transformer); input Wilkinson divider plus two transformer-based I/Q hybrids; each path has a neutralized common-source driver and cascode output stage; peaking paths use high-speed adaptive biasing (single-ended envelope detector with LC notch filter and a buffer with shunt-peaking inductor).",
+  "keywords": [
+   "doherty",
+   "transformer",
+   "adaptive bias"
+  ],
+  "figure": "Fig. 21",
+  "acceptable_pages": [
+   1,
+   2,
+   5,
+   9,
+   10,
+   12
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "operating_frequency",
+  "gain",
+  "saturated_output_power",
+  "p1db",
+  "power_added_efficiency",
+  "bandwidth",
+  "isolation",
+  "area",
+  "modulation_bandwidth",
+  "output_power",
+  "evm"
+ ],
+ "quantities": [
+  {
+   "gold_id": "pa_jssc2024_3453321_q01",
+   "name": "process_node",
+   "value": 45,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "soi|cmos"
+   ],
+   "acceptable_pages": [
+    1,
+    6,
+    12,
+    13,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q02",
+   "name": "supply_voltage",
+   "value": 2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "pa|output|cascode"
+   ],
+   "acceptable_pages": [
+    11,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q03",
+   "name": "supply_voltage",
+   "value": 1,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "dr(iv|v)"
+   ],
+   "acceptable_pages": [
+    11,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q04",
+   "name": "operating_frequency",
+   "value": 47,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    6,
+    12,
+    13,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q05",
+   "name": "gain",
+   "value": 17.1,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    12,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q06",
+   "name": "saturated_output_power",
+   "value": 24.0,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    12,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q07",
+   "name": "p1db",
+   "value": 23.7,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    12,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q08",
+   "name": "power_added_efficiency",
+   "value": 26.8,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "peak"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    12,
+    13,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q09",
+   "name": "power_added_efficiency",
+   "value": 26.3,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "p1\\s*db|1.?db\\s*compression"
+   ],
+   "acceptable_pages": [
+    1,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q10",
+   "name": "power_added_efficiency",
+   "value": 21.7,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "6.?db"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    12,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q11",
+   "name": "power_added_efficiency",
+   "value": 13.1,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "12.?db"
+   ],
+   "acceptable_pages": [
+    1,
+    12,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q12",
+   "name": "bandwidth",
+   "value": 7.4,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "s21|3.?db"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q13",
+   "name": "bandwidth",
+   "value": [
+    42.5,
+    50
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "psat|1.?db"
+   ],
+   "acceptable_pages": [
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q14",
+   "name": "isolation",
+   "value": -45,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "s12"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q15",
+   "name": "area",
+   "value": 0.81,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    12,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q16",
+   "name": "modulation_bandwidth",
+   "value": 2000,
+   "unit": "MHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    13,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q17",
+   "name": "output_power",
+   "value": 14.1,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "av(g|erage)"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    13,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q18",
+   "name": "power_added_efficiency",
+   "value": 13.7,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "av(g|erage)|2000|modulat|ofdm"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q19",
+   "name": "power_added_efficiency",
+   "value": 13.8,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "800"
+   ],
+   "acceptable_pages": [
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q20",
+   "name": "evm",
+   "value": -25.0,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "2000|rms"
+   ],
+   "acceptable_pages": [
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q21",
+   "name": "output_power",
+   "value": 12.1,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "2.?cc"
+   ],
+   "acceptable_pages": [
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q22",
+   "name": "output_power",
+   "value": 24,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [
+    "target"
+   ],
+   "acceptable_pages": [
+    6
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_q23",
+   "name": "modulation_bandwidth",
+   "value": 2,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [
+    "target|adaptive|bias"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "pa_jssc2024_3453321_t01",
+   "value": "On-wafer CW measurement with GSG probes: Agilent E8257D signal generator, Keysight N8488A power sensor and N1914A power meter; large-signal power sweep at 47 GHz.",
+   "keywords": [
+    "continuous-wave",
+    "power sensor",
+    "47 ghz"
+   ],
+   "acceptable_pages": [
+    11,
+    12
+   ]
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_t02",
+   "value": "5G NR FR2 64-QAM OFDM tests (800-MHz and 2000-MHz 1-CC with 9.8-dB PAPR; 800-MHz 2-CC with 12.2-dB PAPR) generated by Keysight VXG M9414C, spectrum/ACLR on N9040B, demodulation after downconversion to 3 GHz on a Keysight MXR604A oscilloscope, without DPD.",
+   "keywords": [
+    "64-qam",
+    "ofdm",
+    "without dpd"
+   ],
+   "acceptable_pages": [
+    11,
+    13,
+    14
+   ]
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_t03",
+   "value": "Sample-to-sample variation measured over three samples at 47 GHz; adaptive biasing enabled vs disabled comparison.",
+   "keywords": [
+    "three samples",
+    "adaptive biasing"
+   ],
+   "acceptable_pages": [
+    13
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "pa_jssc2024_3453321_v01",
+   "value": "Transformer turn ratio design variable n2 = 1.5 (n1 = 2.09 from design equations); physical transformers n1' = 0.95, k1 = 0.45; n2' = 0.64, k2 = 0.42; n3' = 0.71, k3 = 0.58",
+   "keywords": [
+    "n2",
+    "turn ratio"
+   ]
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_v02",
+   "value": "Optimum load ROPT = 23 ohm per power cell from load-pull (20-dBm P1dB per cell)",
+   "keywords": [
+    "ropt",
+    "load-pull"
+   ]
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_v03",
+   "value": "Adaptive-bias buffer shunt-peaking inductor LS2 = 700 pH (23 x 23 um), notch-filter inductor LS1 resonating at 47 GHz",
+   "keywords": [
+    "ls2",
+    "700 ph"
+   ]
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_v04",
+   "value": "Cascode PA transistors 213 um with 63 fF neutralization and a 30-um Tline between cascode and CS devices; driver 81 um with 28 fF neutralization",
+   "keywords": [
+    "213",
+    "neutraliz"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "pa_jssc2024_3453321_o01",
+   "value": "Enhance PA back-off efficiency for OFDM 5G NR signals with 10-12-dB PAPR (efficiency enhancement up to 12-dB back-off) with a compact, low-loss output network.",
+   "keywords": [
+    "back-off",
+    "efficiency",
+    "12-db"
+   ]
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_o02",
+   "value": "Support up to 2000-MHz modulation bandwidth, overcoming the adaptive-biasing bandwidth bottleneck of prior Doherty PAs.",
+   "keywords": [
+    "2000-mhz",
+    "modulation bandwidth",
+    "adaptive bias"
+   ]
+  },
+  {
+   "gold_id": "pa_jssc2024_3453321_o03",
+   "value": "Target 24-dBm output power at 47 GHz for the output network design.",
+   "keywords": [
+    "24-dbm",
+    "target"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "saturated_output_power": "stated",
+  "p1db": "stated",
+  "power_added_efficiency": "stated",
+  "gain": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 47
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

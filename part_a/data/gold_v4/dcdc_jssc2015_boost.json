@@ -1,0 +1,631 @@
+{
+ "paper_id": "dcdc_jssc2015_boost",
+ "family": "dc_dc",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-12; no pipeline output seen",
+ "pages_considered": 12,
+ "circuit_type": {
+  "family": "dc_dc",
+  "value": "inductive boost converter for energy harvesting",
+  "acceptable_pages": [
+   1,
+   2,
+   10,
+   12
+  ]
+ },
+ "function": {
+  "value": "Boosts very low thermoelectric (TEG) or solar harvester voltages (down to 10 mV) to a storage/output voltage for ultra-low-power wearable/IoT sensors, with cold-start and RF kick-start.",
+  "keywords": [
+   "boost",
+   "energy harvest",
+   "thermoelectric"
+  ]
+ },
+ "topology": {
+  "value": "DCM boost converter with LS/HS switches, constant-voltage MPP tracking, peak inductor current (IP) control setting LS on-time via a VI^2-proportional current charging a 6-bit tunable capacitor, offset-compensated duty-cycled zero-detection comparator for HS turn-off, ring-oscillator/clock-doubler cold-start circuit and a 30-stage Dickson-type RF rectifier kick-start with RF switch",
+  "keywords": [
+   "peak inductor current",
+   "zero detection",
+   "mpp"
+  ],
+  "figure": "Fig. 1",
+  "acceptable_pages": [
+   2
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "efficiency",
+  "cold_start_voltage",
+  "rf_kick_start_power",
+  "power_consumption",
+  "area",
+  "output_voltage",
+  "output_power",
+  "inductance",
+  "input_capacitance",
+  "load_current",
+  "tracking_efficiency",
+  "ls_resistance",
+  "por_threshold_voltage",
+  "quiescent_current"
+ ],
+ "quantities": [
+  {
+   "gold_id": "dcdc_jssc2015_boost_q01",
+   "name": "process_node",
+   "value": 130,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q02",
+   "name": "supply_voltage",
+   "value": 10,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    "<",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "min"
+   ],
+   "acceptable_pages": [
+    1,
+    7,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q03",
+   "name": "efficiency",
+   "value": 83,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "(300\\s*mv|0\\.3\\s*v|peak)"
+   ],
+   "acceptable_pages": [
+    1,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q04",
+   "name": "efficiency",
+   "value": 53,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "20\\s*mv"
+   ],
+   "acceptable_pages": [
+    1,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q05",
+   "name": "efficiency",
+   "value": 21,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*mv"
+   ],
+   "acceptable_pages": [
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q06",
+   "name": "cold_start_voltage",
+   "value": 220,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    9,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q07",
+   "name": "rf_kick_start_power",
+   "value": -14.5,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "915\\s*mhz"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q08",
+   "name": "rf_kick_start_power",
+   "value": -8.5,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "2\\.45?\\s*ghz"
+   ],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q09",
+   "name": "power_consumption",
+   "value": 300,
+   "unit": "nW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_result_unspecified",
+   "condition_patterns": [
+    "(static|quiescent|iddq)"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q10",
+   "name": "power_consumption",
+   "value": 308,
+   "unit": "uW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "cold.?start"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q11",
+   "name": "area",
+   "value": 0.15,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q12",
+   "name": "output_voltage",
+   "value": 1.1,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q13",
+   "name": "output_power",
+   "value": 22,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "(peak|0\\.3\\s*v|300\\s*mv)"
+   ],
+   "acceptable_pages": [
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q14",
+   "name": "inductance",
+   "value": 10,
+   "unit": "uH",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q15",
+   "name": "input_capacitance",
+   "value": 5,
+   "unit": "uF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q16",
+   "name": "load_current",
+   "value": 5,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [
+    "10\\s*mv"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q17",
+   "name": "tracking_efficiency",
+   "value": 92,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "20\\s*mv"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q18",
+   "name": "ls_resistance",
+   "value": 0.3,
+   "unit": "ohm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q19",
+   "name": "por_threshold_voltage",
+   "value": 550,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_q20",
+   "name": "quiescent_current",
+   "value": 5,
+   "unit": "nA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "(mpp|comparator)"
+   ],
+   "acceptable_pages": [
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "dcdc_jssc2015_boost_t01",
+   "value": "Efficiency measured versus input voltage VI from 10 mV to 0.3 V at VO = 1.1 V",
+   "keywords": [
+    "efficiency",
+    "1.1 v"
+   ],
+   "acceptable_pages": [
+    11
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_t02",
+   "value": "RF kick-start measured with VO fully discharged, VI = 50 mV, 5 Mohm output load, 915 MHz and 2.45 GHz RF signals without matching network",
+   "keywords": [
+    "kick-start",
+    "915 mhz",
+    "5 m"
+   ],
+   "acceptable_pages": [
+    11
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_t03",
+   "value": "MPP tracking measured with a 50 mV open-circuit source with 10 ohm source resistance; cold-start from VI = 250 mV then VI lowered to 20 mV",
+   "keywords": [
+    "mpp",
+    "10",
+    "open circuit"
+   ],
+   "acceptable_pages": [
+    10,
+    11
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_t04",
+   "value": "Application tests with a TEG (Laird 430857-500, 2 ohm) on a human hand giving 40 mV open-circuit, and a photovoltaic cell with 540 mV open-circuit voltage",
+   "keywords": [
+    "teg",
+    "photo",
+    "hand"
+   ],
+   "acceptable_pages": [
+    11,
+    12
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "dcdc_jssc2015_boost_v01",
+   "value": "Peak inductor current IP set by LS timing capacitor CLS with 6-bit binary trimming",
+   "keywords": [
+    "capacitor",
+    "6 bit"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_v02",
+   "value": "Inductor value L (10 uH in measurement)",
+   "keywords": [
+    "inductor"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_v03",
+   "value": "MPP resistor divider ratio (R1, R2) selecting the MPP coefficient K",
+   "keywords": [
+    "mpp",
+    "resistor"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_v04",
+   "value": "Comparator bias currents (3 uA LS comparator C2, ~10 uA zero-detect comparator C3, 5 nA MPP comparator)",
+   "keywords": [
+    "comparator",
+    "bias"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_v05",
+   "value": "LS switch resistance target (0.3 ohm) / switch sizing",
+   "keywords": [
+    "switch",
+    "resistance"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "dcdc_jssc2015_boost_o01",
+   "value": "Harvest from very low input voltages (down to ~10 mV) so wearable sensors operate at low thermal gradients",
+   "keywords": [
+    "low",
+    "input voltage",
+    "harvest"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_o02",
+   "value": "Control peak inductor current to maximize efficiency across wide input/output voltage range, insensitive to VI",
+   "keywords": [
+    "peak inductor current",
+    "efficiency"
+   ]
+  },
+  {
+   "gold_id": "dcdc_jssc2015_boost_o03",
+   "value": "Lower the startup voltage without external assistance (cold-start) and allow RF kick-start",
+   "keywords": [
+    "startup",
+    "cold-start"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "output_voltage": "stated",
+  "efficiency": "stated",
+  "load_current": "stated",
+  "switching_frequency": "not_stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 45
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

@@ -1,0 +1,1103 @@
+{
+  "schema_version": "2.0",
+  "task_id": "lna_2512_00443",
+  "source": {
+    "paper_id": "lna_2512_00443",
+    "title": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+    "pdf_sha256": "7682de3ba7daf29ae8265442dc53a4c87eaf951bc8673103bedce01b5d69f04b",
+    "pages_processed": 6
+  },
+  "circuit_type": {
+    "family": "lna",
+    "value": "variable-gain low noise amplifier (LNA)",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_4",
+        "page": 1,
+        "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+        "ref_label": null,
+        "quote": "A Low-Power Variable Gain (VG) mm-Wave Low Noise Amplifier (LNA) is designed and simulated in a 28-nm CMOS process."
+      }
+    ]
+  },
+  "function": {
+    "id": "fn1",
+    "field": "function",
+    "value": "low-power variable-gain low noise amplifier for mm-wave applications",
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_1",
+        "page": 1,
+        "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+        "ref_label": null,
+        "quote": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process"
+      }
+    ]
+  },
+  "topology_ref": {
+    "value": "two-stage cascode common source topology with SNIM and variable gain using an auxiliary transistor",
+    "figure": null,
+    "figure_source_id": null,
+    "status": "supported",
+    "evidence": [
+      {
+        "source_id": "d_texts_49",
+        "page": 1,
+        "section": "II. PROPOSED DESIGN",
+        "ref_label": null,
+        "quote": "The proposed LNA design is a two-stage cascode common source topology, where the first stage is modified to provide SNIM (simultaneous Noise and Input Matching) using magnetically coupled feedback proposed by Enis Kobal et al. [1], and variable gain using an auxiliary transistor, as shown in Fig. 2."
+      }
+    ],
+    "block_graph": null
+  },
+  "objectives": [
+    {
+      "id": "q10",
+      "name": "input_impedance_real_part",
+      "operator": "=",
+      "value": 50,
+      "unit": "Ω",
+      "conditions": "at resonance frequency",
+      "role": "design_requirement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_143",
+          "page": 2,
+          "section": "A. Input Impedance Matching",
+          "ref_label": null,
+          "quote": "In order to achieve impedance matching, the real part must be 50 Ω , i.e., the first term in equation 1, and the imaginary part to zero, which is achieved at the resonance frequency of C gs and L g + L s +2 M ."
+        }
+      ]
+    },
+    {
+      "id": "ob1",
+      "field": "design_objective",
+      "value": "low power consumption",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_324",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "The LNA was designed and simulated in Cadence Virtuoso. It operates using a 0.7 V supply and consumes very little power of, only 4.5 mW, with forward biasing of 0.55 V."
+        }
+      ]
+    },
+    {
+      "id": "ob2",
+      "field": "design_objective",
+      "value": "good input matching across gain settings",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_324",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "It is well matched with the input even during gain transitions, and this gain variation can be incorporated in single stage LNAs, unlike many similar ones altering gain in the second or third stage."
+        }
+      ]
+    },
+    {
+      "id": "ob3",
+      "field": "design_objective",
+      "value": "robustness against process variations",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_397",
+          "page": 5,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "The proposed LNA does not have a strong linearity deviation with process variations, but has a strong correlation with gain reduction and control."
+        }
+      ]
+    },
+    {
+      "id": "ob4",
+      "field": "design_objective",
+      "value": "high frequency operation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_456",
+          "page": 6,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "The LNA achieves a high frequency of operation, with a 3dB bandwidth of 37-43.8 GHz, and a peak gain of 21 dB with a noise figure of 2.8 dB at the highest gain."
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "q1",
+      "name": "process_node",
+      "operator": "=",
+      "value": 28,
+      "unit": "nm",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+          "ref_label": null,
+          "quote": "A Low-Power Variable Gain (VG) mm-Wave Low Noise Amplifier (LNA) is designed and simulated in a 28-nm CMOS process."
+        },
+        {
+          "source_id": "d_texts_189",
+          "page": 3,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "The proposed variable-gain LNA was designed in UMC 28nm CMOS technology"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 0.7,
+      "unit": "V",
+      "conditions": "forward body biasing",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_4",
+          "page": 1,
+          "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+          "ref_label": null,
+          "quote": "The amplifier also utilizes forward body biasing to reduce the supply voltage to 0.7 V and enhance power efficiency."
+        },
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "D. Forward Body Biasing",
+          "ref_label": null,
+          "quote": "with a 0.7 V supply"
+        },
+        {
+          "source_id": "d_texts_324",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "It operates using a 0.7 V supply"
+        },
+        {
+          "source_id": "d_texts_456",
+          "page": 6,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "The proposed LNA is very power efficient and area efficient, being only 2-stage with reduced inductor and transistor sizes, and consumes only 4.5 mW with a supply of 0.7 V."
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "name": "supply_voltage",
+      "operator": "=",
+      "value": 0.9,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "D. Forward Body Biasing",
+          "ref_label": null,
+          "quote": "with a 0.9 V supply"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "name": "body_bias_voltage",
+      "operator": "=",
+      "value": 0.55,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "D. Forward Body Biasing",
+          "ref_label": null,
+          "quote": "with a body bias voltage of 0.55 V"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "name": "threshold_voltage_before_body_bias",
+      "operator": "=",
+      "value": 0.46,
+      "unit": "V",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "D. Forward Body Biasing",
+          "ref_label": null,
+          "quote": "the threshold voltages of the transistors were brought down from 0.46 V"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "name": "body_leakage_current",
+      "operator": "=",
+      "value": 1.2,
+      "unit": "µA",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "D. Forward Body Biasing",
+          "ref_label": null,
+          "quote": "restricting body leakage current to 1.2 µ A"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "name": "power_consumption",
+      "operator": "=",
+      "value": 5.9,
+      "unit": "mW",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_187",
+          "page": 3,
+          "section": "D. Forward Body Biasing",
+          "ref_label": null,
+          "quote": "power consumption was reduced from 5.9 mW"
+        }
+      ],
+      "source_name": "power_consumption_before_body_bias",
+      "normalization": [
+        "name power_consumption_before_body_bias normalised to power_consumption"
+      ]
+    },
+    {
+      "id": "q17",
+      "name": "capacitor_c0_value",
+      "operator": "=",
+      "value": 0.75,
+      "unit": "pF",
+      "conditions": "operating frequency of 40 GHz",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_160",
+          "page": 3,
+          "section": "C. Variable Gain",
+          "ref_label": null,
+          "quote": "a C 0 of 0.75pF is sufficiently big enough for an operating frequency of 40 GHz"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "name": "operating_frequency",
+      "operator": "=",
+      "value": 40,
+      "unit": "GHz",
+      "conditions": "",
+      "role": "implementation",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_160",
+          "page": 3,
+          "section": "C. Variable Gain",
+          "ref_label": null,
+          "quote": "for an operating frequency of 40 GHz"
+        }
+      ]
+    }
+  ],
+  "test_conditions": [
+    {
+      "id": "tc1",
+      "field": "test_condition",
+      "value": "simulation across process corners",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_398",
+          "page": 5,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "Fig. 10 and Fig. 11 show the variation of gain (S_21), and noise figure across process corners when V_ctrl is zero, i.e., at maximum gain."
+        }
+      ]
+    },
+    {
+      "id": "tc2",
+      "field": "test_condition",
+      "value": "frequency sweep from 34 GHz to 45 GHz",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_324",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "It has a minimum S_11 of -26.3 dB at 40 GHz and good matching in the range of 34 GHz to 45 GHz of under -10 dB."
+        }
+      ]
+    },
+    {
+      "id": "tc3",
+      "field": "test_condition",
+      "value": "gain variation with V_ctrl",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_325",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "Fig. 6 shows the gain (S_21) variation with the control bias voltage V_ctrl."
+        }
+      ]
+    },
+    {
+      "id": "tc4",
+      "field": "test_condition",
+      "value": "input-referred 1-dB compression point measurement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_392",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "The simulated input-referred 1-dB compression point (P_1dB) at 42 GHz with the highest gain is -21 dBm and goes up to -14.8 dBm at the lowest gain bias."
+        }
+      ]
+    },
+    {
+      "id": "tc5",
+      "field": "test_condition",
+      "value": "third-order intercept point (IIP3) measurement",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_393",
+          "page": 4,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "At the highest gain, IIP3 is -7.8 dBm, and 1.2 dBm at the lowest gain state."
+        }
+      ]
+    }
+  ],
+  "design_variables": [
+    {
+      "id": "dv1",
+      "field": "design_variable",
+      "value": "control voltage V_ctrl",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_426",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "The LNA's gain control is proposed by adjusting the small-signal output resistance of the first stage, using an auxiliary transistor connected to ground and in series with a capacitor that blocks DC and prevents hampering of the amplifier's bias points."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "field": "design_variable",
+      "value": "forward body biasing voltage",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_426",
+          "page": 5,
+          "section": "IV. CONCLUSION",
+          "ref_label": null,
+          "quote": "It also uses forward body biasing to reduce the threshold voltages of the transistors, allowing for a lower supply voltage and reduced power consumption."
+        }
+      ]
+    }
+  ],
+  "design_assets": [
+    {
+      "id": "da1",
+      "field": "design_asset",
+      "value": "UMC 28nm CMOS technology",
+      "status": "supported",
+      "evidence": [
+        {
+          "source_id": "d_texts_189",
+          "page": 3,
+          "section": "III. RESULTS OBTAINED",
+          "ref_label": null,
+          "quote": "The proposed variable-gain LNA was designed in UMC 28nm CMOS technology, with the circuit schematic and sizings"
+        }
+      ]
+    }
+  ],
+  "ports": [],
+  "reported_results": {
+    "measured": [],
+    "simulated": [
+      {
+        "id": "q3",
+        "name": "gain",
+        "operator": "=",
+        "value": 21,
+        "unit": "dB",
+        "conditions": "at 40.5 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "The proposed VG-LNA achieves a peak gain of 21 dB at 40.5 GHz with a noise figure of 2.8 dB and consumes only 4.5 mW."
+          }
+        ],
+        "source_name": "peak_gain",
+        "normalization": [
+          "name peak_gain normalised to gain"
+        ]
+      },
+      {
+        "id": "q4",
+        "name": "noise_figure",
+        "operator": "=",
+        "value": 2.8,
+        "unit": "dB",
+        "conditions": "at 40.5 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "The proposed VG-LNA achieves a peak gain of 21 dB at 40.5 GHz with a noise figure of 2.8 dB and consumes only 4.5 mW."
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 4.5,
+        "unit": "mW",
+        "conditions": "supply of 0.7 V",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "The proposed VG-LNA achieves a peak gain of 21 dB at 40.5 GHz with a noise figure of 2.8 dB and consumes only 4.5 mW."
+          },
+          {
+            "source_id": "d_texts_456",
+            "page": 6,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "The proposed LNA is very power efficient and area efficient, being only 2-stage with reduced inductor and transistor sizes, and consumes only 4.5 mW with a supply of 0.7 V."
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "name": "input_referred_1db_compression_point",
+        "operator": "=",
+        "value": -21,
+        "unit": "dBm",
+        "conditions": "highest gain configuration",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "At the highest gain configuration, an input-referred 1-dB compression of -21 dBm and IP3 of -7.8 dBm are achieved, which increase to -14.8 dBm and 1.2 dBm, respectively, at the lowest gain configuration."
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "name": "third_order_intercept_point_ip3",
+        "operator": "=",
+        "value": -7.8,
+        "unit": "dBm",
+        "conditions": "highest gain configuration",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "At the highest gain configuration, an input-referred 1-dB compression of -21 dBm and IP3 of -7.8 dBm are achieved, which increase to -14.8 dBm and 1.2 dBm, respectively, at the lowest gain configuration."
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "name": "input_referred_1db_compression_point",
+        "operator": "=",
+        "value": -14.8,
+        "unit": "dBm",
+        "conditions": "lowest gain configuration",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "At the highest gain configuration, an input-referred 1-dB compression of -21 dBm and IP3 of -7.8 dBm are achieved, which increase to -14.8 dBm and 1.2 dBm, respectively, at the lowest gain configuration."
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "name": "third_order_intercept_point_ip3",
+        "operator": "=",
+        "value": 1.2,
+        "unit": "dBm",
+        "conditions": "lowest gain configuration",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_4",
+            "page": 1,
+            "section": "A 40 GHz Low-Power Variable-Gain Low Noise Amplifier in 28-nm CMOS Process",
+            "ref_label": null,
+            "quote": "At the highest gain configuration, an input-referred 1-dB compression of -21 dBm and IP3 of -7.8 dBm are achieved, which increase to -14.8 dBm and 1.2 dBm, respectively, at the lowest gain configuration."
+          }
+        ]
+      },
+      {
+        "id": "q19",
+        "name": "ro_vg_minimum",
+        "operator": "=",
+        "value": 45,
+        "unit": "Ω",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_160",
+            "page": 3,
+            "section": "C. Variable Gain",
+            "ref_label": null,
+            "quote": "r o,V G going as low as 45 Ω from Fig. 3"
+          }
+        ]
+      },
+      {
+        "id": "q20",
+        "name": "s11_minimum",
+        "operator": "=",
+        "value": -26.3,
+        "unit": "dB",
+        "conditions": "at 40 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_324",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "It has a minimum S 11 of -26.3 dB at 40 GHz"
+          }
+        ]
+      },
+      {
+        "id": "q21",
+        "name": "s11_range",
+        "operator": "range",
+        "value": [
+          -10,
+          -10
+        ],
+        "unit": "dB",
+        "conditions": "in the range of 34 GHz to 45 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_324",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "good matching in the range of 34 GHz to 45 GHz of under -10 dB"
+          }
+        ]
+      },
+      {
+        "id": "q22",
+        "name": "gain",
+        "operator": "=",
+        "value": 21,
+        "unit": "dB",
+        "conditions": "at 40.5 GHz with zero V ctrl",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_325",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "The LNA achieves a maximum gain of 21 dB at 40.5 GHz with zero V ctrl"
+          }
+        ],
+        "source_name": "maximum_gain",
+        "normalization": [
+          "name maximum_gain normalised to gain"
+        ]
+      },
+      {
+        "id": "q23",
+        "name": "minimum_gain",
+        "operator": "=",
+        "value": 15,
+        "unit": "dB",
+        "conditions": "at 39.75 GHz with 0.7 V V ctrl",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_325",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "a minimum gain of 15 dB at 39.75 GHz with 0.7 V V ctrl"
+          }
+        ]
+      },
+      {
+        "id": "q24",
+        "name": "frequency_difference_max_gain",
+        "operator": "=",
+        "value": 0.75,
+        "unit": "GHz",
+        "conditions": "between maximum gain frequencies",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_325",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "presenting only a maximum difference of 0.75 GHz in the maximum gain frequency"
+          }
+        ]
+      },
+      {
+        "id": "q25",
+        "name": "3db_bandwidth_high_gain",
+        "operator": "range",
+        "value": [
+          37,
+          43.8
+        ],
+        "unit": "GHz",
+        "conditions": "at the highest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_325",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "At the highest gain, the LNA has a 3-dB bandwidth between 37 GHz to 43.8 GHz"
+          }
+        ]
+      },
+      {
+        "id": "q26",
+        "name": "phase_deviation_max",
+        "operator": "=",
+        "value": 8,
+        "unit": "°",
+        "conditions": "at 40 GHz",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_392",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "The LNA presents a maximum of 8°deviation at 40 GHz"
+          }
+        ]
+      },
+      {
+        "id": "q27",
+        "name": "noise_figure",
+        "operator": "=",
+        "value": 2.8,
+        "unit": "dB",
+        "conditions": "at the highest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_392",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "At the highest gain, the LNA presents a very good noise figure of 2.8 dB"
+          }
+        ],
+        "source_name": "noise_figure_high_gain",
+        "normalization": [
+          "name noise_figure_high_gain normalised to noise_figure"
+        ]
+      },
+      {
+        "id": "q28",
+        "name": "noise_figure",
+        "operator": "=",
+        "value": 5.5,
+        "unit": "dB",
+        "conditions": "at the lowest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_392",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "a noise figure of 5.5 dB at the lowest gain"
+          }
+        ],
+        "source_name": "noise_figure_low_gain",
+        "normalization": [
+          "name noise_figure_low_gain normalised to noise_figure"
+        ]
+      },
+      {
+        "id": "q29",
+        "name": "p1db_compression_point_high_gain",
+        "operator": "=",
+        "value": -21,
+        "unit": "dBm",
+        "conditions": "at 42 GHz with the highest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_392",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "The simulated input-referred 1-dB compression point ( P 1 dB ) at 42 GHz with the highest gain is -21 dBm"
+          }
+        ]
+      },
+      {
+        "id": "q30",
+        "name": "p1db_compression_point_low_gain",
+        "operator": "=",
+        "value": -14.8,
+        "unit": "dBm",
+        "conditions": "at the lowest gain bias",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_392",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "goes up to -14.8 dBm at the lowest gain bias"
+          }
+        ]
+      },
+      {
+        "id": "q31",
+        "name": "iip3",
+        "operator": "=",
+        "value": -7.8,
+        "unit": "dBm",
+        "conditions": "at the highest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_393",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "At the highest gain, IIP3 is -7.8 dBm"
+          }
+        ],
+        "source_name": "iip3_high_gain",
+        "normalization": [
+          "name iip3_high_gain normalised to iip3"
+        ]
+      },
+      {
+        "id": "q32",
+        "name": "iip3",
+        "operator": "=",
+        "value": 1.2,
+        "unit": "dBm",
+        "conditions": "at the lowest gain state",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_393",
+            "page": 4,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "and 1.2 dBm at the lowest gain state"
+          }
+        ],
+        "source_name": "iip3_low_gain",
+        "normalization": [
+          "name iip3_low_gain normalised to iip3"
+        ]
+      },
+      {
+        "id": "q33",
+        "name": "gain",
+        "operator": "=",
+        "value": 16.8,
+        "unit": "dB",
+        "conditions": "at slowest corner (SS)",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_398",
+            "page": 5,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "At the slowest corner (SS), the maximum gain frequency drops to 38.8 GHz with a maximum gain of 16.8 dB and a noise figure of 3.6 dB."
+          }
+        ],
+        "source_name": "max_gain_at_slow_corner",
+        "normalization": [
+          "name max_gain_at_slow_corner normalised to gain"
+        ]
+      },
+      {
+        "id": "q34",
+        "name": "gain",
+        "operator": "=",
+        "value": 23.8,
+        "unit": "dB",
+        "conditions": "at fastest corner (FF)",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_398",
+            "page": 5,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "At the fastest corner (FF), the maximum gain frequency increases to 42.3 GHz with a maximum gain of 23.8 dB and a noise figure of 2.45 dB."
+          }
+        ],
+        "source_name": "max_gain_at_fast_corner",
+        "normalization": [
+          "name max_gain_at_fast_corner normalised to gain"
+        ]
+      },
+      {
+        "id": "q35",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 3.2,
+        "unit": "mW",
+        "conditions": "at slowest corner (SS)",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_398",
+            "page": 5,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "At the SS corner, the power consumption of the LNA reduces to 3.2 mW"
+          }
+        ],
+        "source_name": "power_consumption_at_slow_corner",
+        "normalization": [
+          "name power_consumption_at_slow_corner normalised to power_consumption"
+        ]
+      },
+      {
+        "id": "q36",
+        "name": "power_consumption",
+        "operator": "=",
+        "value": 5.9,
+        "unit": "mW",
+        "conditions": "at fastest corner (FF)",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_398",
+            "page": 5,
+            "section": "III. RESULTS OBTAINED",
+            "ref_label": null,
+            "quote": "increases to 5.9 mW at the FF corner."
+          }
+        ],
+        "source_name": "power_consumption_at_fast_corner",
+        "normalization": [
+          "name power_consumption_at_fast_corner normalised to power_consumption"
+        ]
+      },
+      {
+        "id": "q37",
+        "name": "gain",
+        "operator": "=",
+        "value": 21,
+        "unit": "dB",
+        "conditions": "highest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_456",
+            "page": 6,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "The LNA achieves a high frequency of operation, with a 3dB bandwidth of 3743.8 GHz, and a peak gain of 21 dB with a noise figure of 2.8 dB at the highest gain."
+          }
+        ],
+        "source_name": "peak_gain",
+        "normalization": [
+          "name peak_gain normalised to gain"
+        ]
+      },
+      {
+        "id": "q38",
+        "name": "noise_figure",
+        "operator": "=",
+        "value": 2.8,
+        "unit": "dB",
+        "conditions": "highest gain",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_456",
+            "page": 6,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "The LNA achieves a high frequency of operation, with a 3dB bandwidth of 3743.8 GHz, and a peak gain of 21 dB with a noise figure of 2.8 dB at the highest gain."
+          }
+        ]
+      },
+      {
+        "id": "q39",
+        "name": "bandwidth",
+        "operator": "=",
+        "value": 3743.8,
+        "unit": "GHz",
+        "conditions": "",
+        "role": "reported_simulation",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_456",
+            "page": 6,
+            "section": "IV. CONCLUSION",
+            "ref_label": null,
+            "quote": "The LNA achieves a high frequency of operation, with a 3dB bandwidth of 3743.8 GHz, and a peak gain of 21 dB with a noise figure of 2.8 dB at the highest gain."
+          }
+        ],
+        "source_name": "3db_bandwidth",
+        "normalization": [
+          "name 3db_bandwidth normalised to bandwidth"
+        ]
+      }
+    ],
+    "unspecified": [
+      {
+        "id": "q11",
+        "name": "noise_figure",
+        "operator": "=",
+        "value": 2.3,
+        "unit": "dB",
+        "conditions": "with trade-off of reduced linearity and increased power consumption",
+        "role": "reported_result_unspecified",
+        "status": "supported",
+        "evidence": [
+          {
+            "source_id": "d_texts_156",
+            "page": 2,
+            "section": "B. Noise Analysis",
+            "ref_label": null,
+            "quote": "During design, a noise figure as low as 2.3 dB was achieved with a trade-off of reduced linearity and increased power consumption."
+          }
+        ]
+      }
+    ]
+  },
+  "missing_information": [
+    {
+      "item": "s11",
+      "status": "not_stated",
+      "note": "No supported statement of s11 was extracted from the processed pages."
+    }
+  ],
+  "provenance": {
+    "pipeline_version": "parta-v4.1",
+    "model_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+    "model_revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+    "method": "structured",
+    "config_sha256": "5b49710aa84460c02996973b3229966179abe0ffc840ed95d0ff4ccc69d18972",
+    "generated_at": "2026-12-14T03:27:28+00:00",
+    "stage_c": "v2"
+  }
+}

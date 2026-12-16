@@ -1,0 +1,722 @@
+{
+ "paper_id": "ldo_jssc2014_onabajo",
+ "family": "ldo",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-16; no pipeline output seen",
+ "pages_considered": 15,
+ "circuit_type": {
+  "family": "ldo",
+  "value": "external capacitor-less high-PSR low drop-out regulator",
+  "acceptable_pages": [
+   1,
+   13,
+   14
+  ]
+ },
+ "function": {
+  "value": "Regulates a noisy switching-converter output into a clean supply for SoC RF/analog blocks, rejecting supply noise up to several MHz without a bulky external capacitor.",
+  "keywords": [
+   "power supply rejection",
+   "capacitor-less",
+   "soc"
+  ]
+ },
+ "topology": {
+  "value": "Internally compensated PMOS-pass LDO with a single-ended two-stage error amplifier (fully differential PMOS input stage), a differentiator-based frequency compensation and class-AB fast slew/glitch enhancement block, and a PSR enhancer that uses a 1/100 scaled replica of the pass transistor, a resistive current amplifier (Op Amp1/Op Amp2), current buffer and current mirror to inject a feed-forward capacitive current into the pass-transistor gate.",
+  "keywords": [
+   "replica",
+   "psr enhancer",
+   "capacitor-less"
+  ],
+  "figure": "Fig. 10",
+  "acceptable_pages": [
+   7,
+   8
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "output_voltage",
+  "dropout_voltage",
+  "load_current",
+  "quiescent_current",
+  "psrr",
+  "psrr_improvement",
+  "load_capacitance",
+  "on_chip_capacitance",
+  "area",
+  "overshoot",
+  "undershoot",
+  "settling_time",
+  "load_regulation",
+  "input_noise",
+  "phase_margin",
+  "figure_of_merit",
+  "output_noise"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q01",
+   "name": "process_node",
+   "value": 0.18,
+   "unit": "um",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    11,
+    13,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q02",
+   "name": "supply_voltage",
+   "value": 1.8,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q03",
+   "name": "supply_voltage",
+   "value": [
+    1.8,
+    2.6
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q04",
+   "name": "output_voltage",
+   "value": 1.6,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q05",
+   "name": "dropout_voltage",
+   "value": 200,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    11,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q06",
+   "name": "load_current",
+   "value": 50,
+   "unit": "mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "<=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "max"
+   ],
+   "acceptable_pages": [
+    1,
+    11,
+    13,
+    14,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q07",
+   "name": "quiescent_current",
+   "value": 80,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "operat|regular|active"
+   ],
+   "acceptable_pages": [
+    1,
+    11,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q08",
+   "name": "quiescent_current",
+   "value": 55,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "standby|no.?load|zero"
+   ],
+   "acceptable_pages": [
+    1,
+    11,
+    14,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q09",
+   "name": "psrr",
+   "value": -56,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "4\\s*mhz"
+   ],
+   "acceptable_pages": [
+    1
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q10",
+   "name": "psrr",
+   "value": -70,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*mhz"
+   ],
+   "acceptable_pages": [
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q11",
+   "name": "psrr",
+   "value": -37,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "<",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*mhz"
+   ],
+   "acceptable_pages": [
+    13,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q12",
+   "name": "psrr",
+   "value": -40,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "8\\s*mhz"
+   ],
+   "acceptable_pages": [
+    13,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q13",
+   "name": "psrr_improvement",
+   "value": 34,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*mhz"
+   ],
+   "acceptable_pages": [
+    1,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q14",
+   "name": "psrr_improvement",
+   "value": 25,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    ">",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "4\\s*mhz|0\\.4"
+   ],
+   "acceptable_pages": [
+    1,
+    11,
+    13
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q15",
+   "name": "load_capacitance",
+   "value": 100,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [
+    "on.?chip"
+   ],
+   "acceptable_pages": [
+    11,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q16",
+   "name": "on_chip_capacitance",
+   "value": 28,
+   "unit": "pF",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    11,
+    14,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q17",
+   "name": "area",
+   "value": 0.14,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    11,
+    14,
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q18",
+   "name": "overshoot",
+   "value": 120,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "50\\s*ma|load"
+   ],
+   "acceptable_pages": [
+    13,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q19",
+   "name": "undershoot",
+   "value": 80,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "50\\s*ma|load"
+   ],
+   "acceptable_pages": [
+    13,
+    14
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q20",
+   "name": "settling_time",
+   "value": 6,
+   "unit": "us",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q21",
+   "name": "load_regulation",
+   "value": 0.14,
+   "unit": "mV/mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "transient"
+   ],
+   "acceptable_pages": [
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q22",
+   "name": "output_noise",
+   "value": 250,
+   "unit": "nV/Hz**0.5",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "100\\s*khz|10\\s*khz"
+   ],
+   "acceptable_pages": [
+    13,
+    15
+   ],
+   "relative_tolerance": 0.1,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q23",
+   "name": "phase_margin",
+   "value": 50,
+   "unit": "deg",
+   "operator": ">=",
+   "accepted_operators": [
+    ">=",
+    ">",
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_q24",
+   "name": "figure_of_merit",
+   "value": 0.000264,
+   "unit": "ns",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    15
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ldo_jssc2014_onabajo_t01",
+   "value": "PSR measured with HP3588A spectrum analyzers and a bias tee; 100 mV input sine wave swept from 10 kHz to 10 MHz, at ILOAD = 50 mA and other load currents.",
+   "keywords": [
+    "100 mv",
+    "10 mhz",
+    "spectrum analyzer"
+   ],
+   "acceptable_pages": [
+    11,
+    12,
+    15
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_t02",
+   "value": "Load transient 0-50 mA step with 100 ns rise/fall times generated by a signal generator and NPN BJT current mirror, with input capacitor CS; 100 pF on-chip load capacitor.",
+   "keywords": [
+    "50 ma",
+    "100 ns",
+    "load transient"
+   ],
+   "acceptable_pages": [
+    11,
+    13
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_t03",
+   "value": "Line transient: input stepped 1.8 V to 2.6 V with 500 ns rise/fall at 50 mA; output variation below 13 mV.",
+   "keywords": [
+    "1.8",
+    "2.6 v",
+    "line transient"
+   ],
+   "acceptable_pages": [
+    13
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_t04",
+   "value": "Simulated PSR with large 200 mV and 500 mV supply sine waves at 50 mA; output voltage simulated over 27-85 C.",
+   "keywords": [
+    "200 mv",
+    "500 mv"
+   ],
+   "acceptable_pages": [
+    11,
+    12
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ldo_jssc2014_onabajo_v01",
+   "value": "Replica pass transistor scaling ratio N = 100 (finger ratio) with current amplifier gain set by resistor ratio (200 kohm and 2 kohm).",
+   "keywords": [
+    "100",
+    "replica"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_v02",
+   "value": "Frequency compensation capacitors (four 1 pF) and transconductance of the differentiator-based compensation circuit.",
+   "keywords": [
+    "compensation",
+    "1 pf"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_v03",
+   "value": "24 pF offset-compensation capacitor in the PSR enhancer; bias current of 5 uA under no load.",
+   "keywords": [
+    "offset",
+    "bias current"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_v04",
+   "value": "Transistor dimensions and bias conditions listed in Table I.",
+   "keywords": [
+    "dimension",
+    "table i"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ldo_jssc2014_onabajo_o01",
+   "value": "High PSR up to a few MHz without a bulky external capacitor, for SoC integration.",
+   "keywords": [
+    "high psr",
+    "external capacitor"
+   ]
+  },
+  {
+   "gold_id": "ldo_jssc2014_onabajo_o02",
+   "value": "Supply-noise cancellation that tracks all load conditions under PVT variations.",
+   "keywords": [
+    "track",
+    "pvt"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "input_voltage": "stated",
+  "output_voltage": "stated",
+  "dropout_voltage": "stated",
+  "load_current": "stated",
+  "quiescent_current": "stated",
+  "psrr": "stated",
+  "load_capacitance": "stated",
+  "undershoot": "stated",
+  "settling_time": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 51
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

@@ -1,0 +1,754 @@
+{
+ "paper_id": "circ_jssc2020_nagulu",
+ "family": "circulator",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-12; no pipeline output seen",
+ "pages_considered": 12,
+ "circuit_type": {
+  "family": "circulator",
+  "value": "non-magnetic switched-transmission-line CMOS circulator",
+  "acceptable_pages": [
+   1,
+   2,
+   4,
+   12
+  ]
+ },
+ "function": {
+  "value": "Passive, magnetic-free three-port (TX, ANT, RX) circulator at 1 GHz with multi-watt power handling, enabling single-antenna full-duplex wireless.",
+  "keywords": [
+   "full-duplex",
+   "non-reciprocal",
+   "antenna"
+  ]
+ },
+ "topology": {
+  "value": "Switched-transmission-line gyrator (differential 60-ohm partially reflecting t-line between two Gilbert-quad switch sets clocked at 200 MHz with quarter-period offset) embedded in a 3λ/4 line built from three CLC π-sections; quasi-distributed t-line uses periodically loaded inductors; switched-capacitor clock boosting gives 3×VDD clock swing; digitally programmable stacked switched-capacitor feed taps (TX-RX, ANT-RX) and shunt capacitors for isolation tuning across antenna VSWR.",
+  "keywords": [
+   "gyrator",
+   "clock boosting",
+   "transmission line"
+  ],
+  "figure": "Fig. 1",
+  "acceptable_pages": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "operating_frequency",
+  "insertion_loss",
+  "bandwidth",
+  "isolation",
+  "input_p1db",
+  "iip3",
+  "noise_figure",
+  "power_consumption",
+  "supply_voltage",
+  "area",
+  "modulation_frequency",
+  "s11",
+  "vswr_coverage",
+  "antenna_interface_efficiency"
+ ],
+ "quantities": [
+  {
+   "gold_id": "circ_jssc2020_nagulu_q01",
+   "name": "process_node",
+   "value": 180,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q02",
+   "name": "operating_frequency",
+   "value": 1,
+   "unit": "GHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    8,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q03",
+   "name": "insertion_loss",
+   "value": 2.07,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "tx.{0,3}ant"
+   ],
+   "acceptable_pages": [
+    2,
+    8,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q04",
+   "name": "insertion_loss",
+   "value": 2.49,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "ant.{0,3}rx"
+   ],
+   "acceptable_pages": [
+    2,
+    8,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q05",
+   "name": "insertion_loss",
+   "value": 2.1,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "tx.{0,3}ant",
+    "1\\.5\\s*v|39\\s*mw"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q06",
+   "name": "insertion_loss",
+   "value": 2.6,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "ant.{0,3}rx",
+    "1\\.5\\s*v|39\\s*mw"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q07",
+   "name": "bandwidth",
+   "value": 172,
+   "unit": "MHz",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2,
+    9,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q08",
+   "name": "isolation",
+   "value": 40,
+   "unit": "dB",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "92"
+   ],
+   "acceptable_pages": [
+    2,
+    9,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q09",
+   "name": "isolation",
+   "value": 25,
+   "unit": "dB",
+   "operator": ">",
+   "accepted_operators": [
+    ">",
+    ">=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "172|184|bandwidth|bw"
+   ],
+   "acceptable_pages": [
+    2,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q10",
+   "name": "input_p1db",
+   "value": 34,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "tx.{0,3}ant"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q11",
+   "name": "input_p1db",
+   "value": 17.3,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "ant.{0,3}rx"
+   ],
+   "acceptable_pages": [
+    2,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.02,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q12",
+   "name": "input_p1db",
+   "value": 29.3,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "induced"
+   ],
+   "acceptable_pages": [
+    2,
+    10,
+    11,
+    12
+   ],
+   "relative_tolerance": 0.02,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q13",
+   "name": "iip3",
+   "value": 50.3,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "tx.{0,3}ant"
+   ],
+   "acceptable_pages": [
+    2,
+    9,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q14",
+   "name": "iip3",
+   "value": 36.5,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "ant.{0,3}rx"
+   ],
+   "acceptable_pages": [
+    2,
+    9,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q15",
+   "name": "noise_figure",
+   "value": 2.5,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "ant.{0,3}rx"
+   ],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q16",
+   "name": "power_consumption",
+   "value": 39,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\.5"
+   ],
+   "acceptable_pages": [
+    1,
+    7,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q17",
+   "name": "power_consumption",
+   "value": 104,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "2\\s*v|2-v"
+   ],
+   "acceptable_pages": [
+    7,
+    8,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q18",
+   "name": "supply_voltage",
+   "value": 2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7,
+    8,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q19",
+   "name": "supply_voltage",
+   "value": 1.5,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q20",
+   "name": "area",
+   "value": 9,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9,
+    12
+   ],
+   "relative_tolerance": 0.02,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q21",
+   "name": "modulation_frequency",
+   "value": 200,
+   "unit": "MHz",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    6,
+    7,
+    8,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q22",
+   "name": "s11",
+   "value": -15,
+   "unit": "dB",
+   "operator": "<=",
+   "accepted_operators": [
+    "<=",
+    "<",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q23",
+   "name": "vswr_coverage",
+   "value": 2.33,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    2,
+    9,
+    10,
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_q24",
+   "name": "antenna_interface_efficiency",
+   "value": 27.23,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    12
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "circ_jssc2020_nagulu_t01",
+   "value": "S-parameters, IL, isolation and NF measured at 1 GHz center frequency with 200 MHz clocking, at 2 V (104 mW) and 1.5 V (39 mW) supplies; ports 1-3 = TX, ANT, RX.",
+   "keywords": [
+    "1 ghz",
+    "200 mhz",
+    "supply"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_t02",
+   "value": "Isolation tuning characterized over about 5000 capacitor settings across a 2.33:1 antenna VSWR circle.",
+   "keywords": [
+    "vswr",
+    "5000"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_t03",
+   "value": "Large-signal tests: two-tone IIP3, P1dB, TX-to-RX isolation vs TX power up to +34 dBm, TX-induced ANT-RX compression, ACPR with a 32 dBm 20 MS/s QPSK signal; LO dc bias 0.3 V.",
+   "keywords": [
+    "iip3",
+    "qpsk",
+    "tx power"
+   ],
+   "acceptable_pages": [
+    7,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_t04",
+   "value": "Full-duplex wireless link demo over 1.5 m with OFDM-QPSK 10 MHz signals around 910 MHz.",
+   "keywords": [
+    "full-duplex",
+    "1.5 m"
+   ],
+   "acceptable_pages": [
+    11,
+    12
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "circ_jssc2020_nagulu_v01",
+   "value": "Gyrator t-line characteristic impedance (differential 60 ohm) and modulation frequency (200 MHz)",
+   "keywords": [
+    "60",
+    "characteristic impedance"
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_v02",
+   "value": "Total t-line inductance 37.5 nH split into five periodically loaded 2.5-turn inductors (loading every 0.25/0.5 turns)",
+   "keywords": [
+    "37.5 nh",
+    "inductor"
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_v03",
+   "value": "Clock boosting capacitors C1, C2 and clock-path supply voltage / LO dc bias (0.3 V)",
+   "keywords": [
+    "boost",
+    "capacitor"
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_v04",
+   "value": "Programmable feed capacitors Cfeed,TX-RX (7-bit), Cfeed,ANT-RX (8-bit), shunt CTX (6-bit), CANT (8-bit), with progressively scaled coupling capacitors Cc1-Cc5 in the transistor stacks",
+   "keywords": [
+    "feed capacitor",
+    "bit"
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_v05",
+   "value": "2.5-V thick-oxide gyrator switch transistors",
+   "keywords": [
+    "thick oxide",
+    "switch"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "circ_jssc2020_nagulu_o01",
+   "value": "Improve power handling, clock power consumption and insertion loss of integrated circulators",
+   "keywords": [
+    "power handling",
+    "insertion loss",
+    "power consumption"
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_o02",
+   "value": "Reduce chip area of the transmission lines while keeping bandwidth",
+   "keywords": [
+    "area",
+    "bandwidth"
+   ]
+  },
+  {
+   "gold_id": "circ_jssc2020_nagulu_o03",
+   "value": "Maintain high TX-RX isolation across antenna impedance variation",
+   "keywords": [
+    "isolation",
+    "antenna"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "operating_frequency": "stated",
+  "insertion_loss": "stated",
+  "isolation": "stated",
+  "p1db": "stated",
+  "noise_figure": "stated",
+  "power_consumption": "stated",
+  "area": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 51
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

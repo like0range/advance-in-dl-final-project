@@ -1,0 +1,494 @@
+{
+ "paper_id": "ldo_2507_20522",
+ "family": "ldo",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from PDF text of pages 1-12 only; no pipeline output seen",
+ "pages_considered": 9,
+ "circuit_type": {
+  "family": "ldo",
+  "value": "wide-input high-voltage LDO regulator",
+  "acceptable_pages": [
+   1,
+   2,
+   6,
+   7
+  ]
+ },
+ "function": {
+  "value": "wide-input (up to 48 V) 14 V output linear regulator with high PSRR and fast load transient",
+  "keywords": [
+   "ldo",
+   "psrr",
+   "wide-input"
+  ]
+ },
+ "topology": {
+  "value": "LDO with dual-stage (two-stage) error amplifier, active ripple cancellation in power path and error-amplifier supply, adaptive fast feedback branch, on-chip frequency compensation, mixed HV/LV transistors",
+  "keywords": [
+   "dual-stage",
+   "ripple cancellation",
+   "fast feedback"
+  ],
+  "figure": "Fig. 4",
+  "acceptable_pages": [
+   1,
+   2,
+   6,
+   7
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "output_voltage",
+  "input_voltage",
+  "supply_voltage",
+  "psrr",
+  "load_current",
+  "undershoot",
+  "settling_time",
+  "overshoot"
+ ],
+ "quantities": [
+  {
+   "gold_id": "ldo_2507_20522_q01",
+   "name": "process_node",
+   "value": 0.25,
+   "unit": "um",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [
+    "bcd"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "implemented in 0.25-μm BCD technology",
+   "note": "CSMC 0.25 um BCD (p.7)."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q02",
+   "name": "output_voltage",
+   "value": 14,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "simulations of the 14 V-output LDO (with input up to 48 V)",
+   "note": "Simulated outputs ~14.31-14.33 V."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q03",
+   "name": "input_voltage",
+   "value": [
+    5,
+    48
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "accommodates input voltages from 5 V up to 48 V",
+   "note": "Abstract: 'input up to 48 V'."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q04",
+   "name": "supply_voltage",
+   "value": [
+    4.5,
+    60
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "enabling normal operation within the VDD range of 4.5V to 60V",
+   "note": "Conflicts somewhat with 5-48 V input range above; kept separately."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q05",
+   "name": "psrr",
+   "value": -75,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "low[\\s-]*frequency|dc"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "demonstrate a −75 dB low-frequency PSRR",
+   "note": "TT corner, VCC = 48 V, 25 C."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q06",
+   "name": "psrr",
+   "value": -73,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "75\\s*hz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "-73dB@Z1 (75Hz)",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2507_20522_q07",
+   "name": "psrr",
+   "value": -10,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "150\\s*khz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "-10dB@GBW (150kHz)",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2507_20522_q08",
+   "name": "psrr",
+   "value": -20,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "250\\s*khz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "-20dB@P2 (250kHz)",
+   "note": ""
+  },
+  {
+   "gold_id": "ldo_2507_20522_q09",
+   "name": "psrr",
+   "value": -30,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "400\\s*khz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "-30dB@Z2 (400kHz)",
+   "note": "p.2 also: 'maintains above -30 dB PSRR at hundreds of kHz frequencies'."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q10",
+   "name": "load_current",
+   "value": [
+    0.05,
+    4
+   ],
+   "unit": "mA",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "during a 50 μA–4 mA load step",
+   "note": "Load step range, 1 us edge (p.8). Light load 50 uA, heavy (full-scale) 4 mA."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q11",
+   "name": "undershoot",
+   "value": 0.65,
+   "unit": "V",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "50\\s*ua|4\\s*ma"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "the output voltage droop is kept under 0.65 V",
+   "note": "p.8 calls it 'dropout voltage of 0.65 V' (misnomer for droop). p.2: 'limited to 0.65 V (droop)'."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q12",
+   "name": "settling_time",
+   "value": 16,
+   "unit": "us",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "50\\s*ua|4\\s*ma|load"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "with recovery within 16 μs",
+   "note": "Recovery to within 2% of nominal after light-to-heavy load step."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q13",
+   "name": "overshoot",
+   "value": 4,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "4\\s*ma.{0,40}50\\s*ua|heavy.{0,30}light"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "jumps from 4 mA heavy load state to 50 μA light load state in 1 μs, with an overshoot voltage of 4 V",
+   "note": "Load release; settles after 6 us. Line transient (16->26 V) overshoot also 4 V."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q14",
+   "name": "settling_time",
+   "value": 6,
+   "unit": "us",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "4\\s*ma.{0,40}50\\s*ua|heavy.{0,30}light|overshoot"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "After 6 μs, the output stabilizes",
+   "note": "Recovery after load release."
+  },
+  {
+   "gold_id": "ldo_2507_20522_q15",
+   "name": "overshoot",
+   "value": 2.434,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "26\\s*v.{0,30}16\\s*v|line"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "At 71 μs, Vin jumps to 16V(10V/μs), with a overshoot voltage of 2.434 V",
+   "note": "Line transient 26 V -> 16 V; settles after 19 us."
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "ldo_2507_20522_t01",
+   "value": "load transient simulation with 50 uA to 4 mA load step in 1 us at VCC = 48 V, TT/SS/FF corners, 25 C",
+   "keywords": [
+    "load",
+    "50 ua",
+    "4 ma"
+   ],
+   "acceptable_pages": [
+    1,
+    2,
+    8
+   ]
+  },
+  {
+   "gold_id": "ldo_2507_20522_t02",
+   "value": "line transient simulation with input stepping 16 V to 26 V and back (10-16 V/us) at 4 mA load",
+   "keywords": [
+    "line transient",
+    "16 v",
+    "26 v"
+   ],
+   "acceptable_pages": [
+    8
+   ]
+  },
+  {
+   "gold_id": "ldo_2507_20522_t03",
+   "value": "PSRR simulation across TT/FF/SS corners at VCC = 48 V and 25 C (Cadence Spectre)",
+   "keywords": [
+    "psrr",
+    "48 v",
+    "corner"
+   ],
+   "acceptable_pages": [
+    1,
+    8
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "ldo_2507_20522_v01",
+   "value": "error amplifier gain/bandwidth (two-stage EA)",
+   "keywords": [
+    "error amplifier"
+   ]
+  },
+  {
+   "gold_id": "ldo_2507_20522_v02",
+   "value": "on-chip frequency compensation network",
+   "keywords": [
+    "compensation"
+   ]
+  },
+  {
+   "gold_id": "ldo_2507_20522_v03",
+   "value": "error amplifier slew-rate currents (IS+, IS-) and pass transistor gate capacitance Cpar",
+   "keywords": [
+    "slew rate",
+    "pass transistor"
+   ]
+  },
+  {
+   "gold_id": "ldo_2507_20522_v04",
+   "value": "feedback resistors R1, R2",
+   "keywords": [
+    "feedback resistor"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "ldo_2507_20522_o01",
+   "value": "wide input voltage range and low quiescent power with simultaneous high PSRR and fast transient response (qualitative targets)",
+   "keywords": [
+    "wide input",
+    "psrr",
+    "quiescent"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "input_voltage": "stated",
+  "output_voltage": "stated",
+  "dropout_voltage": "not_stated",
+  "load_current": "stated",
+  "quiescent_current": "not_stated",
+  "psrr": "stated",
+  "load_capacitance": "not_stated",
+  "undershoot": "stated",
+  "settling_time": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "Simulation-only (Cadence Spectre/Virtuoso, CSMC 0.25 um BCD named -> design_assets 'stated' as PDK named; reviewer may disagree since no models/netlist provided). Quiescent current claimed 'low' but no value. Text uses 'dropout voltage of 0.65 V' for the load-step droop; true dropout not given, so dropout_voltage marked not_stated. Input range inconsistent: 5-48 V (p.2) vs VDD 4.5-60 V operation (p.7). Bandgap sub-block PSRR (-95.12/-98.29/-95.56 dB across SS/FF/TT) not included as LDO quantities. No load capacitor value given ('does not consider external capacitors'). Objectives only qualitative.",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 40
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ }
+}

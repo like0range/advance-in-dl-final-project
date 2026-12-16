@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "circuit_id": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "function",
+              "technology",
+              "topology",
+              "design_assets",
+              "ports",
+              "supply",
+              "load",
+              "design_variables",
+              "objectives",
+              "test_definitions",
+              "reported_results",
+              "rationale",
+              "tradeoffs"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "array"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operator": {
+            "enum": [
+              "=",
+              "~",
+              ">",
+              "<",
+              ">=",
+              "<=",
+              "range",
+              "text"
+            ]
+          },
+          "role": {
+            "enum": [
+              "implementation",
+              "design_requirement",
+              "reported_measurement",
+              "reported_simulation",
+              "reported_result_unspecified",
+              "test_definition",
+              "design_rationale"
+            ]
+          },
+          "conditions": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "ambiguous"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quote": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source_id",
+                "page",
+                "quote"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "name",
+          "value",
+          "unit",
+          "operator",
+          "role",
+          "conditions",
+          "status",
+          "evidence"
+        ]
+      }
+    },
+    "missing_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "circuit_id",
+    "facts",
+    "missing_inputs"
+  ]
+}

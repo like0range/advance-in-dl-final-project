@@ -1,0 +1,338 @@
+{
+  "paper_id": "opamp_2309_04863",
+  "version": "table_ocr_v4.3",
+  "pdf": "data/papers_v2/opamp_2309_04863.pdf",
+  "pdf_sha256": "1dc5122a3a3f70ff72ea721a765acea94225a16c304fd127d39ecc61727468ff",
+  "evidence": "data/prepared_v2/opamp_2309_04863/structured.json",
+  "evidence_sha256": "00cb94d3cce713454dd09b2b521406d89f2f4d00568b4cd7fae724953fcfe56d",
+  "ocr": {
+    "engine": "easyocr",
+    "lang": "en",
+    "min_conf": 0.2,
+    "zoom": 3.0
+  },
+  "seconds": 1.6,
+  "prepared_at": "2026-12-13T02:22:49+00:00",
+  "tables": [
+    {
+      "source_id": "pdf_p2_t0",
+      "page": 2,
+      "ref_label": "TABLE I:",
+      "section": null,
+      "caption": "TABLE I: Sweep of Variables for Sizing Chart Generation",
+      "image_path": "data/table_ocr_v4b/crops/opamp_2309_04863/pdf_p2_t0.png",
+      "ocr_rows": [
+        [
+          {
+            "x0": 160.0,
+            "x1": 278.0,
+            "text": "MOS Type"
+          },
+          {
+            "x0": 310.0,
+            "x1": 424.0,
+            "text": "Parameter"
+          },
+          {
+            "x0": 453.0,
+            "x1": 600.0,
+            "text": "Sweep Range"
+          },
+          {
+            "x0": 638.0,
+            "x1": 778.0,
+            "text": "Points  Taken"
+          }
+        ],
+        [
+          {
+            "x0": 180.0,
+            "x1": 253.0,
+            "text": "pMOS"
+          },
+          {
+            "x0": 306.1,
+            "x1": 356.9,
+            "text": "Vsg"
+          },
+          {
+            "x0": 454.0,
+            "x1": 516.0,
+            "text": "0.TV"
+          },
+          {
+            "x0": 534.0,
+            "x1": 596.0,
+            "text": "0.9 V"
+          },
+          {
+            "x0": 638.0,
+            "x1": 710.0,
+            "text": "10 nos"
+          }
+        ],
+        [
+          {
+            "x0": 456.0,
+            "x1": 516.0,
+            "text": "65nm"
+          },
+          {
+            "x0": 536.0,
+            "x1": 606.0,
+            "text": "T80nm"
+          },
+          {
+            "x0": 638.0,
+            "x1": 710.0,
+            "text": "T0 nos"
+          }
+        ],
+        [
+          {
+            "x0": 184.0,
+            "x1": 252.0,
+            "text": "nMOS"
+          },
+          {
+            "x0": 314.0,
+            "x1": 354.0,
+            "text": "Vgs"
+          },
+          {
+            "x0": 454.0,
+            "x1": 490.0,
+            "text": "0.1"
+          },
+          {
+            "x0": 534.0,
+            "x1": 596.0,
+            "text": "0.9 V"
+          },
+          {
+            "x0": 638.0,
+            "x1": 710.0,
+            "text": "10 nos"
+          }
+        ],
+        [
+          {
+            "x0": 456.0,
+            "x1": 516.0,
+            "text": "6Snm"
+          },
+          {
+            "x0": 534.0,
+            "x1": 606.0,
+            "text": "180nm"
+          },
+          {
+            "x0": 638.0,
+            "x1": 710.0,
+            "text": "10 nos"
+          }
+        ]
+      ],
+      "ocr_repairs": [
+        {
+          "from": "T8Onm",
+          "to": "T80nm",
+          "fixes": [
+            "O"
+          ]
+        },
+        {
+          "from": "18Onm",
+          "to": "180nm",
+          "fixes": [
+            "O"
+          ]
+        }
+      ],
+      "status": "rejected",
+      "reason": "no This-work column and not an own-design summary",
+      "crop_pt": [
+        18.4,
+        409.8,
+        306.0,
+        488.1
+      ]
+    },
+    {
+      "source_id": "pdf_p4_t0",
+      "page": 4,
+      "ref_label": "TABLE II:",
+      "section": null,
+      "caption": "TABLE II: MOS Specifications",
+      "image_path": "data/table_ocr_v4b/crops/opamp_2309_04863/pdf_p4_t0.png",
+      "ocr_rows": [
+        [
+          {
+            "x0": 236.0,
+            "x1": 286.0,
+            "text": "Mos"
+          },
+          {
+            "x0": 291.0,
+            "x1": 317.0,
+            "text": "n0"
+          },
+          {
+            "x0": 350.0,
+            "x1": 438.0,
+            "text": "W (pm)"
+          },
+          {
+            "x0": 468.0,
+            "x1": 544.0,
+            "text": "L (pm"
+          }
+        ],
+        [
+          {
+            "x0": 238.0,
+            "x1": 274.0,
+            "text": "Ml"
+          },
+          {
+            "x0": 349.0,
+            "x1": 375.0,
+            "text": "47"
+          },
+          {
+            "x0": 468.0,
+            "x1": 518.0,
+            "text": "0.13"
+          }
+        ],
+        [
+          {
+            "x0": 238.0,
+            "x1": 274.0,
+            "text": "M2"
+          }
+        ],
+        [
+          {
+            "x0": 238.0,
+            "x1": 274.0,
+            "text": "M3"
+          },
+          {
+            "x0": 350.0,
+            "x1": 390.0,
+            "text": "160"
+          },
+          {
+            "x0": 470.0,
+            "x1": 518.0,
+            "text": "0.13"
+          }
+        ],
+        [
+          {
+            "x0": 236.0,
+            "x1": 276.0,
+            "text": "M4"
+          }
+        ],
+        [
+          {
+            "x0": 238.0,
+            "x1": 276.0,
+            "text": "M6"
+          },
+          {
+            "x0": 350.0,
+            "x1": 378.0,
+            "text": "13"
+          },
+          {
+            "x0": 470.0,
+            "x1": 518.0,
+            "text": "0.18"
+          }
+        ],
+        [
+          {
+            "x0": 238.0,
+            "x1": 276.0,
+            "text": "MS"
+          },
+          {
+            "x0": 348.0,
+            "x1": 390.0,
+            "text": "450"
+          }
+        ],
+        [
+          {
+            "x0": 238.0,
+            "x1": 274.0,
+            "text": "M7"
+          },
+          {
+            "x0": 348.0,
+            "x1": 396.0,
+            "text": "T13"
+          },
+          {
+            "x0": 470.0,
+            "x1": 530.0,
+            "text": "0.135"
+          }
+        ],
+        [
+          {
+            "x0": 239.0,
+            "x1": 275.0,
+            "text": "M8"
+          },
+          {
+            "x0": 348.0,
+            "x1": 396.0,
+            "text": "T29"
+          }
+        ]
+      ],
+      "ocr_repairs": [],
+      "mode": "own_summary",
+      "rows": [
+        {
+          "row": 1,
+          "label": "Ml 47",
+          "cell": "0.13"
+        },
+        {
+          "row": 3,
+          "label": "M3 160",
+          "cell": "0.13"
+        },
+        {
+          "row": 5,
+          "label": "M6 13",
+          "cell": "0.18"
+        },
+        {
+          "row": 6,
+          "label": "MS",
+          "cell": "450"
+        },
+        {
+          "row": 7,
+          "label": "M7 T13",
+          "cell": "0.135"
+        }
+      ],
+      "text_layer_share": 1.0,
+      "status": "accepted",
+      "crop_pt": [
+        306.0,
+        345.2,
+        593.6,
+        452.4
+      ],
+      "note": "most numbers also in text layer; duplicates dropped by Stage T"
+    }
+  ]
+}

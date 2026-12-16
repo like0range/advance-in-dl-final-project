@@ -1,0 +1,581 @@
+{
+ "paper_id": "bgr_jssc2024_3294996",
+ "family": "bandgap",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-11; no pipeline output seen",
+ "pages_considered": 10,
+ "circuit_type": {
+  "family": "bandgap",
+  "value": "sub-uW current-based bandgap voltage reference with auto-calibration",
+  "acceptable_pages": [
+   1,
+   2,
+   6,
+   8
+  ]
+ },
+ "function": {
+  "value": "Generates an accurate ~1.0-V reference voltage over -40 C to 120 C with an on-chip digitally assisted one-point auto-calibration loop that trims both the reference value and its temperature coefficient to cut calibration cost.",
+  "keywords": [
+   "reference voltage",
+   "auto-calibration",
+   "trim"
+  ]
+ },
+ "topology": {
+  "value": "Current-based BGR (PTAT current dVEB/R2 plus CTAT current VEB1/R1 from BJTs Q1/Q2 with area ratio N = 8, two-stage chopped amplifiers A1/A2, regulated-cascode current mirrors) whose output resistor RREF1 is additionally biased by a 6-bit PTAT/CTAT IDAC with trimming ratio dm/dn = -2; a chopped comparator compares VREF with a PTAT-derived VCAL at 27 C and a calibration engine (oscillator, register, 2x6-bit accumulators) updates the IDAC codes.",
+  "keywords": [
+   "current-based",
+   "idac",
+   "ptat"
+  ],
+  "figure": "Fig. 11",
+  "acceptable_pages": [
+   1,
+   4,
+   6,
+   7
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "output_voltage",
+  "temperature_coefficient",
+  "line_regulation",
+  "psrr",
+  "quiescent_current",
+  "area",
+  "inaccuracy",
+  "temperature_range",
+  "output_noise"
+ ],
+ "quantities": [
+  {
+   "gold_id": "bgr_jssc2024_3294996_q01",
+   "name": "process_node",
+   "value": 65,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    4,
+    7,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q02",
+   "name": "supply_voltage",
+   "value": 1.2,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q03",
+   "name": "supply_voltage",
+   "value": [
+    1.2,
+    2.5
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q04",
+   "name": "output_voltage",
+   "value": 1001.1,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q05",
+   "name": "temperature_coefficient",
+   "value": 22.3,
+   "unit": "ppm/°C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q06",
+   "name": "temperature_coefficient",
+   "value": [
+    18.6,
+    28.8
+   ],
+   "unit": "ppm/°C",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q07",
+   "name": "line_regulation",
+   "value": 1.26,
+   "unit": "mV/V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q08",
+   "name": "line_regulation",
+   "value": 0.126,
+   "unit": "%/V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.04,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q09",
+   "name": "psrr",
+   "value": -58,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*hz"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q10",
+   "name": "psrr",
+   "value": -48,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*khz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q11",
+   "name": "quiescent_current",
+   "value": 810,
+   "unit": "nA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q12",
+   "name": "quiescent_current",
+   "value": 2.18,
+   "unit": "uA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "calibrat"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q13",
+   "name": "area",
+   "value": 0.04,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q14",
+   "name": "inaccuracy",
+   "value": 0.12,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*σ|1\\s*sigma|σ/µ|sigma|trim|calibrat"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q15",
+   "name": "inaccuracy",
+   "value": 0.53,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "before|untrim|without"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q16",
+   "name": "inaccuracy",
+   "value": 0.04,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "27|room"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q17",
+   "name": "temperature_range",
+   "value": [
+    -40,
+    120
+   ],
+   "unit": "degC",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_q18",
+   "name": "output_noise",
+   "value": 457,
+   "unit": "uV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "10\\s*hz|integrat"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "bgr_jssc2024_3294996_t01",
+   "value": "VREF of ten chips measured from -40 C to 120 C at VDD = 1.2 V, before and after auto-calibration performed at 27 C",
+   "keywords": [
+    "ten chips",
+    "-40",
+    "27"
+   ],
+   "acceptable_pages": [
+    8
+   ]
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_t02",
+   "value": "Line regulation measured at 27 C with supply swept from 1.2 to 2.5 V; PSRR measured from 10 Hz to 100 kHz; noise spectrum from 0.1 to 100 Hz",
+   "keywords": [
+    "1.2 to 2.5 v",
+    "psrr",
+    "noise"
+   ],
+   "acceptable_pages": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_t03",
+   "value": "Monte Carlo simulations with foundry statistical device models (random sampling) for error-source breakdown",
+   "keywords": [
+    "monte carlo",
+    "statistical"
+   ],
+   "acceptable_pages": [
+    6,
+    7
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "bgr_jssc2024_3294996_v01",
+   "value": "BJT area ratio N = 8 with unit emitter area 10 x 10 um^2, biasing current IE about 100 nA",
+   "keywords": [
+    "area ratio",
+    "n = 8"
+   ]
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_v02",
+   "value": "PTAT/CTAT trimming ratio dm/dn = -2 implemented by 2x wider PTAT IDAC mirrors",
+   "keywords": [
+    "trimming ratio",
+    "-2"
+   ]
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_v03",
+   "value": "6-bit IDAC codes CPTAT<0:5> and CCTAT<0:5> (reset to 32 and 31), PTAT/CTAT trimming LSB currents 1.18 nA and 0.56 nA",
+   "keywords": [
+    "idac",
+    "6-bit"
+   ]
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_v04",
+   "value": "Resistors R1, R2, RREF1, RREF2 and RCAL setting gamma = RREF/R2 and VCAL",
+   "keywords": [
+    "resistor",
+    "rref"
+   ]
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_v05",
+   "value": "Regulating amplifiers A3-A5 with 20-dB gain each for the regulated cascode mirrors",
+   "keywords": [
+    "regulated cascode",
+    "20 db"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "bgr_jssc2024_3294996_o01",
+   "value": "Trim both VREF and its TC with a single one-point automatic calibration to reduce calibration cost",
+   "keywords": [
+    "one-point",
+    "tc",
+    "calibration"
+   ]
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_o02",
+   "value": "Achieve a 0.25% inaccuracy from -40 C to 120 C, requiring a trimming-voltage LSB of about 0.5 mV",
+   "keywords": [
+    "0.25%",
+    "0.5 mv"
+   ]
+  },
+  {
+   "gold_id": "bgr_jssc2024_3294996_o03",
+   "value": "Sub-uW power consumption",
+   "keywords": [
+    "sub-",
+    "power"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "output_voltage": "stated",
+  "temperature_coefficient": "stated",
+  "psrr": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 42
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

@@ -1,0 +1,500 @@
+{
+ "paper_id": "lna_tcsi2024_liu",
+ "family": "lna",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-12; no pipeline output seen",
+ "pages_considered": 12,
+ "circuit_type": {
+  "family": "lna",
+  "value": "inductorless wideband noise-cancelling CG-CS low-noise amplifier",
+  "acceptable_pages": [
+   1,
+   3,
+   7,
+   11
+  ]
+ },
+ "function": {
+  "value": "Inductorless wideband (0.2-2.85 GHz) low-noise amplifier for ultra-low-voltage (0.6 V), low-power wireless receivers such as wireless sensor networks and portable devices.",
+  "keywords": [
+   "low-noise",
+   "wideband",
+   "ultra-low voltage"
+  ]
+ },
+ "topology": {
+  "value": "Common-gate (M1) / common-source (MN2/MP2) noise-cancelling LNA with a current-mirror (M4:M5 = 1:N, N = 4) output combiner, complementary-CS (MN3/MP3) active-feedforward gm-boosting of the CG stage, and current reuse where MP2 is placed in parallel with M5 so only two transistors are stacked per branch; resistor RB biases the CG stage; CS output buffer for measurement.",
+  "keywords": [
+   "noise-cancel",
+   "current reuse",
+   "common-gate"
+  ],
+  "figure": "Fig. 9",
+  "acceptable_pages": [
+   3,
+   4,
+   7,
+   8
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "power_consumption",
+  "supply_current",
+  "gain",
+  "bandwidth",
+  "noise_figure",
+  "iip3",
+  "input_p1db",
+  "iip2",
+  "s11",
+  "s12",
+  "area",
+  "fom"
+ ],
+ "quantities": [
+  {
+   "gold_id": "lna_tcsi2024_liu_q01",
+   "name": "process_node",
+   "value": 28,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q02",
+   "name": "supply_voltage",
+   "value": 0.6,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    2,
+    4,
+    7,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q03",
+   "name": "power_consumption",
+   "value": 1.74,
+   "unit": "mW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    5,
+    7,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q04",
+   "name": "supply_current",
+   "value": 2.9,
+   "unit": "mA",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    4,
+    6,
+    7
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q05",
+   "name": "gain",
+   "value": 20,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q06",
+   "name": "bandwidth",
+   "value": [
+    0.2,
+    2.85
+   ],
+   "unit": "GHz",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q07",
+   "name": "noise_figure",
+   "value": 2.9,
+   "unit": "dB",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    ">="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "(min|1\\.7\\s*ghz)"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q08",
+   "name": "iip3",
+   "value": -12.3,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "1\\s*ghz"
+   ],
+   "acceptable_pages": [
+    1,
+    9,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q09",
+   "name": "input_p1db",
+   "value": -21,
+   "unit": "dBm",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q10",
+   "name": "iip2",
+   "value": [
+    -5.3,
+    -1.4
+   ],
+   "unit": "dBm",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q11",
+   "name": "s11",
+   "value": -10,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q12",
+   "name": "s12",
+   "value": -40,
+   "unit": "dB",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q13",
+   "name": "area",
+   "value": 0.0048,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    10,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_q14",
+   "name": "fom",
+   "value": 24.1,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "fom\\s*i\\b|fom\\s*1"
+   ],
+   "acceptable_pages": [
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "lna_tcsi2024_liu_t01",
+   "value": "On-wafer probe-station measurement with an Agilent PNA-X N5247B vector network analyzer for S-parameters and NF, through an on-chip unity-gain CS output buffer driving 50 ohm.",
+   "keywords": [
+    "on-wafer",
+    "pna-x",
+    "buffer"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_t02",
+   "value": "IIP3 measured with two tones of 10-MHz spacing at 1 GHz, and at 1, 1.5, 2, 2.5 and 3 GHz.",
+   "keywords": [
+    "two tone",
+    "10-mhz spacing"
+   ],
+   "acceptable_pages": [
+    9
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_t03",
+   "value": "Simulations over process corners (TT 27 C, SS 85 C, FF -40 C) and +/-10% supply variation.",
+   "keywords": [
+    "corner",
+    "supply",
+    "temperature"
+   ],
+   "acceptable_pages": [
+    8
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "lna_tcsi2024_liu_v01",
+   "value": "Current-mirror ratio N (N = 4; N = 2 option for 0.99 mW ULP variant)",
+   "keywords": [
+    "mirror ratio",
+    "n = 4"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_v02",
+   "value": "Transistor sizes: M1 10 um/30 nm, MN2 120 um/30 nm, MP2 60 um/30 nm, MN3 14 um/30 nm, MP3 7 um/30 nm, M4 2.4 um/30 nm, M5 9.6 um/30 nm, MB 37.5 um/30 nm",
+   "keywords": [
+    "w/l",
+    "30 nm"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_v03",
+   "value": "Bias currents ID1 = 0.1 mA, ID2 = 2.5 mA, ID3 = 0.3 mA",
+   "keywords": [
+    "bias current",
+    "id1"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_v04",
+   "value": "Resistors RB = 500 ohm (10x RS) and R1 = 62 ohm",
+   "keywords": [
+    "rb",
+    "500"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_v05",
+   "value": "CG transconductance gm1 = 1.96 mS (Rin about 60 ohm) and feedforward gm3 = 9 mS",
+   "keywords": [
+    "gm1",
+    "gm3"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "lna_tcsi2024_liu_o01",
+   "value": "Achieve NF below 3 dB with power consumption below 2 mW under a 0.6 V supply",
+   "keywords": [
+    "3 db",
+    "2 mw",
+    "0.6 v"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_o02",
+   "value": "Very compact silicon area with no inductors",
+   "keywords": [
+    "inductorless",
+    "area"
+   ]
+  },
+  {
+   "gold_id": "lna_tcsi2024_liu_o03",
+   "value": "Keep in-band S11 below -10 dB for wideband input matching",
+   "keywords": [
+    "s11",
+    "-10 db"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "operating_frequency": "stated",
+  "gain": "stated",
+  "noise_figure": "stated",
+  "s11": "stated",
+  "iip3": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 40
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}

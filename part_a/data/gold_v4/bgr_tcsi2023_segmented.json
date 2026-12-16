@@ -1,0 +1,599 @@
+{
+ "paper_id": "bgr_tcsi2023_segmented",
+ "family": "bandgap",
+ "annotation_status": "human_verified",
+ "drafted_by": "assistant (Claude), from the PDF (text and page images) of pages 1-11; no pipeline output seen",
+ "pages_considered": 11,
+ "circuit_type": {
+  "family": "bandgap",
+  "value": "segmented curvature-compensated bandgap voltage reference",
+  "acceptable_pages": [
+   1,
+   2,
+   11
+  ]
+ },
+ "function": {
+  "value": "Generates a low-power, low-temperature-coefficient reference voltage (~431 mV) from a 1 V supply for IoT applications.",
+  "keywords": [
+   "reference",
+   "temperature coefficient",
+   "iot"
+  ]
+ },
+ "topology": {
+  "value": "Current-based BGR core (derived from [21]) with PTAT/CTAT current generator and regulated cascode current mirrors, plus a replica VREF1 generator and 14 hysteresis comparators that compare the replica voltage with resistor-ladder trip-point voltages to inject a segmented compensation current (S = 7, 15 temperature segments) into RC; 7-bit two-point trimming of the M4/M5 mirrors.",
+  "keywords": [
+   "segment",
+   "comparator",
+   "replica"
+  ],
+  "figure": "Fig. 3",
+  "acceptable_pages": [
+   2,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "scope_names": [
+  "process_node",
+  "supply_voltage",
+  "output_voltage",
+  "temperature_coefficient",
+  "power_consumption",
+  "area",
+  "temperature_range",
+  "line_regulation",
+  "psrr",
+  "output_voltage_inaccuracy",
+  "settling_time",
+  "number_of_segments"
+ ],
+ "quantities": [
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q01",
+   "name": "process_node",
+   "value": 65,
+   "unit": "nm",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q02",
+   "name": "supply_voltage",
+   "value": 1,
+   "unit": "V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q03",
+   "name": "output_voltage",
+   "value": 431.3,
+   "unit": "mV",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q04",
+   "name": "temperature_coefficient",
+   "value": 8.7,
+   "unit": "ppm/°C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~",
+    "<="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "best|90"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q05",
+   "name": "temperature_coefficient",
+   "value": 20.6,
+   "unit": "ppm/°C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "average|mean"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q06",
+   "name": "temperature_coefficient",
+   "value": 1.65,
+   "unit": "ppm/°C",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q07",
+   "name": "power_consumption",
+   "value": 740,
+   "unit": "nW",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "20"
+   ],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q08",
+   "name": "area",
+   "value": 0.0576,
+   "unit": "mm^2",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    7,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q09",
+   "name": "temperature_range",
+   "value": [
+    -40,
+    90
+   ],
+   "unit": "degC",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    1,
+    8,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q10",
+   "name": "temperature_range",
+   "value": [
+    -40,
+    120
+   ],
+   "unit": "degC",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5,
+    10
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q11",
+   "name": "output_voltage",
+   "value": 435.0,
+   "unit": "mV",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "design_requirement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q12",
+   "name": "line_regulation",
+   "value": 0.07,
+   "unit": "%/V",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    9,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q13",
+   "name": "supply_voltage",
+   "value": [
+    0.7,
+    2.5
+   ],
+   "unit": "V",
+   "operator": "range",
+   "accepted_operators": [
+    "range"
+   ],
+   "role": "test_definition",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    8,
+    11
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q14",
+   "name": "psrr",
+   "value": -68,
+   "unit": "dB",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "10\\s*hz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q15",
+   "name": "psrr",
+   "value": -46,
+   "unit": "dB",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "1\\s*khz"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q16",
+   "name": "psrr",
+   "value": -63,
+   "unit": "dB",
+   "operator": "~",
+   "accepted_operators": [
+    "~",
+    "="
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "dc"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q17",
+   "name": "output_voltage_inaccuracy",
+   "value": 0.5,
+   "unit": "%",
+   "operator": "=",
+   "accepted_operators": [
+    "=",
+    "~"
+   ],
+   "role": "reported_measurement",
+   "condition_patterns": [
+    "3\\s*σ|3\\s*sigma|3σ"
+   ],
+   "acceptable_pages": [
+    8,
+    9
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q18",
+   "name": "settling_time",
+   "value": 1,
+   "unit": "ms",
+   "operator": "<",
+   "accepted_operators": [
+    "<",
+    "<=",
+    "=",
+    "~"
+   ],
+   "role": "reported_simulation",
+   "condition_patterns": [
+    "1\\s*%|start"
+   ],
+   "acceptable_pages": [
+    8
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_q19",
+   "name": "number_of_segments",
+   "value": 15,
+   "unit": "",
+   "operator": "=",
+   "accepted_operators": [
+    "="
+   ],
+   "role": "implementation",
+   "condition_patterns": [],
+   "acceptable_pages": [
+    5
+   ],
+   "relative_tolerance": 0.01,
+   "evidence_quote": "[removed: IEEE text not redistributed]",
+   "note": "[removed: IEEE text not redistributed]"
+  }
+ ],
+ "test_conditions": [
+  {
+   "gold_id": "bgr_tcsi2023_segmented_t01",
+   "value": "Measurement of 6 chips at VDD = 1 V over -40 C to 90 C, before and after two-point trimming (trim points -20 C and 70 C).",
+   "keywords": [
+    "6 chips",
+    "trimm",
+    "-40"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ]
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_t02",
+   "value": "Line regulation measured with VDD swept 0.7 V to 2.5 V at 27 C; default tests at 27 C and 1 V.",
+   "keywords": [
+    "0.7 v",
+    "2.5 v",
+    "27"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ]
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_t03",
+   "value": "100-run Monte Carlo post-layout simulation at 27 C and VDD = 1 V; PSRR simulated from 1 Hz to 10 kHz.",
+   "keywords": [
+    "monte carlo",
+    "post-layout",
+    "psrr"
+   ],
+   "acceptable_pages": [
+    7,
+    8
+   ]
+  }
+ ],
+ "design_variables": [
+  {
+   "gold_id": "bgr_tcsi2023_segmented_v01",
+   "value": "Number of segments S (S = 7 per side, 15 total) chosen from the TC/power NROC trade-off",
+   "keywords": [
+    "segment",
+    "s = 7"
+   ]
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_v02",
+   "value": "Mirror ratios A and B and resistors RO, RC, RP, R1-R2S setting VREF1 and trip points",
+   "keywords": [
+    "resistor",
+    "ratio"
+   ]
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_v03",
+   "value": "BJT area ratio N = 8 (3 x 3 array)",
+   "keywords": [
+    "n = 8",
+    "bjt"
+   ]
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_v04",
+   "value": "Compensation mirror aspect ratios KLi / KHi of ML1-ML7 and MH1-MH7",
+   "keywords": [
+    "aspect ratio",
+    "mirror"
+   ]
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_v05",
+   "value": "7-bit trimming of M4/M5 widths; Miller capacitor CC (and RZ) of the op-amps",
+   "keywords": [
+    "7-bit",
+    "trim"
+   ]
+  }
+ ],
+ "stated_objectives": [
+  {
+   "gold_id": "bgr_tcsi2023_segmented_o01",
+   "value": "Achieve both low temperature coefficient and low (sub-uW) power consumption for IoT",
+   "keywords": [
+    "low",
+    "temperature coefficient",
+    "power"
+   ]
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_o02",
+   "value": "Specification of VREF ~435 mV over -40 C to 120 C",
+   "keywords": [
+    "435",
+    "120"
+   ]
+  },
+  {
+   "gold_id": "bgr_tcsi2023_segmented_o03",
+   "value": "Prevent oscillation and output ripple, and minimize channel-length-modulation error",
+   "keywords": [
+    "oscillation",
+    "ripple"
+   ]
+  }
+ ],
+ "checklist": {
+  "process_node": "stated",
+  "supply_voltage": "stated",
+  "output_voltage": "stated",
+  "temperature_coefficient": "stated",
+  "psrr": "stated",
+  "power_consumption": "stated",
+  "design_objectives": "stated",
+  "test_conditions": "stated",
+  "design_variables": "stated",
+  "design_assets": "not_stated"
+ },
+ "annotator_notes": "[removed]",
+ "review": {
+  "type": "manual_verification",
+  "by": "Vikram Verma",
+  "method": "Manual verification of the reference set against the respective source papers, including numerical values in image-only tables and figures.",
+  "date": "2026-12-12",
+  "verdict_counts": {
+   "confirmed": 43
+  },
+  "items_without_verdict": 0,
+  "human_spot_check": "Completed: the reviewer confirmed full manual verification after downloading the v4 package."
+ },
+ "redistribution_note": "Evidence quotes removed (IEEE copyright); values, units, roles and pages kept."
+}
